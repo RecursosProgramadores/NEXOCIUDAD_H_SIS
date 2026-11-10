@@ -4,7 +4,7 @@ import { CategoryPage } from "@/components/nexociudad/pages";
 import { CityProvider } from "@/components/nexociudad/shared";
 import { getCategory } from "@/lib/nexociudad-data";
 
-export const Route = createFileRoute("/categoria/$slug")({
+export const Route = createFileRoute("/category/$slug")({
   head: ({ params }) => {
     const category = getCategory(params.slug);
     const title = `${category?.title ?? "Categoría"} | NexoCiudad Huánuco`;
