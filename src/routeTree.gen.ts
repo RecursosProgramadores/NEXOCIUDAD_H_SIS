@@ -10,33 +10,141 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AgendaRouteImport } from './routes/agenda'
+import { Route as BuscarRouteImport } from './routes/buscar'
+import { Route as ExplorarRouteImport } from './routes/explorar'
+import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as ReportarRouteImport } from './routes/reportar'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as PublicacionPostIdRouteImport } from './routes/publicacion.$postId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AgendaRoute = AgendaRouteImport.update({
+  id: '/agenda',
+  path: '/agenda',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BuscarRoute = BuscarRouteImport.update({
+  id: '/buscar',
+  path: '/buscar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExplorarRoute = ExplorarRouteImport.update({
+  id: '/explorar',
+  path: '/explorar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapaRoute = MapaRouteImport.update({
+  id: '/mapa',
+  path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportarRoute = ReportarRouteImport.update({
+  id: '/reportar',
+  path: '/reportar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PublicacionPostIdRoute = PublicacionPostIdRouteImport.update({
+  id: '/publicacion/$postId',
+  path: '/publicacion/$postId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/buscar': typeof BuscarRoute
+  '/explorar': typeof ExplorarRoute
+  '/mapa': typeof MapaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/reportar': typeof ReportarRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/publicacion/$postId': typeof PublicacionPostIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/buscar': typeof BuscarRoute
+  '/explorar': typeof ExplorarRoute
+  '/mapa': typeof MapaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/reportar': typeof ReportarRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/publicacion/$postId': typeof PublicacionPostIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/agenda': typeof AgendaRoute
+  '/buscar': typeof BuscarRoute
+  '/explorar': typeof ExplorarRoute
+  '/mapa': typeof MapaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/reportar': typeof ReportarRoute
+  '/category/$slug': typeof CategorySlugRoute
+  '/publicacion/$postId': typeof PublicacionPostIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/agenda'
+    | '/buscar'
+    | '/explorar'
+    | '/mapa'
+    | '/privacidad'
+    | '/reportar'
+    | '/category/$slug'
+    | '/publicacion/$postId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/agenda'
+    | '/buscar'
+    | '/explorar'
+    | '/mapa'
+    | '/privacidad'
+    | '/reportar'
+    | '/category/$slug'
+    | '/publicacion/$postId'
+  id:
+    | '__root__'
+    | '/'
+    | '/agenda'
+    | '/buscar'
+    | '/explorar'
+    | '/mapa'
+    | '/privacidad'
+    | '/reportar'
+    | '/category/$slug'
+    | '/publicacion/$postId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AgendaRoute: typeof AgendaRoute
+  BuscarRoute: typeof BuscarRoute
+  ExplorarRoute: typeof ExplorarRoute
+  MapaRoute: typeof MapaRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  ReportarRoute: typeof ReportarRoute
+  CategorySlugRoute: typeof CategorySlugRoute
+  PublicacionPostIdRoute: typeof PublicacionPostIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +156,75 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/agenda': {
+      id: '/agenda'
+      path: '/agenda'
+      fullPath: '/agenda'
+      preLoaderRoute: typeof AgendaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/buscar': {
+      id: '/buscar'
+      path: '/buscar'
+      fullPath: '/buscar'
+      preLoaderRoute: typeof BuscarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/explorar': {
+      id: '/explorar'
+      path: '/explorar'
+      fullPath: '/explorar'
+      preLoaderRoute: typeof ExplorarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mapa': {
+      id: '/mapa'
+      path: '/mapa'
+      fullPath: '/mapa'
+      preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reportar': {
+      id: '/reportar'
+      path: '/reportar'
+      fullPath: '/reportar'
+      preLoaderRoute: typeof ReportarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/publicacion/$postId': {
+      id: '/publicacion/$postId'
+      path: '/publicacion/$postId'
+      fullPath: '/publicacion/$postId'
+      preLoaderRoute: typeof PublicacionPostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AgendaRoute: AgendaRoute,
+  BuscarRoute: BuscarRoute,
+  ExplorarRoute: ExplorarRoute,
+  MapaRoute: MapaRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  ReportarRoute: ReportarRoute,
+  CategorySlugRoute: CategorySlugRoute,
+  PublicacionPostIdRoute: PublicacionPostIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

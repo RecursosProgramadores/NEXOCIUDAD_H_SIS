@@ -1,23 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { AppShell } from "@/components/nexociudad/app-shell";
+import { HomePage } from "@/components/nexociudad/pages";
+import { CityProvider } from "@/components/nexociudad/shared";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "NexoCiudad — Huánuco, conectada contigo" },
+      { name: "description", content: "Información, servicios y comunidad para Huánuco, Amarilis y Pillco Marca." },
+      { property: "og:title", content: "NexoCiudad — Huánuco, conectada contigo" },
+      { property: "og:description", content: "Información, servicios y comunidad para Huánuco, Amarilis y Pillco Marca." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: HomeRoute,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+function HomeRoute() {
+  return <CityProvider><AppShell><HomePage /></AppShell></CityProvider>;
 }
