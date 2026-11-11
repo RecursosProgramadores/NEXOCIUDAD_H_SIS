@@ -28,3 +28,6 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep the public city experience organized as TanStack file routes with shared NexoCiudad interface and demonstration content modules; this keeps navigation and category presentation consistent while allowing public pages to remain independently shareable.

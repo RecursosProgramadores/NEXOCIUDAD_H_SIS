@@ -16,7 +16,7 @@ import { Route as ExplorarRouteImport } from './routes/explorar'
 import { Route as MapaRouteImport } from './routes/mapa'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ReportarRouteImport } from './routes/reportar'
-import { Route as CategorySlugRouteImport } from './routes/category.$slug'
+import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
 import { Route as PublicacionPostIdRouteImport } from './routes/publicacion.$postId'
 
 const IndexRoute = IndexRouteImport.update({
@@ -54,9 +54,9 @@ const ReportarRoute = ReportarRouteImport.update({
   path: '/reportar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CategorySlugRoute = CategorySlugRouteImport.update({
-  id: '/category/$slug',
-  path: '/category/$slug',
+const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
+  id: '/categoria/$slug',
+  path: '/categoria/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicacionPostIdRoute = PublicacionPostIdRouteImport.update({
@@ -73,7 +73,7 @@ export interface FileRoutesByFullPath {
   '/mapa': typeof MapaRoute
   '/privacidad': typeof PrivacidadRoute
   '/reportar': typeof ReportarRoute
-  '/category/$slug': typeof CategorySlugRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
   '/publicacion/$postId': typeof PublicacionPostIdRoute
 }
 export interface FileRoutesByTo {
@@ -84,7 +84,7 @@ export interface FileRoutesByTo {
   '/mapa': typeof MapaRoute
   '/privacidad': typeof PrivacidadRoute
   '/reportar': typeof ReportarRoute
-  '/category/$slug': typeof CategorySlugRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
   '/publicacion/$postId': typeof PublicacionPostIdRoute
 }
 export interface FileRoutesById {
@@ -96,7 +96,7 @@ export interface FileRoutesById {
   '/mapa': typeof MapaRoute
   '/privacidad': typeof PrivacidadRoute
   '/reportar': typeof ReportarRoute
-  '/category/$slug': typeof CategorySlugRoute
+  '/categoria/$slug': typeof CategoriaSlugRoute
   '/publicacion/$postId': typeof PublicacionPostIdRoute
 }
 export interface FileRouteTypes {
@@ -109,7 +109,7 @@ export interface FileRouteTypes {
     | '/mapa'
     | '/privacidad'
     | '/reportar'
-    | '/category/$slug'
+    | '/categoria/$slug'
     | '/publicacion/$postId'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -120,7 +120,7 @@ export interface FileRouteTypes {
     | '/mapa'
     | '/privacidad'
     | '/reportar'
-    | '/category/$slug'
+    | '/categoria/$slug'
     | '/publicacion/$postId'
   id:
     | '__root__'
@@ -131,7 +131,7 @@ export interface FileRouteTypes {
     | '/mapa'
     | '/privacidad'
     | '/reportar'
-    | '/category/$slug'
+    | '/categoria/$slug'
     | '/publicacion/$postId'
   fileRoutesById: FileRoutesById
 }
@@ -143,7 +143,7 @@ export interface RootRouteChildren {
   MapaRoute: typeof MapaRoute
   PrivacidadRoute: typeof PrivacidadRoute
   ReportarRoute: typeof ReportarRoute
-  CategorySlugRoute: typeof CategorySlugRoute
+  CategoriaSlugRoute: typeof CategoriaSlugRoute
   PublicacionPostIdRoute: typeof PublicacionPostIdRoute
 }
 
@@ -198,11 +198,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/category/$slug': {
-      id: '/category/$slug'
-      path: '/category/$slug'
-      fullPath: '/category/$slug'
-      preLoaderRoute: typeof CategorySlugRouteImport
+    '/categoria/$slug': {
+      id: '/categoria/$slug'
+      path: '/categoria/$slug'
+      fullPath: '/categoria/$slug'
+      preLoaderRoute: typeof CategoriaSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/publicacion/$postId': {
@@ -223,7 +223,7 @@ const rootRouteChildren: RootRouteChildren = {
   MapaRoute: MapaRoute,
   PrivacidadRoute: PrivacidadRoute,
   ReportarRoute: ReportarRoute,
-  CategorySlugRoute: CategorySlugRoute,
+  CategoriaSlugRoute: CategoriaSlugRoute,
   PublicacionPostIdRoute: PublicacionPostIdRoute,
 }
 export const routeTree = rootRouteImport

@@ -4,7 +4,7 @@ import { SearchPage } from "@/components/nexociudad/pages";
 import { CityProvider } from "@/components/nexociudad/shared";
 
 export const Route = createFileRoute("/buscar")({
-  validateSearch: (search: Record<string, unknown>) => ({ q: typeof search.q === "string" ? search.q : "" }),
+  validateSearch: (search: Record<string, unknown>) => ({ q: typeof search["q"] === "string" ? search["q"] : "" }),
   head: () => ({ meta: [
     { title: "Buscar información | NexoCiudad Huánuco" },
     { name: "description", content: "Busca noticias, servicios, eventos y orientación para la ciudad de Huánuco." },

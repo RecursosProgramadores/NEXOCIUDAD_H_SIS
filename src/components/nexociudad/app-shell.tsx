@@ -7,9 +7,11 @@ import {
   ChevronDown,
   Compass,
   Home,
-  Map,
+  Map as MapIcon,
   Menu,
+  Newspaper,
   Plus,
+  Route as RouteIcon,
   Search,
   X,
 } from "lucide-react";
@@ -21,21 +23,14 @@ import { CategoryIcon, DistrictPicker, NexoMark } from "./shared";
 
 const primaryLinks = [
   { to: "/", label: "Inicio", icon: Home },
-  { to: "/categoria/noticias", label: "Noticias", icon: NewspaperIcon },
-  { to: "/categoria/alertas", label: "Alertas", icon: Bell },
-  { to: "/categoria/transito", label: "Tránsito", icon: RouteIcon },
-  { to: "/categoria/agua", label: "Servicios", icon: Compass },
+  { slug: "noticias", label: "Noticias", icon: Newspaper },
+  { slug: "alertas", label: "Alertas", icon: Bell },
+  { slug: "transito", label: "Tránsito", icon: RouteIcon },
+  { slug: "agua", label: "Servicios", icon: Compass },
   { to: "/agenda", label: "Agenda", icon: CalendarDays },
-  { to: "/mapa", label: "Mapa", icon: Map },
+  { to: "/mapa", label: "Mapa", icon: MapIcon },
   { to: "/explorar", label: "Explorar", icon: Compass },
 ];
-
-function NewspaperIcon(props: React.ComponentProps<typeof Search>) {
-  return <CategoryIcon name="newspaper" className={props.className} />;
-}
-function RouteIcon(props: React.ComponentProps<typeof Search>) {
-  return <CategoryIcon name="route" className={props.className} />;
-}
 
 export function AppShell({ children }: { children: ReactNode }) {
   const pathname = useRouterState({ select: (state) => state.location.pathname });
@@ -72,9 +67,13 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="nc-sidebar-city"><span className="nc-sidebar-label">TU CIUDAD</span><strong><span className="nc-city-pin">H</span>Huánuco<ChevronDown /></strong><small>Perú · Región Huánuco</small></div>
           <nav aria-label="Navegación principal" className="nc-primary-nav">
             <span className="nc-sidebar-label">DESCUBRE</span>
-            {primaryLinks.map(({ to, label, icon: Icon }) => (
-              <Link key={label} to={to as "/"} onClick={() => setMenuOpen(false)} activeOptions={{ exact: to === "/" }} className="nc-nav-link" activeProps={{ className: "nc-nav-link is-active" }}><Icon aria-hidden="true" />{label}{label === "Alertas" && <span className="nc-nav-dot" />}</Link>
-            ))}
+            {primaryLinks.map((item) => {
+              const Icon = item.icon;
+              if ("slug" in item) {
+                return <Link key={item.label} to="/categoria/$slug" params={{ slug: item.slug }} onClick={() => setMenuOpen(false)} className="nc-nav-link" activeProps={{ className: "nc-nav-link is-active" }}><Icon aria-hidden="true" />{item.label}{item.label === "Alertas" && <span className="nc-nav-dot" />}</Link>;
+              }
+              return <Link key={item.label} to={item.to} onClick={() => setMenuOpen(false)} activeOptions={{ exact: item.to === "/" }} className="nc-nav-link" activeProps={{ className: "nc-nav-link is-active" }}><Icon aria-hidden="true" />{item.label}</Link>;
+            })}
           </nav>
           <div className="nc-category-nav">
             <div className="nc-sidebar-category-title"><span className="nc-sidebar-label">CATEGORÍAS</span><Link to="/explorar" aria-label="Ver todas las categorías"><ArrowRight /></Link></div>
@@ -103,7 +102,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <nav className="nc-bottom-nav" aria-label="Navegación móvil">
         <Link to="/" activeOptions={{ exact: true }} activeProps={{ className: "is-active" }}><Home /><span>Inicio</span></Link>
         <Link to="/explorar" activeProps={{ className: "is-active" }}><Compass /><span>Explorar</span></Link>
-        <Link to="/mapa" activeProps={{ className: "is-active" }}><Map /><span>Mapa</span></Link>
+        <Link to="/mapa" activeProps={{ className: "is-active" }}><MapIcon /><span>Mapa</span></Link>
         <Link to="/agenda" activeProps={{ className: "is-active" }}><CalendarDays /><span>Agenda</span></Link>
         <Link to="/reportar" activeProps={{ className: "is-active" }}><Plus /><span>Reportar</span></Link>
       </nav>

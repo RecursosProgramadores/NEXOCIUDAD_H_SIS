@@ -15,7 +15,7 @@ import {
   GraduationCap,
   HeartPulse,
   Landmark,
-  Map,
+  Map as MapIcon,
   MapPin,
   Menu,
   MessagesSquare,
@@ -171,4 +171,4 @@ export function InlineNotice({ children }: { children: ReactNode }) {
   return <div className="nc-inline-notice"><Check aria-hidden="true" />{children}</div>;
 }
 
-export { Button, Bell, Map, Menu, Search, X };
+export { Button, Bell, MapIcon, Menu, Search, X };
