@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/nexociudad/app-shell";
 import { CategoryPage } from "@/components/nexociudad/pages";
-import { CityProvider } from "@/components/nexociudad/shared";
 import { getCategory } from "@/lib/nexociudad-data";
 
 export const Route = createFileRoute("/categoria/$slug")({
@@ -20,5 +19,5 @@ export const Route = createFileRoute("/categoria/$slug")({
 
 function CategoryRoute() {
   const { slug } = Route.useParams();
-  return <CityProvider><AppShell><CategoryPage slug={slug} /></AppShell></CityProvider>;
+  return <AppShell><CategoryPage slug={slug} /></AppShell>;
 }

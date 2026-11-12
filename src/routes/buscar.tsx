@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/nexociudad/app-shell";
 import { SearchPage } from "@/components/nexociudad/pages";
-import { CityProvider } from "@/components/nexociudad/shared";
 
 export const Route = createFileRoute("/buscar")({
   validateSearch: (search: Record<string, unknown>) => ({ q: typeof search["q"] === "string" ? search["q"] : "" }),
@@ -17,5 +16,5 @@ export const Route = createFileRoute("/buscar")({
 
 function SearchRoute() {
   const { q } = Route.useSearch();
-  return <CityProvider><AppShell><SearchPage query={q} /></AppShell></CityProvider>;
+  return <AppShell><SearchPage query={q} /></AppShell>;
 }

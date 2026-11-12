@@ -51,7 +51,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <kbd>⌘ K</kbd>
         </form>
         <div className="nc-header-actions">
-          <Button type="button" variant="ghost" size="icon" className="nc-notifications" aria-label="Notificaciones próximamente" title="Notificaciones próximamente"><Bell /></Button>
+          <span className="nc-notification-note"><Bell />Notificaciones próximamente</span>
           <Button asChild className="nc-report-button"><Link to="/reportar"><Plus />Reportar</Link></Button>
           <Button type="button" variant="ghost" size="icon" className="nc-menu-button" aria-label={menuOpen ? "Cerrar navegación" : "Abrir navegación"} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
         </div>
@@ -78,7 +78,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <div className="nc-category-nav">
             <div className="nc-sidebar-category-title"><span className="nc-sidebar-label">CATEGORÍAS</span><Link to="/explorar" aria-label="Ver todas las categorías"><ArrowRight /></Link></div>
             <div className="nc-category-nav-list">
-              {categories.slice(0, 10).map((category) => <Link key={category.slug} to="/categoria/$slug" params={{ slug: category.slug }} onClick={() => setMenuOpen(false)} className={`nc-category-nav-link${activeTitle === category.shortTitle ? " is-active" : ""}`}><CategoryIcon name={category.icon} />{category.shortTitle}</Link>)}
+              {categories.map((category) => <Link key={category.slug} to="/categoria/$slug" params={{ slug: category.slug }} onClick={() => setMenuOpen(false)} className={`nc-category-nav-link${activeTitle === category.shortTitle ? " is-active" : ""}`}><CategoryIcon name={category.icon} />{category.shortTitle}</Link>)}
             </div>
             <Link to="/explorar" className="nc-all-categories">Ver las 16 categorías <ArrowRight /></Link>
           </div>

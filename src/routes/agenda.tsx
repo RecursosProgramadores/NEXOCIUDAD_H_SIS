@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/nexociudad/app-shell";
 import { EventsPage } from "@/components/nexociudad/pages";
-import { CityProvider } from "@/components/nexociudad/shared";
 
 export const Route = createFileRoute("/agenda")({
   head: () => ({ meta: [
@@ -11,5 +10,5 @@ export const Route = createFileRoute("/agenda")({
     { property: "og:description", content: "Actividades y momentos para compartir en Huánuco." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
   ] }),
-  component: () => <CityProvider><AppShell><EventsPage /></AppShell></CityProvider>,
+  component: () => <AppShell><EventsPage /></AppShell>,
 });

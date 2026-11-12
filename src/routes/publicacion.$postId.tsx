@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/nexociudad/app-shell";
 import { DetailPage } from "@/components/nexociudad/pages";
-import { CityProvider } from "@/components/nexociudad/shared";
 import { getPost, getPostCategory } from "@/lib/nexociudad-data";
 
 export const Route = createFileRoute("/publicacion/$postId")({
@@ -20,5 +19,5 @@ export const Route = createFileRoute("/publicacion/$postId")({
 
 function DetailRoute() {
   const { postId } = Route.useParams();
-  return <CityProvider><AppShell><DetailPage postId={postId} /></AppShell></CityProvider>;
+  return <AppShell><DetailPage postId={postId} /></AppShell>;
 }

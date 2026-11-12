@@ -1,18 +1,15 @@
 import { useMemo, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import {
-  ArrowDownRight,
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   CalendarDays,
   Check,
   Clock3,
-  Compass,
   FileText,
   MapPin,
   Map as MapIcon,
-  Navigation,
   Search,
   Share2,
   ShieldAlert,
@@ -23,8 +20,8 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { categories, getCategory, getPost, posts, type CityPost } from "@/lib/nexociudad-data";
-import { CategoryGrid, CategoryIcon, DemoNotice, DistrictPicker, EmptyState, InlineNotice, PageTitle, PostCard, SectionHeading, SectionLink, useCityDistrict } from "./shared";
+import { categories, filterPostsByDistrict, getCategory, getPost, posts, type CityPost } from "@/lib/nexociudad-data";
+import { CategoryGrid, CategoryIcon, DemoNotice, DistrictPicker, EmptyState, PageTitle, PostCard, SectionHeading, SectionLink, useCityDistrict } from "./shared";
 import cityView from "@/assets/huanuco-city.jpg";
 
 const quickAccess = [
@@ -35,13 +32,9 @@ const quickAccess = [
   { slug: "noticias", icon: "newspaper" },
 ];
 
-function postsForDistrict(items: CityPost[], district: string) {
-  return district === "Todos" ? items : items.filter((post) => post.district === district);
-}
-
 export function HomePage() {
   const { district } = useCityDistrict();
-  const currentPosts = postsForDistrict(posts, district);
+  const currentPosts = filterPostsByDistrict(posts, district);
   const recentPosts = currentPosts.filter((post) => post.category !== "eventos").slice(0, 3);
   const featuredEvent = currentPosts.find((post) => post.category === "eventos") ?? posts.find((post) => post.category === "eventos");
   return (
@@ -116,7 +109,7 @@ export function CategoryPage({ slug }: { slug: string }) {
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState("Todo");
   if (!category) return <div className="nc-page nc-content-page"><PageTitle eyebrow="CATEGORÍA" title="No encontramos este tema." description="Explora las categorías para encontrar otra sección de Huánuco." /><CategoryGrid /></div>;
-  const categoryPosts = postsForDistrict(posts.filter((post) => post.category === slug), district).filter((post) => `${post.title} ${post.summary} ${post.district}`.toLowerCase().includes(query.toLowerCase())).filter((post) => kind === "Todo" || post.kind === kind);
+  const categoryPosts = filterPostsByDistrict(posts.filter((post) => post.category === slug), district).filter((post) => `${post.title} ${post.summary} ${post.district}`.toLowerCase().includes(query.toLowerCase())).filter((post) => kind === "Todo" || post.kind === kind);
   const kinds = ["Todo", ...new Set(posts.filter((post) => post.category === slug).map((post) => post.kind))];
   return <div className="nc-page nc-content-page"><PageTitle eyebrow={`${category.group.toUpperCase()} · HUÁNUCO`} title={category.title} description={category.description} action={<DistrictPicker />} /><DemoNotice /><div className="nc-list-tools"><label className="nc-list-search"><Search /><Input value={query} onChange={(event) => setQuery(event.target.value)} placeholder={`Buscar en ${category.shortTitle.toLowerCase()}...`} aria-label={`Buscar en ${category.shortTitle}`} /></label><div className="nc-filter-chips" role="group" aria-label="Filtrar por tipo">{kinds.map((item) => <Button key={item} type="button" size="sm" variant={kind === item ? "default" : "outline"} onClick={() => setKind(item)}>{item}</Button>)}</div></div><div className="nc-results-count">{categoryPosts.length} {categoryPosts.length === 1 ? "publicación" : "publicaciones"}<span>Ordenadas por fecha</span></div><div className="nc-post-list nc-post-list--wide">{categoryPosts.length ? categoryPosts.map((post) => <PostCard key={post.id} post={post} />) : <EmptyState title="No hay resultados con estos filtros" description="Prueba otro término o elige todos los distritos." />}</div></div>;
 }
@@ -142,8 +135,11 @@ function NexoMark() {
 export function EventsPage() {
   const [view, setView] = useState("Semana");
   const { district } = useCityDistrict();
-  const events = postsForDistrict(posts.filter((post) => post.category === "eventos"), district);
-  return <div className="nc-page nc-content-page"><PageTitle eyebrow="AGENDA · HUÁNUCO" title="La ciudad también se encuentra." description="Actividades y momentos para compartir en Huánuco." action={<DistrictPicker />} /><DemoNotice /><div className="nc-calendar-toolbar"><div className="nc-calendar-date"><CalendarDays /><strong>Noviembre 2026</strong></div><div className="nc-view-switch" role="tablist" aria-label="Vista de agenda">{["Día", "Semana", "Mes"].map((item) => <Button key={item} type="button" size="sm" variant={view === item ? "secondary" : "ghost"} role="tab" aria-selected={view === item} onClick={() => setView(item)}>{item}</Button>)}</div></div><div className={`nc-calendar-grid nc-calendar-grid--${view.toLowerCase()}`}>{["Lun 09", "Mar 10", "Mié 11", "Jue 12", "Vie 13", "Sáb 14", "Dom 15"].map((day) => <div key={day} className="nc-calendar-day"><span>{day}</span>{day === "Jue 12" && events.map((event) => <Link key={event.id} to="/publicacion/$postId" params={{ postId: event.id }} className="nc-calendar-event"><i />{event.title}</Link>)}</div>)}</div><div className="nc-agenda-list"><SectionHeading title="Próximamente" />{events.length ? events.map((event) => <PostCard key={event.id} post={event} />) : <EmptyState title="No hay eventos en este distrito" description="Elige todos los distritos para ver actividades de demostración." />}</div><p className="nc-caveat">Las fechas y actividades de esta agenda son ejemplos, no convocatorias confirmadas.</p></div>;
+  const events = filterPostsByDistrict(posts.filter((post) => post.category === "eventos"), district);
+  const weekDays = ["Lun 09", "Mar 10", "Mié 11", "Jue 12", "Vie 13", "Sáb 14", "Dom 15"];
+  const monthDays = [...Array.from({ length: 6 }, (_, index) => `blank-${index}`), ...Array.from({ length: 30 }, (_, index) => `Nov ${index + 1}`)];
+  const calendarDays = view === "Día" ? ["Jue 12"] : view === "Mes" ? monthDays : weekDays;
+  return <div className="nc-page nc-content-page"><PageTitle eyebrow="AGENDA · HUÁNUCO" title="La ciudad también se encuentra." description="Actividades y momentos para compartir en Huánuco." action={<DistrictPicker />} /><DemoNotice /><div className="nc-calendar-toolbar"><div className="nc-calendar-date"><CalendarDays /><strong>Noviembre 2026</strong></div><div className="nc-view-switch" role="tablist" aria-label="Vista de agenda">{["Día", "Semana", "Mes"].map((item) => <Button key={item} type="button" size="sm" variant={view === item ? "secondary" : "ghost"} role="tab" aria-selected={view === item} onClick={() => setView(item)}>{item}</Button>)}</div></div><div className={`nc-calendar-grid nc-calendar-grid--${view.toLowerCase()}`}>{calendarDays.map((day, index) => <div key={`${day}-${index}`} className={`nc-calendar-day${day.startsWith("blank-") ? " is-blank" : ""}`}><span>{day.startsWith("blank-") ? "" : day}</span>{day === "Jue 12" && events.map((event) => <Link key={event.id} to="/publicacion/$postId" params={{ postId: event.id }} className="nc-calendar-event"><i />{event.title}</Link>)}</div>)}</div><div className="nc-agenda-list"><SectionHeading title="Próximamente" />{events.length ? events.map((event) => <PostCard key={event.id} post={event} />) : <EmptyState title="No hay eventos en este distrito" description="Elige todos los distritos para ver actividades de demostración." />}</div><p className="nc-caveat">Las fechas y actividades de esta agenda son ejemplos, no convocatorias confirmadas.</p></div>;
 }
 
 const mapFilters = categories.filter((category) => ["alertas", "transito", "obras", "comunidad"].includes(category.slug));
@@ -159,12 +155,13 @@ export function MapPage() {
 export function ReportPage() {
   const [submitted, setSubmitted] = useState(false);
   const [consent, setConsent] = useState(false);
+  const [mapLocationSelected, setMapLocationSelected] = useState(false);
   function submitReport(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setSubmitted(true);
   }
   if (submitted) return <div className="nc-page nc-content-page nc-report-page"><div className="nc-report-success"><span><Check /></span><p className="nc-eyebrow">REPORTE DE DEMOSTRACIÓN</p><h1>Gracias por ayudar a cuidar tu ciudad.</h1><p>Este envío es solo una simulación. No se guardó ni se publicó ningún dato.</p><div className="nc-success-actions"><Button type="button" variant="default" onClick={() => setSubmitted(false)}>Enviar otro reporte</Button><Button asChild variant="outline"><Link to="/">Volver al inicio</Link></Button></div></div></div>;
-  return <div className="nc-page nc-content-page nc-report-page"><PageTitle eyebrow="COMUNIDAD · HUÁNUCO" title="Tu ciudad también se construye con tu voz." description="Comparte una situación de tu zona. Los reportes no se publican automáticamente." /><div className="nc-report-layout"><form className="nc-report-form" onSubmit={submitReport}><div className="nc-form-section-heading"><span>01</span><div><h2>¿Qué está pasando?</h2><p>Cuéntanos lo esencial para ubicar el caso.</p></div></div><div className="nc-form-grid"><label className="nc-form-field"><span>Categoría <b>*</b></span><select required defaultValue=""><option value="" disabled>Elige una categoría</option>{categories.filter((item) => ["transito", "obras", "agua", "electricidad", "comunidad", "seguridad"].includes(item.slug)).map((category) => <option key={category.slug} value={category.shortTitle}>{category.shortTitle}</option>)}</select></label><label className="nc-form-field"><span>Distrito <b>*</b></span><select required defaultValue=""><option value="" disabled>Elige un distrito</option>{["Huánuco", "Amarilis", "Pillco Marca"].map((name) => <option key={name}>{name}</option>)}</select></label><label className="nc-form-field nc-form-field--full"><span>Calle o referencia <b>*</b></span><Input required placeholder="Ej. cerca del parque principal" /></label><label className="nc-form-field nc-form-field--full"><span>Descripción <b>*</b></span><Textarea required minLength={15} placeholder="Describe la situación con el mayor detalle posible..." /></label><label className="nc-form-field"><span>Fecha aproximada</span><Input type="date" /></label><label className="nc-form-field"><span>Hora aproximada</span><Input type="time" /></label></div><div className="nc-form-section-heading nc-form-section-heading--second"><span>02</span><div><h2>Un poco más de contexto</h2><p>Opcional; no se almacena en esta demostración.</p></div></div><label className="nc-form-field nc-upload-field"><span>Fotografía <small>OPCIONAL</small></span><Input type="file" accept="image/*" /><small>Imagen opcional · hasta 10 MB</small></label><label className="nc-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required /><span>Entiendo que este formulario es una demostración y no enviaré información personal. <b>*</b></span></label><div className="nc-report-submit"><Button type="submit" disabled={!consent}>Enviar reporte de demostración<ArrowRight /></Button><span><ShieldAlert />Tu reporte no se publicará automáticamente.</span></div></form><aside className="nc-report-aside"><div className="nc-report-aside-top"><span><Sparkles /></span><p className="nc-eyebrow">PARTICIPA</p><h3>Una ciudad mejor empieza por escuchar.</h3><p>La información compartida ayuda a entender los temas que importan en cada barrio.</p></div><div className="nc-report-aside-note"><TriangleAlert /><p>Esta versión es de demostración. Tus respuestas no se envían ni se guardan.</p></div><Link to="/categoria/$slug" params={{ slug: "comunidad" }} className="nc-text-link">Ver reportes de la comunidad<ArrowRight /></Link></aside></div></div>;
+  return <div className="nc-page nc-content-page nc-report-page"><PageTitle eyebrow="COMUNIDAD · HUÁNUCO" title="Tu ciudad también se construye con tu voz." description="Comparte una situación de tu zona. Los reportes no se publican automáticamente." /><div className="nc-report-layout"><form className="nc-report-form" onSubmit={submitReport}><div className="nc-form-section-heading"><span>01</span><div><h2>¿Qué está pasando?</h2><p>Cuéntanos lo esencial para ubicar el caso.</p></div></div><div className="nc-form-grid"><label className="nc-form-field"><span>Categoría <b>*</b></span><select required defaultValue=""><option value="" disabled>Elige una categoría</option>{categories.filter((item) => ["transito", "obras", "agua", "electricidad", "comunidad", "seguridad"].includes(item.slug)).map((category) => <option key={category.slug} value={category.shortTitle}>{category.shortTitle}</option>)}</select></label><label className="nc-form-field"><span>Distrito <b>*</b></span><select required defaultValue=""><option value="" disabled>Elige un distrito</option>{["Huánuco", "Amarilis", "Pillco Marca"].map((name) => <option key={name}>{name}</option>)}</select></label><label className="nc-form-field nc-form-field--full"><span>Calle o referencia <b>*</b></span><Input required placeholder="Ej. cerca del parque principal" /></label><div className="nc-form-field nc-form-field--full"><span>Ubicación en el mapa <small>OPCIONAL</small></span><Button type="button" variant="outline" className="nc-location-button" onClick={() => setMapLocationSelected(!mapLocationSelected)}><MapPin />{mapLocationSelected ? "Ubicación de demostración seleccionada" : "Seleccionar ubicación de demostración"}<span>{mapLocationSelected ? <Check /> : <ArrowRight />}</span></Button><small className="nc-location-help">Sin ubicación real ni servicio de mapas activo.</small></div><label className="nc-form-field nc-form-field--full"><span>Descripción <b>*</b></span><Textarea required minLength={15} placeholder="Describe la situación con el mayor detalle posible..." /></label><label className="nc-form-field"><span>Fecha aproximada</span><Input type="date" /></label><label className="nc-form-field"><span>Hora aproximada</span><Input type="time" /></label></div><div className="nc-form-section-heading nc-form-section-heading--second"><span>02</span><div><h2>Un poco más de contexto</h2><p>Opcional; no se almacena en esta demostración.</p></div></div><label className="nc-form-field nc-upload-field"><span>Fotografía <small>OPCIONAL</small></span><Input type="file" accept="image/*" /><small>Imagen opcional · hasta 10 MB</small></label><label className="nc-consent"><input type="checkbox" checked={consent} onChange={(event) => setConsent(event.target.checked)} required /><span>Entiendo que este formulario es una demostración y no enviaré información personal. <b>*</b></span></label><div className="nc-report-submit"><Button type="submit" disabled={!consent}>Enviar reporte de demostración<ArrowRight /></Button><span><ShieldAlert />Tu reporte no se publicará automáticamente.</span></div></form><aside className="nc-report-aside"><div className="nc-report-aside-top"><span><Sparkles /></span><p className="nc-eyebrow">PARTICIPA</p><h3>Una ciudad mejor empieza por escuchar.</h3><p>La información compartida ayuda a entender los temas que importan en cada barrio.</p></div><div className="nc-report-aside-note"><TriangleAlert /><p>Esta versión es de demostración. Tus respuestas no se envían ni se guardan.</p></div><Link to="/categoria/$slug" params={{ slug: "comunidad" }} className="nc-text-link">Ver reportes de la comunidad<ArrowRight /></Link></aside></div></div>;
 }
 
 export function PrivacyPage() {

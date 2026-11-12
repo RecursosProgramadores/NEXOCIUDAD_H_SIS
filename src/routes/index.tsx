@@ -1,7 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell } from "@/components/nexociudad/app-shell";
 import { HomePage } from "@/components/nexociudad/pages";
-import { CityProvider } from "@/components/nexociudad/shared";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -18,5 +17,5 @@ export const Route = createFileRoute("/")({
 });
 
 function HomeRoute() {
-  return <CityProvider><AppShell><HomePage /></AppShell></CityProvider>;
+  return <AppShell><HomePage /></AppShell>;
 }

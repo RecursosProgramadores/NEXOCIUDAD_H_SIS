@@ -208,7 +208,8 @@
 .nc-global-search input::placeholder { color: var(--nc-ink-muted); }
 .nc-global-search kbd { color: var(--nc-ink-muted); border: 1px solid var(--nc-line); border-radius: 3px; padding: 3px 5px; font-size: 10px; white-space: nowrap; }
 .nc-header-actions { margin-left: auto; display: flex; align-items: center; gap: 10px; }
-.nc-notifications { color: var(--nc-ink-muted); }
+.nc-notification-note { display: flex; align-items: center; gap: 6px; padding: 0 5px; color: var(--nc-ink-muted); font-size: 9px; white-space: nowrap; }
+.nc-notification-note svg { width: 14px; height: 14px; }
 .nc-report-button { background: var(--nc-navy); color: var(--primary-foreground); border-radius: 4px; font-weight: 650; }
 .nc-report-button:hover { background: var(--nc-navy-soft); }
 .nc-report-button a { display: inline-flex; align-items: center; gap: 8px; }
@@ -452,6 +453,7 @@
 .nc-view-switch .button { height: 28px; padding: 0 10px; font-size: 9px; }
 .nc-calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); margin-top: 14px; border-top: 1px solid var(--nc-line); border-left: 1px solid var(--nc-line); }
 .nc-calendar-day { min-height: 130px; padding: 9px 7px; background: var(--background); border-right: 1px solid var(--nc-line); border-bottom: 1px solid var(--nc-line); color: var(--nc-ink-muted); font-size: 9px; }
+.nc-calendar-day.is-blank { background: var(--nc-canvas); }
 .nc-calendar-event { display: block; margin-top: 10px; padding: 7px 6px; color: var(--nc-navy); background: color-mix(in oklab, var(--nc-turquoise) 22%, var(--background)); border-left: 2px solid var(--nc-turquoise-deep); border-radius: 2px; text-decoration: none; font-size: 8px; line-height: 1.4; }
 .nc-calendar-event i { display: inline-block; width: 5px; height: 5px; margin-right: 4px; border-radius: 50%; background: var(--nc-turquoise-deep); vertical-align: middle; }
 .nc-agenda-list { margin-top: 32px; }
@@ -524,6 +526,10 @@
 .nc-form-field > span b, .nc-consent b { color: var(--nc-coral); }
 .nc-form-field input, .nc-form-field select { height: 37px; min-width: 0; border: 1px solid var(--nc-line); border-radius: 3px; background: var(--background); color: var(--nc-navy); font: 10px "Inter", sans-serif; }
 .nc-form-field select { padding: 0 9px; }
+.nc-location-button { min-height: 37px; height: auto; display: flex; justify-content: flex-start; white-space: normal; text-align: left; font-size: 10px; }
+.nc-location-button > span { display: inline-flex; align-items: center; margin-left: auto; }
+.nc-location-button > span svg { width: 14px; height: 14px; }
+.nc-location-help { color: var(--nc-ink-muted); font-size: 8px; }
 .nc-form-field textarea { min-height: 91px; resize: vertical; border: 1px solid var(--nc-line); border-radius: 3px; font-size: 10px; }
 .nc-form-field--full { grid-column: 1 / -1; }
 .nc-form-section-heading--second { padding-top: 16px; }
@@ -609,7 +615,7 @@
   .nc-header-location > svg { width: 12px; }
   .nc-location-pulse { width: 6px; height: 6px; }
   .nc-header-actions { gap: 2px; margin-left: 0; }
-  .nc-notifications, .nc-header-actions > .nc-report-button { display: none; }
+  .nc-notification-note, .nc-header-actions > .nc-report-button { display: none; }
   .nc-menu-button { display: inline-flex; width: 34px; height: 34px; }
   .nc-mobile-search-wrap { display: block; padding: 8px 14px 9px; background: var(--background); border-bottom: 1px solid var(--nc-line); }
   .nc-global-search--mobile { max-width: none; height: 36px; }

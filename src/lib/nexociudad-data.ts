@@ -72,3 +72,7 @@ export function getPost(id: string) {
 export function getPostCategory(post: CityPost) {
   return getCategory(post.category);
 }
+
+export function filterPostsByDistrict(items: CityPost[], district: District | "Todos") {
+  return district === "Todos" ? items : items.filter((post) => post.district === district);
+}
