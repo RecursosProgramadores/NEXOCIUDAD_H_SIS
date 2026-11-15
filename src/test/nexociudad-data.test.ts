@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { categories, districts, filterPostsByDistrict, posts } from "@/lib/nexociudad-data";
+import { categories, districts, filterPostsByDistrict, getPostDateKey, posts } from "@/lib/nexociudad-data";
 
 describe("NexoCiudad public demonstration content", () => {
   it("includes the 16 requested public categories", () => {
@@ -24,5 +24,14 @@ describe("NexoCiudad public demonstration content", () => {
     const amarilisPosts = filterPostsByDistrict(posts, "Amarilis");
     expect(amarilisPosts.length).toBeGreaterThan(0);
     expect(amarilisPosts.every((post) => post.district === "Amarilis")).toBe(true);
+  });
+
+  it("keeps the November demonstration event on its published local calendar date", () => {
+    const event = posts.find((post) => post.category === "eventos");
+    expect(event).toBeDefined();
+    if (!event) return;
+    expect(event.published).toBe("12 nov 2026");
+    expect(getPostDateKey(event)).toBe("2026-11-12");
+    expect(new Date(`${getPostDateKey(event)}T00:00:00Z`).getUTCDay()).toBe(4);
   });
 });

@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { AppShell } from "@/components/nexociudad/app-shell";
 import { DetailPage } from "@/components/nexociudad/pages";
 import { getPost, getPostCategory } from "@/lib/nexociudad-data";
 
 export const Route = createFileRoute("/publicacion/$postId")({
+  beforeLoad: ({ params }) => {
+    if (!getPost(params.postId)) throw notFound();
+  },
   head: ({ params }) => {
     const post = getPost(params.postId);
     const title = post ? `${post.title} | NexoCiudad` : "Publicación | NexoCiudad Huánuco";

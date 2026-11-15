@@ -73,6 +73,35 @@ export function getPostCategory(post: CityPost) {
   return getCategory(post.category);
 }
 
+const spanishMonths: Record<string, number> = {
+  ene: 0,
+  feb: 1,
+  mar: 2,
+  abr: 3,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  ago: 7,
+  sep: 8,
+  oct: 9,
+  nov: 10,
+  dic: 11,
+};
+
+export function getPostDateKey(post: CityPost) {
+  const match = /^(\d{1,2})\s+([a-z]{3})\s+(\d{4})$/i.exec(post.published.trim());
+  if (!match) return undefined;
+
+  const day = Number(match[1]);
+  const month = spanishMonths[match[2].toLowerCase()];
+  const year = Number(match[3]);
+  if (month === undefined || day < 1 || day > 31) return undefined;
+
+  const date = new Date(Date.UTC(year, month, day));
+  if (date.getUTCMonth() !== month || date.getUTCDate() !== day) return undefined;
+  return date.toISOString().slice(0, 10);
+}
+
 export function filterPostsByDistrict(items: CityPost[], district: District | "Todos") {
   return district === "Todos" ? items : items.filter((post) => post.district === district);
 }

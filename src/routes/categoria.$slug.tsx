@@ -1,9 +1,12 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { AppShell } from "@/components/nexociudad/app-shell";
 import { CategoryPage } from "@/components/nexociudad/pages";
 import { getCategory } from "@/lib/nexociudad-data";
 
 export const Route = createFileRoute("/categoria/$slug")({
+  beforeLoad: ({ params }) => {
+    if (!getCategory(params.slug)) throw notFound();
+  },
   head: ({ params }) => {
     const category = getCategory(params.slug);
     const title = `${category?.title ?? "Categoría"} | NexoCiudad Huánuco`;
