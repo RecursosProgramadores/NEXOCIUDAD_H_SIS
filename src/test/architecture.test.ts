@@ -147,10 +147,16 @@ describe("la web pública no descarga el panel", () => {
     }
     return seen;
   };
-  const heavy = ["lib/supabase.ts", "lib/panel/session.ts", "lib/panel/content.ts"];
+  const heavy = [
+    "lib/supabase.ts",
+    "lib/panel/session.ts",
+    "lib/panel/content.ts",
+    ...Object.keys(graph).filter((name) => name.startsWith("lib/panel/editorial/")),
+  ];
   const routes = readdirSync(join(root, "routes")).map((name) => `routes/${name}`);
 
   it("reconoce lo que una pantalla del panel sí necesita", () => {
+    expect(heavy.length).toBeGreaterThan(15);
     expect(reach(["routes/panel.obras.$id.tsx"])).toContain("lib/supabase.ts");
     expect(startupImports(join(root, "routes/panel.obras.index.tsx"))).toEqual([
       "lib/panel/filters.ts",
@@ -194,6 +200,7 @@ describe("cada módulo se puede cargar el primero", () => {
   const modules = import.meta.glob([
     "../lib/*.ts",
     "../lib/city/*.ts",
+    "../lib/panel/editorial/*.ts",
     "../domains/**/*.ts",
     // Fallaba al cargarse antes que el resto.
     "../components/nexociudad/works-detail.tsx",

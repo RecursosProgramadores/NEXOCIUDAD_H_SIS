@@ -33,7 +33,7 @@ Esto ahorra descarga; no protege nada. Cualquiera puede pedir esos archivos: lo 
 | `src/lib/lima-time.ts`            | Hora de Perú. Ningún otro archivo la calcula                                      |
 | `src/lib/panel/filters.ts`        | Filtros de los listados del panel. Es lo único del panel que carga la web pública |
 | `src/lib/panel/entry.ts`          | Entrada al panel: comprueba la sesión. Se carga solo al abrirlo                   |
-| `src/lib/panel/content.ts`        | Formularios y estados de todo el contenido editorial                              |
+| `src/lib/panel/content.ts`        | Entrada al contenido editorial: solo reexporta `lib/panel/editorial/`             |
 | `src/lib/panel/permissions.ts`    | Qué enseña el panel a cada rol. La seguridad real es RLS                          |
 | `src/lib/panel/database.types.ts` | Tipos generados desde Supabase                                                    |
 
@@ -116,6 +116,21 @@ Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/arc
 
 `src/test/city-queries.test.ts` fija los filtros de cada consulta: sin ellos se vería un borrador.
 
+### Contenido del panel
+
+`src/lib/panel/content.ts` es la entrada; el código está en `src/lib/panel/editorial/`:
+
+| Archivo                                               | Qué hace                                                          |
+| ----------------------------------------------------- | ----------------------------------------------------------------- |
+| Uno por módulo: `works.ts`, `alerts.ts`, `health.ts`… | Campos del formulario y qué se completa o se comprueba al guardar |
+| `registry.ts`                                         | Une todos los tipos de contenido                                  |
+| `fields.ts`, `checks.ts`                              | Campos y comprobaciones comunes                                   |
+| `form.ts`                                             | Pasa del formulario a los valores, y al revés                     |
+| `queries.ts`                                          | Listado, ficha, historial y opciones                              |
+| `save.ts`                                             | Crear, guardar, copiar y cambiar de estado                        |
+
+Un tipo nuevo necesita su archivo y su línea en `registry.ts`. Quién puede hacer cada cosa lo decide RLS. `src/test/panel-content.test.ts` fija qué se pide y qué se envía en cada operación.
+
 ### Filtros
 
 Alertas, Obras, Electricidad y Educación comparten `src/lib/filters.ts` (reglas) y `src/components/nexociudad/filters.tsx` (buscador, selector, día, «Más filtros» y «Quitar filtros»). Cada página decide qué filtra. Lo elegido va en la dirección, sin sumar pasos al botón Atrás; lo que se escribe en el buscador, no. `src/test/filters.test.tsx` lo comprueba con la ruta real.
@@ -135,7 +150,7 @@ La base guarda momentos exactos. El día y la hora que ve una persona son siempr
 | 5       | Obras como primer dominio separado (`domains/works/`)       | Hecha     |
 | 6       | Partir `city-content.ts` por responsabilidades (`lib/city`) | Hecha     |
 | 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Hecha     |
-| 8       | Partir `panel/content.ts` por tipo de contenido             | Pendiente |
+| 8       | Partir `panel/content.ts` por tipo de contenido             | Hecha     |
 | 9       | Partir reportes y editor, y reforzar permisos               | Pendiente |
 
 Cada paso va en su propia entrega, no cambia comportamiento y deja el archivo antiguo reexportando hasta que nadie lo use.

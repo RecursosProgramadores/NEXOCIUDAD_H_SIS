@@ -31,6 +31,7 @@ Todo lo construido desde el commit `32f6cc8`.
 - Obras es el primer módulo con sus tipos, reglas y datos separados.
 - Las consultas del contenido público, su conversión y la búsqueda van en archivos distintos, con pruebas de qué se pide a la base.
 - Alertas, Obras, Electricidad y Educación comparten sus filtros, con pruebas de navegación.
+- Los formularios del panel van en un archivo por módulo, con pruebas de lectura, creación, edición, revisión y estados.
 
 ### Retirado
 
