@@ -228,6 +228,75 @@ describe("Formulario de reporte", () => {
   });
 });
 
+describe("Privacidad del envío", () => {
+  const place = { latitude: -9.93, longitude: -76.24 };
+  const addPlace = async () => {
+    const getCurrentPosition = vi.fn((done: (position: unknown) => void) =>
+      done({ coords: place }),
+    );
+    vi.stubGlobal("navigator", { ...navigator, geolocation: { getCurrentPosition } });
+    expect(getCurrentPosition).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: /Agregar mi ubicación/ }));
+    await screen.findByRole("button", { name: /Ubicación agregada/ });
+  };
+
+  it("la ubicación solo viaja si se agrega, y se puede quitar", async () => {
+    renderForm();
+    await fillRequired();
+    await addPlace();
+    fireEvent.click(screen.getByRole("button", { name: /Ubicación agregada/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Enviar reporte/ }));
+    await screen.findByText("REPORTE CIUDADANO · RECIBIDO");
+    expect(sent[0]).toMatchObject({ p_latitude: null, p_longitude: null });
+
+    cleanup();
+    renderForm();
+    await fillRequired();
+    await addPlace();
+    fireEvent.click(screen.getByRole("button", { name: /Enviar reporte/ }));
+    await screen.findByText("REPORTE CIUDADANO · RECIBIDO");
+    expect(sent[1]).toMatchObject({ p_latitude: -9.93, p_longitude: -76.24 });
+  });
+
+  it("una corrección no arrastra la ubicación que se agregó antes", async () => {
+    renderForm();
+    await fillRequired();
+    await addPlace();
+    fireEvent.click(screen.getByRole("radio", { name: /corrección/i }));
+    await screen.findByRole("option", { name: "dato incorrecto" });
+    fill(/^Categoría/, "dato-incorrecto");
+    fill(/^Distrito/, "llata");
+    fill(/^Contenido que hay/, "Título ficticio");
+    fireEvent.click(screen.getByRole("button", { name: /Enviar corrección/ }));
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toMatchObject({ p_kind: "correction", p_latitude: null, p_longitude: null });
+  });
+
+  it("sin aceptar la privacidad no se puede enviar", async () => {
+    renderForm();
+    await fillRequired();
+    fireEvent.click(screen.getByRole("checkbox"));
+    expect(screen.getByRole("button", { name: /Enviar reporte/ })).toBeDisabled();
+  });
+
+  it("los datos personales no quedan en pantalla, en la dirección ni en el navegador", async () => {
+    renderForm();
+    await fillRequired();
+    fill(/^Nombre/, "Persona Ficticia");
+    fill(/^Teléfono/, "900 000 000");
+    fireEvent.click(screen.getByRole("button", { name: /Enviar reporte/ }));
+    await screen.findByText("REPORTE CIUDADANO · RECIBIDO");
+    expect(sent[0]).toMatchObject({ p_contact_phone: "900 000 000" });
+    const left = [
+      document.body.textContent,
+      window.location.href,
+      ...Object.values({ ...localStorage }),
+      ...Object.values({ ...sessionStorage }),
+    ].join(" ");
+    expect(left).not.toMatch(/Persona Ficticia|900 000 000/);
+  });
+});
+
 describe("Fotos del reporte", () => {
   const photoList = () => within(screen.getByRole("list", { name: "Fotos agregadas" }));
   const choose = (...files: File[]) =>

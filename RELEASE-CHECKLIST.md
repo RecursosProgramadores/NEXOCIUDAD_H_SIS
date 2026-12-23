@@ -39,6 +39,7 @@ Una entrega sale de un commit concreto. Si algo no se cumple, no se publica.
 - [ ] Las fechas de la agenda y de los avisos coinciden con la hora de Perú.
 - [ ] Un reporte de prueba con foto llega al panel y se retira después.
 - [ ] Entrar al panel funciona, y cada rol ve solo sus módulos.
+- [ ] Con una cuenta de prueba por rol, la base también rechaza lo que ese rol no puede hacer.
 - [ ] En el panel, un borrador de prueba se crea, se edita, pasa a revisión y se archiva, y su historial lo muestra.
 - [ ] Abrir una dirección del panel sin sesión lleva al acceso, y después de entrar vuelve a ella.
 

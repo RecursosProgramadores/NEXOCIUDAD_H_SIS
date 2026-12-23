@@ -32,6 +32,7 @@ Todo lo construido desde el commit `32f6cc8`.
 - Las consultas del contenido público, su conversión y la búsqueda van en archivos distintos, con pruebas de qué se pide a la base.
 - Alertas, Obras, Electricidad y Educación comparten sus filtros, con pruebas de navegación.
 - Los formularios del panel van en un archivo por módulo, con pruebas de lectura, creación, edición, revisión y estados.
+- El editor y el formulario de reportes se dividen en piezas, con pruebas de lo que ve y hace cada rol y de la privacidad del envío.
 
 ### Retirado
 

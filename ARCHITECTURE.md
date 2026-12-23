@@ -131,6 +131,17 @@ Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/arc
 
 Un tipo nuevo necesita su archivo y su línea en `registry.ts`. Quién puede hacer cada cosa lo decide RLS. `src/test/panel-content.test.ts` fija qué se pide y qué se envía en cada operación.
 
+### Editor y formulario de reportes
+
+| Página                                     | Piezas                                                                                     |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| `components/panel/content-editor-page.tsx` | `components/panel/editor/`: formulario, campos, circuito editorial, control y seguimientos |
+| `components/nexociudad/report-page.tsx`    | `components/nexociudad/report/`: textos, campos, avisos, ubicación, fotos y confirmación   |
+
+El envío de un reporte y sus fotos sigue en la página: es lo que decide qué datos salen. Qué cambio de estado puede hacer cada persona está en `lib/panel/permissions.ts`; `editor/transitions.ts` solo lo ajusta a cada tipo de contenido.
+
+`src/test/panel-roles.test.tsx` comprueba qué módulos abre cada rol y qué puede hacer en el editor y en los reportes. Mira lo que enseña la interfaz, no RLS: eso exige una cuenta de prueba por rol.
+
 ### Filtros
 
 Alertas, Obras, Electricidad y Educación comparten `src/lib/filters.ts` (reglas) y `src/components/nexociudad/filters.tsx` (buscador, selector, día, «Más filtros» y «Quitar filtros»). Cada página decide qué filtra. Lo elegido va en la dirección, sin sumar pasos al botón Atrás; lo que se escribe en el buscador, no. `src/test/filters.test.tsx` lo comprueba con la ruta real.
@@ -141,16 +152,16 @@ La base guarda momentos exactos. El día y la hora que ve una persona son siempr
 
 ### Orden de migración
 
-| Entrega | Qué                                                         | Estado    |
-| ------- | ----------------------------------------------------------- | --------- |
-| 1       | Romper el círculo entre seis módulos (`validity.ts`)        | Hecha     |
-| 2       | Tipos comunes en `city-item.ts`                             | Hecha     |
-| 3       | Panel fuera de lo que descarga la web pública               | Hecha     |
-| 4       | Fechas de Perú en un solo sitio (`lima-time.ts`)            | Hecha     |
-| 5       | Obras como primer dominio separado (`domains/works/`)       | Hecha     |
-| 6       | Partir `city-content.ts` por responsabilidades (`lib/city`) | Hecha     |
-| 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Hecha     |
-| 8       | Partir `panel/content.ts` por tipo de contenido             | Hecha     |
-| 9       | Partir reportes y editor, y reforzar permisos               | Pendiente |
+| Entrega | Qué                                                         | Estado |
+| ------- | ----------------------------------------------------------- | ------ |
+| 1       | Romper el círculo entre seis módulos (`validity.ts`)        | Hecha  |
+| 2       | Tipos comunes en `city-item.ts`                             | Hecha  |
+| 3       | Panel fuera de lo que descarga la web pública               | Hecha  |
+| 4       | Fechas de Perú en un solo sitio (`lima-time.ts`)            | Hecha  |
+| 5       | Obras como primer dominio separado (`domains/works/`)       | Hecha  |
+| 6       | Partir `city-content.ts` por responsabilidades (`lib/city`) | Hecha  |
+| 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Hecha  |
+| 8       | Partir `panel/content.ts` por tipo de contenido             | Hecha  |
+| 9       | Partir reportes y editor, y reforzar permisos               | Hecha  |
 
 Cada paso va en su propia entrega, no cambia comportamiento y deja el archivo antiguo reexportando hasta que nadie lo use.
