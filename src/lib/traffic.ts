@@ -5,9 +5,9 @@
 import { z } from "zod";
 
 import type { CityItem } from "@/lib/city-content";
-import { isCurrent } from "@/lib/map-items";
 import { normalizeText } from "@/lib/nexociudad-data";
 import type { SecurityGuide } from "@/lib/security";
+import { isCurrent } from "@/lib/validity";
 
 export const TRAFFIC = "transito";
 

@@ -24,6 +24,7 @@ La web pública nunca importa nada del panel. El panel sí puede reutilizar piez
 | `src/lib/nexociudad-api.ts`       | Lectura pública por REST. Valida cada respuesta                  |
 | `src/lib/supabase.ts`             | Cliente con sesión, solo para el panel                           |
 | `src/lib/city-content.ts`         | Reúne todo lo publicado. Lo usan casi todos los módulos públicos |
+| `src/lib/validity.ts`             | Qué sigue vigente. No importa nada al ejecutarse                 |
 | `src/lib/panel/content.ts`        | Formularios y estados de todo el contenido editorial             |
 | `src/lib/panel/permissions.ts`    | Qué enseña el panel a cada rol. La seguridad real es RLS         |
 | `src/lib/panel/database.types.ts` | Tipos generados desde Supabase                                   |
@@ -89,15 +90,18 @@ src/
 
 Reglas de dependencia: `routes → components → domains → infrastructure`. Un dominio no importa a otro; lo común va en `lib`.
 
+Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/architecture.test.ts`. Los imports de tipos no cuentan, porque desaparecen al compilar.
+
 ### Orden de migración
 
-| Paso | Qué                                                   | Por qué primero                                    |
-| ---- | ----------------------------------------------------- | -------------------------------------------------- |
-| 1    | Sacar tipos y utilidades comunes de `city-content.ts` | Diez módulos se importan en círculo a través de él |
-| 2    | Reportes y Comunidad                                  | Maneja datos personales                            |
-| 3    | Permisos y sesión                                     | Controla el acceso al panel                        |
-| 4    | Alertas y Tránsito                                    | Un error puede confundir en una emergencia         |
-| 5    | Partir `panel/content.ts` por tipo de contenido       | Los demás módulos dependen de él                   |
-| 6    | El resto, un módulo por entrega                       | Riesgo bajo                                        |
+| Paso | Qué                                                  | Por qué primero                                  |
+| ---- | ---------------------------------------------------- | ------------------------------------------------ |
+| 1    | Romper el círculo entre seis módulos (`validity.ts`) | Hecho. Fallaba según qué archivo cargara primero |
+| 1b   | Sacar los tipos comunes de `city-content.ts`         | Diez módulos aún se cruzan en los tipos          |
+| 2    | Reportes y Comunidad                                 | Maneja datos personales                          |
+| 3    | Permisos y sesión                                    | Controla el acceso al panel                      |
+| 4    | Alertas y Tránsito                                   | Un error puede confundir en una emergencia       |
+| 5    | Partir `panel/content.ts` por tipo de contenido      | Los demás módulos dependen de él                 |
+| 6    | El resto, un módulo por entrega                      | Riesgo bajo                                      |
 
 Cada paso va en su propia entrega, no cambia comportamiento y deja el archivo antiguo reexportando hasta que nadie lo use.

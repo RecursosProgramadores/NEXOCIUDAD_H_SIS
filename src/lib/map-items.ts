@@ -4,6 +4,7 @@ import { filterByDistrict, type CityItem } from "@/lib/city-content";
 import type { Coordinates } from "@/lib/map-config";
 import { isIncident, isPower, powerState, powerStateLabel } from "@/lib/power";
 import { roadStates } from "@/lib/traffic";
+import { isCurrent, started } from "@/lib/validity";
 import { isWork, workState, workStateLabel, workTone } from "@/lib/works";
 
 export const mapKinds = [
@@ -59,13 +60,7 @@ export function mapKind(item: CityItem): MapKind | null {
   return item.point ? "notice" : null;
 }
 
-const started = (item: CityItem, now: number) => Date.parse(item.date) <= now;
-
-/** Vigente. La base ya lo filtra; esto cubre lo que vence con la página abierta. */
-export function isCurrent(item: CityItem, now: number) {
-  if (item.until !== null && Date.parse(item.until) <= now) return false;
-  return item.type !== "closure" || started(item, now);
-}
+export { isCurrent };
 
 /** Ocurre en este momento. Lugares y servicios lo están mientras sigan publicados. */
 export function isActiveNow(item: CityItem, now: number) {
