@@ -9,7 +9,7 @@ Una sola aplicación con dos partes: la web pública, que se pinta en el servido
 | Rutas          | `src/routes/`               | Dirección, metadatos, carga inicial             | Reglas ni consultas              |
 | Presentación   | `src/components/nexociudad` | Web pública                                     | Llamar a Supabase                |
 | Presentación   | `src/components/panel`      | Panel                                           | Llamar a Supabase                |
-| Base visual    | `src/components/ui`         | Componentes de Lovable y Radix                  | Conocer NexoCiudad               |
+| Base visual    | `src/components/ui`         | Componentes de shadcn/ui y Radix                | Conocer NexoCiudad               |
 | Datos públicos | `src/lib/*.ts`              | Consultas, validación con zod y reglas públicas | Importar `components` ni `panel` |
 | Datos internos | `src/lib/panel/`            | Consultas, permisos y acciones del panel        | Importar `components`            |
 | Base de datos  | Supabase                    | RLS, funciones y auditoría. Es quien decide     |                                  |
@@ -75,8 +75,7 @@ Todos leen datos reales de Supabase. Tabla principal de cada uno:
 | `src/routeTree.gen.ts`             | `bun run dev` o `bun run build`. Se guarda en Git |
 | `bun.lock`                         | `bun install`. Se guarda en Git                   |
 | `src/lib/panel/database.types.ts`  | Se generan de nuevo tras cambiar la base          |
-| `supabase/migrations/`, `drizzle/` | Los gestiona Lovable. Aquí no existen             |
-| Bloque LOVABLE de `AGENTS.md`      | Lovable                                           |
+| `supabase/migrations/`, `drizzle/` | La base se cambia en Supabase. Aquí no existen    |
 | `.output/`, `dist/`                | Salida de la compilación. Nunca van a Git         |
 
 ## Hacia dónde va

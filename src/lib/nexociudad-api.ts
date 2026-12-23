@@ -1,8 +1,7 @@
 // Acceso a la base de datos de NexoCiudad. Los componentes no deben llamar a la API directamente.
 //
 // Usa la API REST de Supabase con la clave pública: los permisos los decide la base de datos.
-// Nunca pongas aquí una clave service_role. Las dos variables las define la integración de
-// Supabase en Lovable.
+// Nunca pongas aquí una clave service_role. Las dos variables están descritas en .env.example.
 import { z } from "zod";
 
 import { fromLima, limaToday } from "@/lib/lima-time";

@@ -3,9 +3,7 @@
 Información y participación ciudadana para Huánuco, Perú. Dominio previsto,
 todavía sin comprar: `nexociudad.com`.
 
-TanStack Start, React 19, Vite, Tailwind y Supabase. El proyecto nació en
-[Lovable](https://lovable.dev/projects/08918874-3b5c-4e74-b9d1-ad48e08a0ddb) y sigue conectado: lo
-que llega a `main` también se sincroniza allí. Lee `AGENTS.md` antes de cambiar la base.
+TanStack Start, React 19, Vite, Tailwind y Supabase. Lee `AGENTS.md` antes de cambiar la base.
 
 ## Trabajar en local
 

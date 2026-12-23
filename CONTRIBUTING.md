@@ -37,7 +37,7 @@ Las pruebas no usan la base real. Lo que toca permisos, formularios o fotos se p
 
 ## Reglas
 
-- Una rama por tarea y un pull request hacia `main`. Nunca directo a `main`: se sincroniza con Lovable y se publica.
+- Una rama por tarea y un pull request hacia `main`. Nunca directo a `main`: es lo que se publica.
 - No reescribas historia ya subida: ni `rebase`, ni `amend`, ni `force push`.
 - La base de datos no se cambia desde aquí. Lee `AGENTS.md`.
 - Los componentes no llaman a Supabase: eso va en `src/lib`.
