@@ -242,7 +242,9 @@ describe("Página de Noticias", () => {
   it("distingue vacío de fallo", async () => {
     publications = [];
     show(<NewsPage />);
-    expect(await screen.findByText("Aún no hay noticias publicadas")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("heading", { level: 2, name: "Aún no hay noticias publicadas" }),
+    ).toBeInTheDocument();
     cleanup();
     vi.stubGlobal("fetch", async () => new Response("", { status: 500 }));
     show(<NewsPage />);

@@ -216,6 +216,7 @@ export function NewsPage({ initial }: { initial?: LoadedNews }) {
 
       {news.data && items.length === 0 && (
         <EmptyState
+          heading="h2"
           icon={<Newspaper />}
           title="Aún no hay noticias publicadas"
           description="Cada noticia se verifica antes de salir. Aquí aparecerán las primeras."

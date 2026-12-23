@@ -428,15 +428,17 @@ export function EmptyState({
   title,
   description,
   icon = <Search />,
+  heading: Heading = "h3",
 }: {
   title: string;
   description: string;
   icon?: ReactNode;
+  heading?: "h2" | "h3";
 }) {
   return (
     <div className="nc-empty-state">
       <span aria-hidden="true">{icon}</span>
-      <h3>{title}</h3>
+      <Heading>{title}</Heading>
       <p>{description}</p>
     </div>
   );
