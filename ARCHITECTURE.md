@@ -27,7 +27,7 @@ Esto ahorra descarga; no protege nada. Cualquiera puede pedir esos archivos: lo 
 | `src/server.ts`                   | Errores del servidor y `noindex` fuera del dominio oficial                        |
 | `src/lib/nexociudad-api.ts`       | Lectura pública por REST. Valida cada respuesta                                   |
 | `src/lib/supabase.ts`             | Cliente con sesión, solo para el panel                                            |
-| `src/lib/city-content.ts`         | Reúne todo lo publicado. Lo usan casi todos los módulos públicos                  |
+| `src/lib/city-content.ts`         | Entrada al contenido publicado: solo reexporta `lib/city/`                        |
 | `src/lib/city-item.ts`            | Tipos de un contenido público. No ejecuta nada                                    |
 | `src/lib/validity.ts`             | Qué sigue vigente. No importa nada al ejecutarse                                  |
 | `src/lib/lima-time.ts`            | Hora de Perú. Ningún otro archivo la calcula                                      |
@@ -102,6 +102,20 @@ Reglas de dependencia: `routes → components → domains → infrastructure`. U
 
 Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/architecture.test.ts`. Los imports de tipos no cuentan, porque desaparecen al compilar.
 
+### Contenido público
+
+`src/lib/city-content.ts` es la entrada; el código está en `src/lib/city/`:
+
+| Archivo                                                                              | Qué hace                                      |
+| ------------------------------------------------------------------------------------ | --------------------------------------------- |
+| `queries.ts`                                                                         | Qué se pide a Supabase y cada cuánto          |
+| `publication.ts`, `event.ts`, `service.ts`, `place.ts`, `closure.ts`, `community.ts` | Valida cada fila y la convierte en `CityItem` |
+| `rows.ts`                                                                            | Piezas comunes de esas filas                  |
+| `labels.ts`                                                                          | Nombres que se muestran                       |
+| `search.ts`                                                                          | Buscar y filtrar lo ya cargado                |
+
+`src/test/city-queries.test.ts` fija los filtros de cada consulta: sin ellos se vería un borrador.
+
 ### Fechas
 
 La base guarda momentos exactos. El día y la hora que ve una persona son siempre los de Perú y salen de `src/lib/lima-time.ts`, sea cual sea la zona horaria del servidor o del navegador. `src/test/lima-time.test.ts` comprueba la medianoche y que nadie repita el cálculo.
@@ -115,7 +129,7 @@ La base guarda momentos exactos. El día y la hora que ve una persona son siempr
 | 3       | Panel fuera de lo que descarga la web pública               | Hecha     |
 | 4       | Fechas de Perú en un solo sitio (`lima-time.ts`)            | Hecha     |
 | 5       | Obras como primer dominio separado (`domains/works/`)       | Hecha     |
-| 6       | Partir `city-content.ts` por responsabilidades              | Pendiente |
+| 6       | Partir `city-content.ts` por responsabilidades (`lib/city`) | Hecha     |
 | 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Pendiente |
 | 8       | Partir `panel/content.ts` por tipo de contenido             | Pendiente |
 | 9       | Partir reportes y editor, y reforzar permisos               | Pendiente |

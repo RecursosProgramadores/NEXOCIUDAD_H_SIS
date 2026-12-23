@@ -73,7 +73,9 @@ describe("imports en círculo", () => {
   it("reconoce un círculo, y lee los imports de verdad", () => {
     expect(findCycle({ a: ["b"], b: ["c"], c: ["b"] })).toEqual(["b", "c", "b"]);
     expect(findCycle({ a: ["b", "c"], b: ["c"], c: [] })).toEqual([]);
-    expect(graph["lib/city-content.ts"]).toContain("lib/traffic.ts");
+    expect(graph["lib/city/service.ts"]).toContain("lib/traffic.ts");
+    // Un archivo que solo reexporta también cuenta.
+    expect(graph["lib/city-content.ts"]).toContain("lib/city/queries.ts");
     // Solo usa su tipo: al ejecutarse no lo carga.
     expect(graph["lib/traffic.ts"]).not.toContain("lib/city-content.ts");
   });
@@ -163,7 +165,7 @@ describe("la web pública no descarga el panel", () => {
   it("ni a través de los componentes y datos públicos", () => {
     const publicFiles = Object.keys(graph).filter(
       (name) =>
-        /^(components\/nexociudad\/|domains\/|lib\/[^/]+$)/.test(name) &&
+        /^(components\/nexociudad\/|domains\/|lib\/(city\/)?[^/]+$)/.test(name) &&
         name !== "lib/supabase.ts",
     );
     expect(publicFiles.length).toBeGreaterThan(60);
@@ -191,6 +193,7 @@ describe("los dominios", () => {
 describe("cada módulo se puede cargar el primero", () => {
   const modules = import.meta.glob([
     "../lib/*.ts",
+    "../lib/city/*.ts",
     "../domains/**/*.ts",
     // Fallaba al cargarse antes que el resto.
     "../components/nexociudad/works-detail.tsx",
