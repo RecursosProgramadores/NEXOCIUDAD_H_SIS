@@ -329,7 +329,15 @@ export function ItemLink({
   );
 }
 
-export function PostCard({ item, compact = false }: { item: CityItem; compact?: boolean }) {
+export function PostCard({
+  item,
+  compact = false,
+  heading: Heading = "h3",
+}: {
+  item: CityItem;
+  compact?: boolean;
+  heading?: "h2" | "h3";
+}) {
   const category = useCatalogs().getCategory(item.category);
   // Una alerta ya cerrada se lee, pero no llama la atención.
   const alert =
@@ -346,7 +354,7 @@ export function PostCard({ item, compact = false }: { item: CityItem; compact?: 
           </span>
           <StatusTag tag={item.tag} />
         </span>
-        <h3>{item.title}</h3>
+        <Heading>{item.title}</Heading>
         <p>{item.summary}</p>
         <span className="nc-post-meta">
           <span>

@@ -50,7 +50,9 @@ function ItemList({
   heading?: "h2" | "h3";
 }) {
   if (items.length)
-    return items.map((item) => <PostCard key={`${item.type}-${item.ref}`} item={item} />);
+    return items.map((item) => (
+      <PostCard key={`${item.type}-${item.ref}`} item={item} heading={heading} />
+    ));
   return ready ? <EmptyState heading={heading} title={title} description={description} /> : null;
 }
 

@@ -16,6 +16,8 @@ import { SearchPage } from "@/components/nexociudad/pages";
 import { CityProvider, DistrictPicker } from "@/components/nexociudad/shared";
 import { fetchCityContent, searchItems, searchWords, type CityItem } from "@/lib/city-content";
 
+import { expectEmptyNotice, headingJumps } from "./heading-order";
+
 const row = (slug: string, title: string, district: string | null) => ({
   slug,
   title,
@@ -172,5 +174,20 @@ describe("Búsqueda", () => {
     show(<SearchPage query="puente" />);
     fireEvent.click(await screen.findByRole("button", { name: "Ver 1 más en otros distritos" }));
     expect(screen.getByRole("status")).toHaveTextContent("2 resultados");
+  });
+
+  it("los títulos de los resultados van en h2, sin saltar desde el h1", async () => {
+    show(<SearchPage query="puente" />);
+    const results = await screen.findAllByRole("heading", { name: /Puente ficticio/ });
+    expect(results.map(({ tagName }) => tagName)).toEqual(["H2", "H2"]);
+    expect(document.querySelectorAll("h1")).toHaveLength(1);
+    expect(headingJumps()).toEqual([]);
+  });
+
+  it("sin resultados, el aviso también va en h2", async () => {
+    show(<SearchPage query="zzzz" />);
+    expect(await screen.findByText("No encontramos coincidencias")).toBeInTheDocument();
+    expect(screen.queryByRole("heading", { name: /ficticio/ })).toBeNull();
+    expectEmptyNotice("No encontramos coincidencias", 2);
   });
 });

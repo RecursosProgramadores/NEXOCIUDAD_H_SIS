@@ -571,7 +571,7 @@ button.nc-hero-all { width: 100%; background: none; border: 0; cursor: pointer; 
 .nc-tag.is-attention { color: var(--nc-navy); background: var(--nc-amber-soft); border-color: var(--nc-amber); }
 .nc-tag.is-verified { color: var(--nc-turquoise-deep); background: var(--nc-turquoise-soft); border-color: transparent; }
 .nc-tag.is-official { color: var(--primary-foreground); background: var(--nc-navy); border-color: transparent; }
-.nc-post-card h3 { margin: 10px 0 5px; font: 700 17px/1.35 "Montserrat", sans-serif; overflow-wrap: anywhere; }
+.nc-post-card :is(h2, h3) { margin: 10px 0 5px; font: 700 17px/1.35 "Montserrat", sans-serif; overflow-wrap: anywhere; }
 .nc-post-card p { margin: 0; color: var(--nc-ink-muted); font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
 .nc-post-meta { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: auto; padding-top: 12px; color: var(--nc-navy); font-size: 13px; }
 .nc-post-meta span { display: inline-flex; align-items: center; gap: 5px; }
