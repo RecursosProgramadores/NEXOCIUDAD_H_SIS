@@ -10,6 +10,7 @@ import {
   filterByDistrict,
   searchItems,
   searchWords,
+  steadyOrder,
   type CityItem,
   type LoadedContent,
 } from "@/lib/city-content";
@@ -191,7 +192,7 @@ export function SearchPage({
   // «¿Qué está pasando?» no nombra un tema: se responde con lo último del lugar.
   const asking = searchWords(query).length === 0;
   const latest = asking
-    ? filterByDistrict(content.data ?? [], district)
+    ? filterByDistrict(steadyOrder(content.data ?? []), district)
         .filter(({ type }) => type !== "place" && type !== "service")
         .sort((a, b) => Number(b.district === district) - Number(a.district === district))
         .slice(0, 6)

@@ -12,10 +12,17 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { HomePage } from "@/components/nexociudad/home-page";
 import { MapPage } from "@/components/nexociudad/map-page";
+import { SearchPage } from "@/components/nexociudad/pages";
 import { PowerPage } from "@/components/nexociudad/power-page";
 import { CityProvider } from "@/components/nexociudad/shared";
 import { WorksPage } from "@/components/nexociudad/works-page";
-import { fetchCityContent, fetchFacilities, steadyOrder, type CityItem } from "@/lib/city-content";
+import {
+  fetchCityContent,
+  fetchFacilities,
+  searchItems,
+  steadyOrder,
+  type CityItem,
+} from "@/lib/city-content";
 import { mapItems } from "@/lib/map-items";
 import { splitPower } from "@/lib/power";
 import { isWork, splitWorks } from "@/lib/works";
@@ -287,6 +294,88 @@ describe("la portada", () => {
       titled(slug, { published_at: `2026-12-1${index}T15:00:00Z` }),
     );
     expect(await home(rows)).toBe("Ficha d,Ficha c,Ficha b");
+  });
+});
+
+describe("la búsqueda", () => {
+  const search = async (query = "puente") =>
+    refs(searchItems(await fetchCityContent(config), query, []));
+  const bridge = (slug: string, more: Row = {}) =>
+    work(slug, { title: "Puente ficticio", ...more });
+
+  it("con la misma fecha da el mismo orden llegue como llegue", async () => {
+    const rows = ["d", "b", "a", "c"].map((slug) => bridge(slug));
+    // La base entrega estos empates en 24 órdenes distintos.
+    expect(
+      await results(rows, "publications", async () => refs(await fetchCityContent(config))),
+    ).toHaveLength(24);
+    expect(await results(rows, "publications", () => search())).toEqual([["a", "b", "c", "d"]]);
+  });
+
+  it("repetida varias veces no cambia", async () => {
+    const rows = ["c", "a", "b"].map((slug) => bridge(slug));
+    for (let time = 0; time < 10; time += 1) {
+      rows.push(rows.shift()!);
+      serve({ publications: rows });
+      expect(await search()).toEqual(["a", "b", "c"]);
+    }
+  });
+
+  it("la relevancia y la fecha mandan antes que el desempate", async () => {
+    const rows = [
+      // Solo lo nombra en el resumen: va detrás, aunque empate en fecha y su dirección sea menor.
+      bridge("a", { title: "Obra ficticia", summary: "Cerca del puente" }),
+      bridge("d"),
+      bridge("c"),
+      bridge("b", { published_at: "2026-12-10T15:00:00Z" }),
+      bridge("z", { published_at: "2026-12-19T15:00:00Z" }),
+    ];
+    expect(await results(rows, "publications", () => search())).toEqual([
+      ["z", "c", "d", "b", "a"],
+    ]);
+  });
+
+  it("sin empates queda igual que antes", async () => {
+    const rows = ["a", "c", "b"].map((slug, index) =>
+      bridge(slug, { published_at: `2026-12-1${index}T15:00:00Z` }),
+    );
+    expect(await results(rows, "publications", () => search())).toEqual([["b", "c", "a"]]);
+    serve({ publications: rows });
+    expect(await search()).toEqual(refs(await fetchCityContent(config)));
+    expect(await search("inexistente")).toEqual([]);
+  });
+
+  /** Lo que enseña la página, en orden. */
+  async function page(query: string, rows: Row[]) {
+    serve({ publications: rows });
+    const items = await fetchCityContent(config);
+    const router = createRouter({
+      routeTree: createRootRoute({
+        component: () => <SearchPage query={query} initial={{ items, loadedAt: now }} />,
+      }),
+      history: createMemoryHistory(),
+    });
+    render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CityProvider>
+          <RouterProvider router={router as never} />
+        </CityProvider>
+      </QueryClientProvider>,
+    );
+    const titles = await screen.findAllByRole("heading", { name: /^Ficha / });
+    cleanup();
+    return titles.map(({ textContent }) => textContent).join();
+  }
+  const cards = ["d", "h", "b", "f", "a", "g", "c", "e"].map((slug) =>
+    work(slug, { title: `Ficha ${slug}` }),
+  );
+  const names = (slugs: string) => [...slugs].map((slug) => `Ficha ${slug}`).join();
+  it.each([
+    ["con un tema enseña todos en el mismo orden", "ficha", names("abcdefgh")],
+    ["sin un tema enseña siempre las mismas seis novedades", "¿Qué está pasando?", names("abcdef")],
+  ])("%s", async (_, query, expected) => {
+    for (const start of cards.keys())
+      expect(await page(query, [...cards.slice(start), ...cards.slice(0, start)])).toBe(expected);
   });
 });
 

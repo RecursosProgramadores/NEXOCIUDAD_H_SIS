@@ -38,6 +38,7 @@ Todo lo construido desde el commit `32f6cc8`.
 
 - Los contenidos con la misma fecha o el mismo nombre ya no cambian de orden al recargar en Obras, Electricidad y el mapa.
 - La portada muestra siempre las mismas obras cuando varias comparten fecha.
+- Los resultados de búsqueda con la misma fecha o el mismo nombre ya no cambian de orden al recargar.
 
 ### Retirado
 

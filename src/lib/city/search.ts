@@ -4,6 +4,7 @@ import type { CityItem } from "@/lib/city-item";
 import { ALL_DISTRICTS } from "@/lib/district-choice";
 import { normalizeText, type CityCategory } from "@/lib/nexociudad-data";
 import { topicNames } from "@/lib/tourism";
+import { steadyOrder } from "./steady-order";
 
 /** Lo que vale para toda la ciudad aparece en cualquier distrito. */
 export function filterByDistrict(items: CityItem[], district: string) {
@@ -38,7 +39,10 @@ export const searchWords = (query: string) =>
     .filter((word) => !fillers.has(word))
     .map((word) => (word.length > 4 ? word.replace(/([lnrdj])es$|s$/, "$1") : word));
 
-/** Deben estar todas las palabras, en cualquier orden. Primero, lo que las tiene en el título. */
+/**
+ * Deben estar todas las palabras, en cualquier orden. Primero, lo que las tiene en el título; después,
+ * el orden de siempre. Lo que empata también en eso queda fijo con `steadyOrder`.
+ */
 export function searchItems(items: CityItem[], query: string, categories: CityCategory[]) {
   const words = searchWords(query);
   if (!words.length) return [];
@@ -46,7 +50,7 @@ export function searchItems(items: CityItem[], query: string, categories: CityCa
     const known = ` ${toWords(text).join(" ")}`;
     return words.filter((word) => !known.includes(` ${word}`)).length;
   };
-  return items
+  return steadyOrder(items)
     .filter(
       (item) =>
         !missing(
