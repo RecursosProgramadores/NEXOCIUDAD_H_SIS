@@ -15,7 +15,6 @@ import {
   MapPin,
   MapPinOff,
   Phone,
-  Search,
   ShieldCheck,
   SlidersHorizontal,
   Users,
@@ -23,7 +22,6 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useNow } from "@/hooks/use-now";
 import { formatDay, formatShortMonth } from "@/lib/calendar";
 import { itemKey, sourceLabel, type CityItem, type LoadedContent } from "@/lib/city-content";
@@ -47,11 +45,13 @@ import {
   type EducationStatus,
   type Opportunity,
 } from "@/lib/education";
+import { knownValue, zonesOf } from "@/lib/filters";
 import { closingPhrase } from "@/lib/jobs";
 import { DAY, toLimaDay } from "@/lib/lima-time";
+import { FilterSummary, SearchBox, Select } from "./filters";
 import { SchoolMark } from "./map-kind";
 import { MapView } from "./map-view";
-import { DirectionsButton, PopupCard, Select, useMapCard } from "./procedures-page";
+import { DirectionsButton, PopupCard, useMapCard } from "./procedures-page";
 import {
   ContentStatus,
   EmptyState,
@@ -118,9 +118,7 @@ export function EducationPage({
     () => splitEducation(content.data ?? []),
     [content.data],
   );
-  const zones = new Map(districts.map(({ slug, name }) => [slug, name]));
-  for (const { district } of [...opportunities, ...schools])
-    if (district) zones.set(toSlug(district), district);
+  const zones = zonesOf(districts, [...opportunities, ...schools], toSlug);
   const info = opportunities.map(({ education }) => education);
   const types = used(
     educationTypes,
@@ -133,7 +131,7 @@ export function EducationPage({
   const known: EducationFilters = {
     ...filters,
     tema: types.find(([type]) => type === filters.tema)?.[0],
-    distrito: filters.distrito && zones.has(filters.distrito) ? filters.distrito : undefined,
+    distrito: knownValue(filters.distrito, zones.keys()),
     nivel: filters.nivel && filters.nivel in educationLevels ? filters.nivel : undefined,
     entidad: entities.find(([slug]) => slug === filters.entidad)?.[0],
   };
@@ -165,16 +163,12 @@ export function EducationPage({
         description="Aprendizaje, convocatorias y oportunidades educativas."
       />
       <div className="nc-tramites-hero nc-biz-hero">
-        <label className="nc-list-search">
-          <Search aria-hidden="true" />
-          <Input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Ej. beca, admisión, curso…"
-            aria-label="Buscar una oportunidad o una institución"
-          />
-        </label>
+        <SearchBox
+          value={query}
+          onChange={setQuery}
+          placeholder="Ej. beca, admisión, curso…"
+          label="Buscar una oportunidad o una institución"
+        />
         <Select
           label="Distrito"
           all="Todos los distritos"
@@ -255,21 +249,14 @@ export function EducationPage({
           </details>
         </>
       )}
-      <p className="nc-results-count" role="status">
-        {filtering && content.data && `${total} ${total === 1 ? "resultado" : "resultados"}`}
-        {filtering && (
-          <Button
-            type="button"
-            variant="link"
-            onClick={() => {
-              setQuery("");
-              onChange({});
-            }}
-          >
-            Quitar filtros
-          </Button>
-        )}
-      </p>
+      <FilterSummary
+        filtering={filtering}
+        text={content.data && `${total} ${total === 1 ? "resultado" : "resultados"}`}
+        onClear={() => {
+          setQuery("");
+          onChange({});
+        }}
+      />
       {content.data && filtering && total === 0 && (
         <EmptyState
           title="No encontramos nada con estos filtros"

@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import {
   ArrowRight,
   BadgeCheck,
-  ChevronDown,
   CircleCheck,
   CircleHelp,
   CirclePause,
@@ -13,18 +12,16 @@ import {
   Info,
   MapPin,
   MapPinOff,
-  Search,
   type LucideIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useNow } from "@/hooks/use-now";
 import { formatDay, formatMoment, toLimaDay } from "@/lib/calendar";
 import { itemKey, type LoadedContent } from "@/lib/city-content";
+import { knownValue, latestMoment, namesBySlug, zonesOf } from "@/lib/filters";
 import { districtCenters } from "@/lib/map-config";
 import { powerPhotos } from "@/lib/power-photos";
-import { districtSlug } from "@/lib/traffic";
 import {
   isWork,
   matchesWork,
@@ -45,10 +42,11 @@ import {
   type WorkState,
   type WorkTone,
 } from "@/lib/works";
+import { FilterSummary, MoreFilters, SearchBox, Select } from "./filters";
 import { WorkIcon, WorkLabel, WorkMark } from "./map-kind";
 import { MapView, type MapPoint } from "./map-view";
 import { PhotoCredits } from "./photo-credits";
-import { PopupCard, Select, useMapCard } from "./procedures-page";
+import { PopupCard, useMapCard } from "./procedures-page";
 import {
   ContentStatus,
   EmptyState,
@@ -120,27 +118,22 @@ export function WorksPage({
   const works = useMemo(() => (content.data ?? []).filter(isWork), [content.data]);
   const map = useMapCard();
 
-  const zones = new Map(districts.map(({ slug, name }) => [slug, name]));
-  for (const { district } of works) if (district) zones.set(districtSlug(district), district);
+  const zones = zonesOf(districts, works);
   const types = Object.keys(workTypes).filter((type) =>
     works.some(({ work }) => work.type === type),
   );
   const states = (Object.keys(workStates) as WorkState[]).filter((state) =>
     works.some((item) => workState(item, now) === state),
   );
-  const institutions = new Map(
-    works.flatMap(({ work }) =>
-      work.institution ? [[districtSlug(work.institution), work.institution] as const] : [],
-    ),
-  );
+  const institutions = namesBySlug(works.map(({ work }) => work.institution));
   const years = workYears(works);
   // Un valor de la dirección que ya no existe no deja la página vacía.
   const known: WorkFilters = {
-    tema: filters.tema && types.includes(filters.tema) ? filters.tema : undefined,
-    distrito: filters.distrito && zones.has(filters.distrito) ? filters.distrito : undefined,
-    entidad: filters.entidad && institutions.has(filters.entidad) ? filters.entidad : undefined,
-    etapa: filters.etapa && states.includes(filters.etapa) ? filters.etapa : undefined,
-    anio: filters.anio && years.includes(filters.anio) ? filters.anio : undefined,
+    tema: knownValue(filters.tema, types),
+    distrito: knownValue(filters.distrito, zones.keys()),
+    entidad: knownValue(filters.entidad, institutions.keys()),
+    etapa: knownValue(filters.etapa, states),
+    anio: knownValue(filters.anio, years),
     punto: filters.punto,
   };
   const set = (more: WorkFilters) => onChange({ ...known, ...more });
@@ -161,9 +154,7 @@ export function WorksPage({
     { id: "proximas", label: "Por iniciar", total: all.upcoming.length },
     { id: "culminadas", label: "Culminadas", total: all.done.length },
   ];
-  const checked = works
-    .flatMap(({ work }) => work.checkedAt ?? [])
-    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const checked = latestMoment(works.map(({ work }) => work.checkedAt));
 
   return (
     <div className="nc-page nc-content-page nc-security-page nc-tramites-page nc-power-page nc-works-page">
@@ -217,16 +208,12 @@ export function WorksPage({
       {works.length > 0 && (
         <>
           <div className="nc-power-filters" role="search" aria-label="Buscar obras">
-            <label className="nc-list-search">
-              <Search aria-hidden="true" />
-              <Input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Obra o calle…"
-                aria-label="Buscar una obra, una calle o un código de inversión"
-              />
-            </label>
+            <SearchBox
+              value={query}
+              onChange={setQuery}
+              placeholder="Obra o calle…"
+              label="Buscar una obra, una calle o un código de inversión"
+            />
             <Select
               label="Distrito"
               all="Todos los distritos"
@@ -249,57 +236,40 @@ export function WorksPage({
               onChange={(etapa) => set({ etapa: etapa as WorkFilters["etapa"] })}
             />
           </div>
-          <details
-            className="nc-edu-more"
-            open={Boolean(known.entidad || known.anio || known.punto) || undefined}
-          >
-            <summary>
-              Más filtros
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <div>
-              <Select
-                label="Entidad responsable"
-                all="Todas las entidades"
-                value={known.entidad}
-                options={[...institutions]}
-                onChange={(entidad) => set({ entidad })}
-              />
-              <Select
-                label="Año"
-                all="Todos los años"
-                value={known.anio?.toString()}
-                options={years.map((year) => [String(year), String(year)])}
-                onChange={(anio) => set({ anio: anio ? Number(anio) : undefined })}
-              />
-              <Select
-                label="Ubicación"
-                all="Con y sin ubicación exacta"
-                value={known.punto}
-                options={[
-                  ["si", "Con ubicación en el mapa"],
-                  ["no", "Sin ubicación exacta"],
-                ]}
-                onChange={(punto) => set({ punto: punto as WorkFilters["punto"] })}
-              />
-            </div>
-          </details>
-          <p className="nc-results-count" role="status">
-            {filtering &&
-              `${visible.length} ${visible.length === 1 ? "obra" : "obras"} con estos filtros`}
-            {filtering && (
-              <Button
-                type="button"
-                variant="link"
-                onClick={() => {
-                  setQuery("");
-                  onChange({});
-                }}
-              >
-                Quitar filtros
-              </Button>
-            )}
-          </p>
+          <MoreFilters open={Boolean(known.entidad || known.anio || known.punto)}>
+            <Select
+              label="Entidad responsable"
+              all="Todas las entidades"
+              value={known.entidad}
+              options={[...institutions]}
+              onChange={(entidad) => set({ entidad })}
+            />
+            <Select
+              label="Año"
+              all="Todos los años"
+              value={known.anio?.toString()}
+              options={years.map((year) => [String(year), String(year)])}
+              onChange={(anio) => set({ anio: anio ? Number(anio) : undefined })}
+            />
+            <Select
+              label="Ubicación"
+              all="Con y sin ubicación exacta"
+              value={known.punto}
+              options={[
+                ["si", "Con ubicación en el mapa"],
+                ["no", "Sin ubicación exacta"],
+              ]}
+              onChange={(punto) => set({ punto: punto as WorkFilters["punto"] })}
+            />
+          </MoreFilters>
+          <FilterSummary
+            filtering={filtering}
+            text={`${visible.length} ${visible.length === 1 ? "obra" : "obras"} con estos filtros`}
+            onClear={() => {
+              setQuery("");
+              onChange({});
+            }}
+          />
           {visible.length === 0 && (
             <EmptyState
               title="Ninguna obra con estos filtros"

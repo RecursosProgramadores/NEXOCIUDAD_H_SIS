@@ -21,16 +21,10 @@ import {
 } from "@/lib/commerce";
 import { districtCenters, type Coordinates } from "@/lib/map-config";
 import { LOCATION_PENDING } from "@/lib/procedures";
+import { Select } from "./filters";
 import { BusinessLabel, BusinessMark } from "./map-kind";
 import { MapView } from "./map-view";
-import {
-  CallButton,
-  DirectionsButton,
-  Nearby,
-  PopupCard,
-  Select,
-  useMapCard,
-} from "./procedures-page";
+import { CallButton, DirectionsButton, Nearby, PopupCard, useMapCard } from "./procedures-page";
 import {
   ContentStatus,
   EmptyState,

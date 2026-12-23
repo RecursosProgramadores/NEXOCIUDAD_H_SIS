@@ -4,9 +4,8 @@
 import { z } from "zod";
 
 import type { CityItem } from "@/lib/city-item";
+import { districtSlug, hasWords } from "@/lib/filters";
 import { DAY, toLimaDay } from "@/lib/lima-time";
-import { normalizeText } from "@/lib/nexociudad-data";
-import { districtSlug } from "@/lib/traffic";
 import type { WorkItem, WorkState, WorkTone } from "./types";
 
 export const workTypes: Record<string, string> = {
@@ -147,15 +146,19 @@ export function matchesWork(item: WorkItem, filters: WorkFilters, query: string,
   if (filters.distrito && districtSlug(item.district ?? "") !== filters.distrito) return false;
   if (filters.anio && !years(item).includes(filters.anio)) return false;
   if (filters.punto && (filters.punto === "si") !== (item.point !== null)) return false;
-  const text = normalizeText(
-    [item.title, item.summary, item.district, item.kind, work.institution, work.site, work.area]
-      .concat(work.code)
-      .filter(Boolean)
-      .join(" "),
+  return hasWords(
+    [
+      item.title,
+      item.summary,
+      item.district,
+      item.kind,
+      work.institution,
+      work.site,
+      work.area,
+      work.code,
+    ],
+    query,
   );
-  return normalizeText(query)
-    .split(/\s+/)
-    .every((word) => text.includes(word));
 }
 
 /** Buscadores públicos donde cualquiera puede comprobar una obra. */

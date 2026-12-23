@@ -5,11 +5,10 @@ import { z } from "zod";
 
 import { formatDay, formatMoment } from "@/lib/calendar";
 import type { AlertInfo, AlertLevel, CityItem, StoredAlertState } from "@/lib/city-item";
+import { coversDay, districtSlug, hasWords } from "@/lib/filters";
 import { toLimaDay } from "@/lib/lima-time";
-import { normalizeText } from "@/lib/nexociudad-data";
 import { isIncident, isPower } from "@/lib/power";
 import { emergencyNumbers } from "@/lib/security";
-import { districtSlug } from "@/lib/traffic";
 
 export const ALERTS = "alertas";
 
@@ -166,18 +165,20 @@ export function matchesAlert(item: AlertItem, filters: AlertFilters, query: stri
     // «¿Había una alerta ese día?»: cuenta cualquier día entre el inicio y el fin.
     const first = alert.startsAt ?? item.date;
     const last = alert.closedAt ?? item.until;
-    if (toLimaDay(first) > filters.fecha || (last !== null && toLimaDay(last) < filters.fecha))
-      return false;
+    if (!coversDay(filters.fecha, first, last)) return false;
   }
-  const text = normalizeText(
-    [item.title, item.summary, item.district, alertTypes[alert.type]]
-      .concat(alert.area, alert.institution, alert.advice)
-      .filter(Boolean)
-      .join(" "),
+  return hasWords(
+    [
+      item.title,
+      item.summary,
+      item.district,
+      alertTypes[alert.type],
+      alert.area,
+      alert.institution,
+      alert.advice,
+    ],
+    query,
   );
-  return normalizeText(query)
-    .split(/\s+/)
-    .every((word) => text.includes(word));
 }
 
 const phones: Record<string, string[]> = {

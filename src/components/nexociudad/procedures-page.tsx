@@ -3,7 +3,6 @@ import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   Building2,
-  ChevronDown,
   Clock,
   Flag,
   LocateFixed,
@@ -36,6 +35,7 @@ import {
   type Procedure,
   type ProcedureFilters,
 } from "@/lib/procedures";
+import { Select } from "./filters";
 import { InstitutionLabel, InstitutionMark } from "./map-kind";
 import { MapView } from "./map-view";
 import {
@@ -211,42 +211,6 @@ export function ProceduresPage({
         </Button>
       </section>
     </div>
-  );
-}
-
-export function Select({
-  label,
-  all,
-  value,
-  options,
-  onChange,
-}: {
-  label: string;
-  all: string;
-  value: string | undefined;
-  options: [string, string][];
-  onChange: (value: string | undefined) => void;
-}) {
-  const id = useId();
-  return (
-    <span className="nc-select-wrap">
-      <label htmlFor={id} className="sr-only">
-        {label}
-      </label>
-      <select
-        id={id}
-        value={value ?? ""}
-        onChange={(event) => onChange(event.target.value || undefined)}
-      >
-        <option value="">{all}</option>
-        {options.map(([key, name]) => (
-          <option key={key} value={key}>
-            {name}
-          </option>
-        ))}
-      </select>
-      <ChevronDown aria-hidden="true" />
-    </span>
   );
 }
 

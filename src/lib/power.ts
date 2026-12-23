@@ -5,9 +5,7 @@
 import { z } from "zod";
 
 import type { CityItem, PowerInfo, StoredState } from "@/lib/city-item";
-import { toLimaDay } from "@/lib/lima-time";
-import { normalizeText } from "@/lib/nexociudad-data";
-import { districtSlug } from "@/lib/traffic";
+import { coversDay, districtSlug, hasWords } from "@/lib/filters";
 
 export const POWER = "electricidad";
 
@@ -163,13 +161,6 @@ export const situations: Record<NonNullable<PowerFilters["situacion"]>, PowerSta
   resuelto: "resolved",
 };
 
-const includes = (parts: (string | null | undefined)[], query: string) => {
-  const text = normalizeText(parts.filter(Boolean).join(" "));
-  return normalizeText(query)
-    .split(/\s+/)
-    .every((word) => text.includes(word));
-};
-
 export function matchesPower(item: PowerItem, filters: PowerFilters, query: string, now: number) {
   const { power } = item;
   if (filters.tema && power.type !== filters.tema) return false;
@@ -178,12 +169,7 @@ export function matchesPower(item: PowerItem, filters: PowerFilters, query: stri
   if (filters.fecha) {
     // «¿Habrá corte ese día?»: cuenta cualquier día entre el inicio y el restablecimiento.
     const last = power.restoresAt ?? item.until;
-    if (
-      !power.state ||
-      !power.startsAt ||
-      toLimaDay(power.startsAt) > filters.fecha ||
-      (last !== null && toLimaDay(last) < filters.fecha)
-    )
+    if (!power.state || !power.startsAt || !coversDay(filters.fecha, power.startsAt, last))
       return false;
   }
   if (filters.distrito && isIncident(item)) {
@@ -192,7 +178,7 @@ export function matchesPower(item: PowerItem, filters: PowerFilters, query: stri
     if (own !== filters.distrito && !districtSlug(power.area ?? "").includes(filters.distrito))
       return false;
   }
-  return includes(
+  return hasWords(
     [item.title, item.summary, item.district, power.area, power.institution, item.kind],
     query,
   );
@@ -200,7 +186,7 @@ export function matchesPower(item: PowerItem, filters: PowerFilters, query: stri
 
 /** Lo que no es un aviso eléctrico (oficinas y trámites) solo atiende al texto. */
 export const matchesText = (item: CityItem, query: string) =>
-  includes([item.title, item.summary, item.institution?.address, item.district], query);
+  hasWords([item.title, item.summary, item.institution?.address, item.district], query);
 
 export const POWER_WARNING =
   "Para emergencias eléctricas o cables caídos, aléjate del lugar y comunícate con la empresa responsable o con los canales oficiales.";

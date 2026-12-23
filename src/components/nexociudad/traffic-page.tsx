@@ -41,9 +41,10 @@ import {
   type TrafficFilters,
   type TransitRoute,
 } from "@/lib/traffic";
+import { Select } from "./filters";
 import { KindLabel, KindMark, RoadLabel, RoadMark, TerminalLabel, TerminalMark } from "./map-kind";
 import { MapView, type MapPoint } from "./map-view";
-import { CallButton, DirectionsButton, PopupCard, Select, useMapCard } from "./procedures-page";
+import { CallButton, DirectionsButton, PopupCard, useMapCard } from "./procedures-page";
 import { EmergencyPanel, Guide } from "./security-page";
 import {
   ContentStatus,

@@ -1,4 +1,4 @@
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   BadgeCheck,
@@ -11,17 +11,16 @@ import {
   MapPinOff,
   MessageCircle,
   Phone,
-  Search,
   TriangleAlert,
   Zap,
   type LucideIcon,
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useNow } from "@/hooks/use-now";
 import { formatMoment } from "@/lib/calendar";
 import { itemKey, sourceLabel, type CityItem, type LoadedContent } from "@/lib/city-content";
+import { knownValue, latestMoment, namesBySlug, zonesOf } from "@/lib/filters";
 import { districtCenters } from "@/lib/map-config";
 import {
   matchesPower,
@@ -44,11 +43,11 @@ import {
   type PowerState,
 } from "@/lib/power";
 import { localPowerPhotos, powerPhoto, powerPhotos, referenceAuthors } from "@/lib/power-photos";
-import { districtSlug } from "@/lib/traffic";
+import { DayFilter, FilterSummary, SearchBox, Select } from "./filters";
 import { InstitutionMark, PowerLabel, PowerMark } from "./map-kind";
 import { MapView, type MapPoint } from "./map-view";
 import { PhotoCredits } from "./photo-credits";
-import { CallButton, DirectionsButton, PopupCard, Select, useMapCard } from "./procedures-page";
+import { CallButton, DirectionsButton, PopupCard, useMapCard } from "./procedures-page";
 import {
   ContentStatus,
   EmptyState,
@@ -91,7 +90,6 @@ export function PowerPage({
   onChange: (filters: PowerFilters) => void;
 }) {
   const [query, setQuery] = useState("");
-  const dateId = useId();
   const content = useCityContent(initial);
   const now = useNow();
   const { districts } = useCatalogs();
@@ -99,22 +97,16 @@ export function PowerPage({
   const map = useMapCard();
 
   const notices = [...all.incidents, ...all.safety, ...all.guides, ...all.projects];
-  const zones = new Map(districts.map(({ slug, name }) => [slug, name]));
-  for (const { district } of all.incidents)
-    if (district) zones.set(districtSlug(district), district);
+  const zones = zonesOf(districts, all.incidents);
   const types = Object.keys(powerTypes).filter((type) =>
     notices.some(({ power }) => power.type === type),
   );
-  const institutions = new Map(
-    notices.flatMap(({ power }) =>
-      power.institution ? [[districtSlug(power.institution), power.institution] as const] : [],
-    ),
-  );
+  const institutions = namesBySlug(notices.map(({ power }) => power.institution));
   // Un valor de la dirección que ya no existe no deja la página vacía.
   const known: PowerFilters = {
-    tema: filters.tema && types.includes(filters.tema) ? filters.tema : undefined,
-    distrito: filters.distrito && zones.has(filters.distrito) ? filters.distrito : undefined,
-    entidad: filters.entidad && institutions.has(filters.entidad) ? filters.entidad : undefined,
+    tema: knownValue(filters.tema, types),
+    distrito: knownValue(filters.distrito, zones.keys()),
+    entidad: knownValue(filters.entidad, institutions.keys()),
     situacion: filters.situacion,
     fecha: filters.fecha,
   };
@@ -166,9 +158,7 @@ export function PowerPage({
     },
   ];
   const quiet = board.every((cell) => cell.total === 0);
-  const checked = all.incidents
-    .flatMap(({ power }) => power.checkedAt ?? [])
-    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const checked = latestMoment(all.incidents.map(({ power }) => power.checkedAt));
   const news = (content.data ?? [])
     .filter((item) => item.category === "electricidad" && item.news?.isNews)
     .slice(0, 3);
@@ -239,16 +229,12 @@ export function PowerPage({
       )}
 
       <div className="nc-power-filters" role="search" aria-label="Buscar avisos eléctricos">
-        <label className="nc-list-search">
-          <Search aria-hidden="true" />
-          <Input
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Calle, zona o trámite…"
-            aria-label="Buscar una zona o un trámite"
-          />
-        </label>
+        <SearchBox
+          value={query}
+          onChange={setQuery}
+          placeholder="Calle, zona o trámite…"
+          label="Buscar una zona o un trámite"
+        />
         <Select
           label="Distrito"
           all="Todos los distritos"
@@ -275,15 +261,7 @@ export function PowerPage({
               options={Object.entries(situations).map(([key, state]) => [key, powerStates[state]])}
               onChange={(situacion) => set({ situacion: situacion as PowerFilters["situacion"] })}
             />
-            <span className="nc-power-date">
-              <label htmlFor={dateId}>Día</label>
-              <input
-                id={dateId}
-                type="date"
-                value={known.fecha ?? ""}
-                onChange={(event) => set({ fecha: event.target.value || undefined })}
-              />
-            </span>
+            <DayFilter label="Día" value={known.fecha} onChange={(fecha) => set({ fecha })} />
           </>
         )}
         {institutions.size > 1 && (
@@ -296,21 +274,14 @@ export function PowerPage({
           />
         )}
       </div>
-      <p className="nc-results-count" role="status">
-        {filtering && `${total} ${total === 1 ? "resultado" : "resultados"} con estos filtros`}
-        {filtering && (
-          <Button
-            type="button"
-            variant="link"
-            onClick={() => {
-              setQuery("");
-              onChange({});
-            }}
-          >
-            Quitar filtros
-          </Button>
-        )}
-      </p>
+      <FilterSummary
+        filtering={filtering}
+        text={`${total} ${total === 1 ? "resultado" : "resultados"} con estos filtros`}
+        onClear={() => {
+          setQuery("");
+          onChange({});
+        }}
+      />
       {content.data && filtering && total === 0 && (
         <EmptyState
           title="Nada con estos filtros"

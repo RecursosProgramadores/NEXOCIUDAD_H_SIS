@@ -1,9 +1,8 @@
-import { useId, useMemo, useState, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   BadgeCheck,
-  ChevronDown,
   CircleCheck,
   CircleX,
   CloudRain,
@@ -16,7 +15,6 @@ import {
   OctagonAlert,
   RadioTower,
   Route,
-  Search,
   ShieldAlert,
   ShieldCheck,
   Siren,
@@ -26,7 +24,6 @@ import {
 
 import cityLarge from "@/assets/portadas/ciudad-1600.webp";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useNow } from "@/hooks/use-now";
 import {
   ALERT_NOTICE,
@@ -54,12 +51,13 @@ import {
 } from "@/lib/alerts";
 import { formatMoment } from "@/lib/calendar";
 import { filterByDistrict, itemKey, type LoadedContent } from "@/lib/city-content";
+import { knownValue, latestMoment, namesBySlug, zonesOf } from "@/lib/filters";
 import { districtCenters } from "@/lib/map-config";
 import { securityGuides } from "@/lib/security";
-import { districtSlug } from "@/lib/traffic";
+import { DayFilter, FilterSummary, MoreFilters, SearchBox, Select } from "./filters";
 import { AlertIcon, AlertLabel, AlertMark } from "./map-kind";
 import { MapView, type MapPoint } from "./map-view";
-import { PopupCard, Select, useMapCard } from "./procedures-page";
+import { PopupCard, useMapCard } from "./procedures-page";
 import { EmergencyPanel, Guide } from "./security-page";
 import {
   ContentStatus,
@@ -146,7 +144,6 @@ export function AlertsPage({
   onChange: (filters: AlertFilters) => void;
 }) {
   const [query, setQuery] = useState("");
-  const dateId = useId();
   const content = useCityContent(initial);
   const now = useNow();
   const { districts } = useCatalogs();
@@ -156,25 +153,20 @@ export function AlertsPage({
   // Una alerta que vence con la página abierta deja de contar en el acto.
   const current = [...all.open, ...all.closed];
 
-  const zones = new Map(districts.map(({ slug, name }) => [slug, name]));
-  for (const { district } of current) if (district) zones.set(districtSlug(district), district);
+  const zones = zonesOf(districts, current);
   const types = Object.keys(alertTypes).filter((type) =>
     current.some(({ alert }) => alert.type === type),
   );
   const levels = (Object.keys(alertLevels) as AlertLevel[]).filter((level) =>
     current.some(({ alert }) => alert.level === level),
   );
-  const institutions = new Map(
-    current.flatMap(({ alert }) =>
-      alert.institution ? [[districtSlug(alert.institution), alert.institution] as const] : [],
-    ),
-  );
+  const institutions = namesBySlug(current.map(({ alert }) => alert.institution));
   // Un valor de la dirección que ya no existe no deja la página vacía.
   const known: AlertFilters = {
-    tema: filters.tema && types.includes(filters.tema) ? filters.tema : undefined,
-    distrito: filters.distrito && zones.has(filters.distrito) ? filters.distrito : undefined,
-    entidad: filters.entidad && institutions.has(filters.entidad) ? filters.entidad : undefined,
-    gravedad: filters.gravedad && levels.includes(filters.gravedad) ? filters.gravedad : undefined,
+    tema: knownValue(filters.tema, types),
+    distrito: knownValue(filters.distrito, zones.keys()),
+    entidad: knownValue(filters.entidad, institutions.keys()),
+    gravedad: knownValue(filters.gravedad, levels),
     aviso: filters.aviso,
     fecha: filters.fecha,
   };
@@ -187,10 +179,9 @@ export function AlertsPage({
     .filter(isOtherIssue)
     .slice(0, 4);
   const top = all.open[0];
-  const checked = current
-    .flatMap(({ alert, changedAt }) => [alert.checkedAt, changedAt])
-    .flatMap((moment) => moment ?? [])
-    .sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+  const checked = latestMoment(
+    current.flatMap(({ alert, changedAt }) => [alert.checkedAt, changedAt]),
+  );
   const show = (item: AlertItem) => map.show(itemKey(item));
 
   return (
@@ -254,16 +245,12 @@ export function AlertsPage({
       {current.length > 0 && (
         <>
           <div className="nc-power-filters" role="search" aria-label="Buscar alertas">
-            <label className="nc-list-search">
-              <Search aria-hidden="true" />
-              <Input
-                type="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Buscar…"
-                aria-label="Buscar una alerta o una zona"
-              />
-            </label>
+            <SearchBox
+              value={query}
+              onChange={setQuery}
+              placeholder="Buscar…"
+              label="Buscar una alerta o una zona"
+            />
             <Select
               label="Tipo de alerta"
               all="Todos los tipos"
@@ -286,56 +273,36 @@ export function AlertsPage({
               onChange={(distrito) => set({ distrito })}
             />
           </div>
-          <details
-            className="nc-edu-more"
-            open={Boolean(known.entidad || known.aviso || known.fecha) || undefined}
-          >
-            <summary>
-              Más filtros
-              <ChevronDown aria-hidden="true" />
-            </summary>
-            <div>
-              <Select
-                label="Institución"
-                all="Todas las instituciones"
-                value={known.entidad}
-                options={[...institutions]}
-                onChange={(entidad) => set({ entidad })}
-              />
-              <Select
-                label="Estado"
-                all="Todos los estados"
-                value={known.aviso}
-                options={Object.entries(alertStateFilters).map(([key, { label }]) => [key, label])}
-                onChange={(aviso) => set({ aviso: aviso as AlertFilters["aviso"] })}
-              />
-              <div className="nc-power-date">
-                <label htmlFor={dateId}>Fecha</label>
-                <input
-                  id={dateId}
-                  type="date"
-                  value={known.fecha ?? ""}
-                  onChange={(event) => set({ fecha: event.target.value || undefined })}
-                />
-              </div>
-            </div>
-          </details>
-          <p className="nc-results-count" role="status">
-            {filtering &&
-              `${visible.length} ${visible.length === 1 ? "alerta" : "alertas"} con estos filtros`}
-            {filtering && (
-              <Button
-                type="button"
-                variant="link"
-                onClick={() => {
-                  setQuery("");
-                  onChange({});
-                }}
-              >
-                Quitar filtros
-              </Button>
-            )}
-          </p>
+          <MoreFilters open={Boolean(known.entidad || known.aviso || known.fecha)}>
+            <Select
+              label="Institución"
+              all="Todas las instituciones"
+              value={known.entidad}
+              options={[...institutions]}
+              onChange={(entidad) => set({ entidad })}
+            />
+            <Select
+              label="Estado"
+              all="Todos los estados"
+              value={known.aviso}
+              options={Object.entries(alertStateFilters).map(([key, { label }]) => [key, label])}
+              onChange={(aviso) => set({ aviso: aviso as AlertFilters["aviso"] })}
+            />
+            <DayFilter
+              as="div"
+              label="Fecha"
+              value={known.fecha}
+              onChange={(fecha) => set({ fecha })}
+            />
+          </MoreFilters>
+          <FilterSummary
+            filtering={filtering}
+            text={`${visible.length} ${visible.length === 1 ? "alerta" : "alertas"} con estos filtros`}
+            onClear={() => {
+              setQuery("");
+              onChange({});
+            }}
+          />
           {visible.length === 0 && (
             <EmptyState
               title="Ninguna alerta con estos filtros"

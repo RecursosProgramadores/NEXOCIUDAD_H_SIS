@@ -116,6 +116,10 @@ Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/arc
 
 `src/test/city-queries.test.ts` fija los filtros de cada consulta: sin ellos se vería un borrador.
 
+### Filtros
+
+Alertas, Obras, Electricidad y Educación comparten `src/lib/filters.ts` (reglas) y `src/components/nexociudad/filters.tsx` (buscador, selector, día, «Más filtros» y «Quitar filtros»). Cada página decide qué filtra. Lo elegido va en la dirección, sin sumar pasos al botón Atrás; lo que se escribe en el buscador, no. `src/test/filters.test.tsx` lo comprueba con la ruta real.
+
 ### Fechas
 
 La base guarda momentos exactos. El día y la hora que ve una persona son siempre los de Perú y salen de `src/lib/lima-time.ts`, sea cual sea la zona horaria del servidor o del navegador. `src/test/lima-time.test.ts` comprueba la medianoche y que nadie repita el cálculo.
@@ -130,7 +134,7 @@ La base guarda momentos exactos. El día y la hora que ve una persona son siempr
 | 4       | Fechas de Perú en un solo sitio (`lima-time.ts`)            | Hecha     |
 | 5       | Obras como primer dominio separado (`domains/works/`)       | Hecha     |
 | 6       | Partir `city-content.ts` por responsabilidades (`lib/city`) | Hecha     |
-| 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Pendiente |
+| 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Hecha     |
 | 8       | Partir `panel/content.ts` por tipo de contenido             | Pendiente |
 | 9       | Partir reportes y editor, y reforzar permisos               | Pendiente |
 

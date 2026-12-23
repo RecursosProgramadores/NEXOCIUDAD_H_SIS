@@ -12,6 +12,7 @@ import type {
   TrafficInfo,
   TransitInfo,
 } from "@/lib/city-item";
+import { districtSlug } from "@/lib/filters";
 import { normalizeText } from "@/lib/nexociudad-data";
 import type { SecurityGuide } from "@/lib/security";
 import { isCurrent } from "@/lib/validity";
@@ -105,7 +106,7 @@ export function ago(moment: string, now: number): string {
   return `hace ${days} ${days === 1 ? "día" : "días"}`;
 }
 
-export const districtSlug = (name: string) => normalizeText(name).replace(/\s+/g, "-");
+export { districtSlug };
 
 export const trafficSearchSchema = z.object({
   via: z.enum(["urbana", "departamental", "nacional"]).optional().catch(undefined),
