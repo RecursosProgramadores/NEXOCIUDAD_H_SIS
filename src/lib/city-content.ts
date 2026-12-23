@@ -31,3 +31,4 @@ export {
   type LoadedContent,
 } from "./city/queries";
 export { filterByCategory, filterByDistrict, searchItems, searchWords } from "./city/search";
+export { steadyOrder } from "./city/steady-order";

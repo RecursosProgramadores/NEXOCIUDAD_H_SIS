@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { useNow } from "@/hooks/use-now";
 import { formatDay, formatMoment, toLimaDay } from "@/lib/calendar";
-import { itemKey, type LoadedContent } from "@/lib/city-content";
+import { itemKey, steadyOrder, type LoadedContent } from "@/lib/city-content";
 import { knownValue, latestMoment, namesBySlug, zonesOf } from "@/lib/filters";
 import { districtCenters } from "@/lib/map-config";
 import { powerPhotos } from "@/lib/power-photos";
@@ -115,7 +115,7 @@ export function WorksPage({
   const content = useCityContent(initial);
   const now = useNow();
   const { districts } = useCatalogs();
-  const works = useMemo(() => (content.data ?? []).filter(isWork), [content.data]);
+  const works = useMemo(() => steadyOrder(content.data ?? []).filter(isWork), [content.data]);
   const map = useMapCard();
 
   const zones = zonesOf(districts, works);

@@ -19,7 +19,13 @@ import {
 import { Button } from "@/components/ui/button";
 import { useNow } from "@/hooks/use-now";
 import { formatMoment } from "@/lib/calendar";
-import { itemKey, sourceLabel, type CityItem, type LoadedContent } from "@/lib/city-content";
+import {
+  itemKey,
+  sourceLabel,
+  steadyOrder,
+  type CityItem,
+  type LoadedContent,
+} from "@/lib/city-content";
 import { knownValue, latestMoment, namesBySlug, zonesOf } from "@/lib/filters";
 import { districtCenters } from "@/lib/map-config";
 import {
@@ -93,7 +99,8 @@ export function PowerPage({
   const content = useCityContent(initial);
   const now = useNow();
   const { districts } = useCatalogs();
-  const all = useMemo(() => splitPower(content.data ?? [], now), [content.data, now]);
+  const published = useMemo(() => steadyOrder(content.data ?? []), [content.data]);
+  const all = useMemo(() => splitPower(published, now), [published, now]);
   const map = useMapCard();
 
   const notices = [...all.incidents, ...all.safety, ...all.guides, ...all.projects];
@@ -159,7 +166,7 @@ export function PowerPage({
   ];
   const quiet = board.every((cell) => cell.total === 0);
   const checked = latestMoment(all.incidents.map(({ power }) => power.checkedAt));
-  const news = (content.data ?? [])
+  const news = published
     .filter((item) => item.category === "electricidad" && item.news?.isNews)
     .slice(0, 3);
 

@@ -6,7 +6,7 @@ import { ArrowRight, CalendarClock, ExternalLink, MapPin, MapPinOff, X } from "l
 import { Button } from "@/components/ui/button";
 import { useNow } from "@/hooks/use-now";
 import { locationNote } from "@/lib/community";
-import { itemKey, type CityItem, type LoadedContent } from "@/lib/city-content";
+import { itemKey, steadyOrder, type CityItem, type LoadedContent } from "@/lib/city-content";
 import { ALL_DISTRICTS } from "@/lib/district-choice";
 import { facilitiesQuery } from "@/lib/health";
 import { districtCenters } from "@/lib/map-config";
@@ -62,7 +62,7 @@ export function MapPage({ initial }: { initial?: LoadedContent }) {
   const now = useNow();
 
   const current = useMemo(
-    () => mapItems([...(content.data ?? []), ...(facilities.data ?? [])], now),
+    () => mapItems(steadyOrder([...(content.data ?? []), ...(facilities.data ?? [])]), now),
     [content.data, facilities.data, now],
   );
   const visible = useMemo(

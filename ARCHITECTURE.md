@@ -114,6 +114,8 @@ Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/arc
 | `labels.ts`                                                                          | Nombres que se muestran                       |
 | `search.ts`                                                                          | Buscar y filtrar lo ya cargado                |
 
+**Orden.** La base ordena publicaciones y participaciones por fecha de publicación, eventos y cierres por inicio, y servicios y lugares por nombre. Lo que empata llega en cualquier orden. En Obras, Electricidad y el mapa lo resuelve `steadyOrder` (`src/lib/city/steady-order.ts`): entre empatados decide la dirección de la ficha (`slug`; en los cierres, `id`), porque es única y no cambia. No indica importancia y no mueve nada que no empate. Las demás páginas, incluida la portada, aún no lo usan. Lo comprueba `src/test/stable-order.test.tsx`.
+
 `src/test/city-queries.test.ts` fija los filtros de cada consulta: sin ellos se vería un borrador.
 
 ### Contenido del panel
