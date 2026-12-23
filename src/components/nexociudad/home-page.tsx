@@ -3,7 +3,12 @@ import { ArrowRight, CalendarDays, Plus, RefreshCw } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { formatMoment, formatShortMonth } from "@/lib/calendar";
-import { filterByDistrict, type CityItem, type LoadedContent } from "@/lib/city-content";
+import {
+  filterByDistrict,
+  steadyOrder,
+  type CityItem,
+  type LoadedContent,
+} from "@/lib/city-content";
 import { ALL_DISTRICTS } from "@/lib/district-choice";
 import {
   CategoryIcon,
@@ -44,11 +49,12 @@ export function HomePage({ initial }: { initial?: LoadedContent }) {
     .filter((item) => isNotice(item, now))
     .sort((a, b) => weight(b, now) - weight(a, now));
   const events = items.filter((item) => item.type === "event");
-  const recent = items
-    .filter(
+  // Solo caben tres: sin desempate, las obras con la misma fecha se turnaban al recargar.
+  const recent = steadyOrder(
+    items.filter(
       (item) => !["event", "place"].includes(item.type) && !isNotice(item, now) && !isAlert(item),
-    )
-    .slice(0, 3);
+    ),
+  ).slice(0, 3);
   const place = district === ALL_DISTRICTS ? "Huánuco" : district;
 
   return (

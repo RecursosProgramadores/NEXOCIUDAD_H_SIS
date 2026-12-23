@@ -10,6 +10,7 @@ import {
 import { cleanup, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { HomePage } from "@/components/nexociudad/home-page";
 import { MapPage } from "@/components/nexociudad/map-page";
 import { PowerPage } from "@/components/nexociudad/power-page";
 import { CityProvider } from "@/components/nexociudad/shared";
@@ -245,6 +246,47 @@ describe("las tres páginas", () => {
     }
     expect([...seen]).toHaveLength(1);
     expect([...seen][0]).toMatch(/^Ficha a,.*Ficha b,.*Ficha c/);
+  });
+});
+
+describe("la portada", () => {
+  /** Las fichas que enseña, en orden. */
+  async function home(rows: Row[]) {
+    serve({ publications: rows });
+    const items = await fetchCityContent(config);
+    const router = createRouter({
+      routeTree: createRootRoute({
+        component: () => <HomePage initial={{ items, loadedAt: now }} />,
+      }),
+      history: createMemoryHistory(),
+    });
+    const { container } = render(
+      <QueryClientProvider client={new QueryClient()}>
+        <CityProvider>
+          <RouterProvider router={router as never} />
+        </CityProvider>
+      </QueryClientProvider>,
+    );
+    await screen.findAllByText(/^Ficha /);
+    const shown = container.textContent!.match(/Ficha [a-e]/g)!.join();
+    cleanup();
+    return shown;
+  }
+  const titled = (slug: string, more: Row = {}) => work(slug, { title: `Ficha ${slug}`, ...more });
+
+  it("enseña siempre las mismas tres obras aunque empaten cinco", async () => {
+    const rows = ["d", "b", "e", "a", "c"].map((slug) => titled(slug));
+    for (const start of rows.keys()) {
+      const arrival = [...rows.slice(start), ...rows.slice(0, start)];
+      expect(await home(arrival)).toBe("Ficha a,Ficha b,Ficha c");
+    }
+  });
+
+  it("con fechas distintas manda la fecha, no el desempate", async () => {
+    const rows = ["a", "b", "c", "d"].map((slug, index) =>
+      titled(slug, { published_at: `2026-12-1${index}T15:00:00Z` }),
+    );
+    expect(await home(rows)).toBe("Ficha d,Ficha c,Ficha b");
   });
 });
 
