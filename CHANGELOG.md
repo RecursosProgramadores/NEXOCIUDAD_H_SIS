@@ -1,0 +1,31 @@
+# Cambios
+
+## Sin publicar
+
+Todo lo construido desde el commit `32f6cc8`.
+
+### Web pública
+
+- Portada, menús y pie nuevos con la identidad de la marca.
+- Módulos con contenido real: Noticias, Alertas, Obras, Electricidad, Tránsito, Educación, Salud, Trámites, Comercio, Agenda, Cultura, Ruta de Negritos, Turismo, Empleos, Comunidad, Seguridad y Clima.
+- Mapa real de Huánuco, Amarilis y Pillco Marca.
+- Reportes con fotos y seguimiento con código, sin crear cuenta.
+- Página de contacto y buscador sin distinguir tildes.
+- Páginas inexistentes con 404 real, sitemap, metadatos y datos estructurados.
+
+### Panel del equipo
+
+- Acceso con seis roles, circuito de revisión, historial y auditoría.
+- Menú por áreas con contadores reales y buscador de módulos.
+- Usuarios, Configuración y modo oscuro.
+
+### Base técnica
+
+- Conexión con Supabase y permisos comprobados en la base.
+- Pruebas automáticas y control de cada pull request.
+- Bun 1.5.0 y Node.js 22 fijados.
+- Guías de arquitectura, trabajo y entrega.
+
+### Retirado
+
+- Contenido de demostración y la foto `huanuco-city.jpg`, sustituida por las portadas nuevas.

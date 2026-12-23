@@ -30,4 +30,4 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project architecture
-- Keep the public city experience organized as TanStack file routes with shared NexoCiudad interface and demonstration content modules; this keeps navigation and category presentation consistent while allowing public pages to remain independently shareable.
+- Keep the public city experience organized as TanStack file routes with a shared NexoCiudad interface and content read from Supabase (layers and rules in `ARCHITECTURE.md`); this keeps navigation and category presentation consistent while allowing public pages to remain independently shareable.

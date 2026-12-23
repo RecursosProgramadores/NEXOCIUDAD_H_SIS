@@ -1,0 +1,103 @@
+# Arquitectura
+
+Una sola aplicación con dos partes: la web pública, que se pinta en el servidor, y el panel del equipo, que vive solo en el navegador. Los datos están en Supabase.
+
+## Capas
+
+| Capa           | Dónde                       | Qué hace                                        | Qué no hace                      |
+| -------------- | --------------------------- | ----------------------------------------------- | -------------------------------- |
+| Rutas          | `src/routes/`               | Dirección, metadatos, carga inicial             | Reglas ni consultas              |
+| Presentación   | `src/components/nexociudad` | Web pública                                     | Llamar a Supabase                |
+| Presentación   | `src/components/panel`      | Panel                                           | Llamar a Supabase                |
+| Base visual    | `src/components/ui`         | Componentes de Lovable y Radix                  | Conocer NexoCiudad               |
+| Datos públicos | `src/lib/*.ts`              | Consultas, validación con zod y reglas públicas | Importar `components` ni `panel` |
+| Datos internos | `src/lib/panel/`            | Consultas, permisos y acciones del panel        | Importar `components`            |
+| Base de datos  | Supabase                    | RLS, funciones y auditoría. Es quien decide     |                                  |
+
+La web pública nunca importa nada del panel. El panel sí puede reutilizar piezas públicas.
+
+## Piezas clave
+
+| Archivo                           | Por qué importa                                                  |
+| --------------------------------- | ---------------------------------------------------------------- |
+| `src/server.ts`                   | Errores del servidor y `noindex` fuera del dominio oficial       |
+| `src/lib/nexociudad-api.ts`       | Lectura pública por REST. Valida cada respuesta                  |
+| `src/lib/supabase.ts`             | Cliente con sesión, solo para el panel                           |
+| `src/lib/city-content.ts`         | Reúne todo lo publicado. Lo usan casi todos los módulos públicos |
+| `src/lib/panel/content.ts`        | Formularios y estados de todo el contenido editorial             |
+| `src/lib/panel/permissions.ts`    | Qué enseña el panel a cada rol. La seguridad real es RLS         |
+| `src/lib/panel/database.types.ts` | Tipos generados desde Supabase                                   |
+
+## Módulos
+
+Todos leen datos reales de Supabase. Tabla principal de cada uno:
+
+| Módulo                     | Código público                   | Tabla                                                        |
+| -------------------------- | -------------------------------- | ------------------------------------------------------------ |
+| Noticias                   | `news.ts`                        | `publications`                                               |
+| Alertas                    | `alerts.ts`                      | `publications`                                               |
+| Obras                      | `works.ts`                       | `publications`                                               |
+| Electricidad               | `power.ts`                       | `publications`                                               |
+| Tránsito                   | `traffic.ts`                     | `publications`, `services`, `places`, `road_closures`        |
+| Educación                  | `education.ts`                   | `publications`, `places`                                     |
+| Salud                      | `health.ts`                      | `events` (campañas), `places` (centros)                      |
+| Trámites                   | `procedures.ts`                  | `services`, `places` (instituciones)                         |
+| Comercio                   | `commerce.ts`                    | `places`, `business_promotions`, `business_contacts`         |
+| Agenda                     | `agenda.ts`, `calendar.ts`       | `events`                                                     |
+| Cultura y Ruta de Negritos | `culture.ts`, `negritos-cast.ts` | `cultural_groups`, `events`                                  |
+| Turismo                    | `tourism.ts`                     | `places` y sus tablas `place_*`                              |
+| Empleos                    | `jobs.ts`                        | `job_opportunities`, `job_reports`                           |
+| Comunidad y reportes       | `community.ts`                   | `citizen_reports` y sus tablas de contacto, fotos y mensajes |
+| Seguridad                  | `security.ts`                    | `citizen_reports`, `publications`                            |
+| Contacto                   | `contact.ts`                     | `contact_messages`                                           |
+| Fuentes                    | solo panel                       | `sources`, `source_captures`, `ai_proposals`                 |
+
+### Qué es real y qué no
+
+- **De reserva:** `nexociudad-data.ts` guarda distritos y categorías. Solo se usa si faltan las variables de Supabase. Si la base falla, la web muestra el error y nunca lo sustituye.
+- **Fijo en el código:** guías y teléfonos nacionales de Salud y Seguridad, con su fuente.
+- **Servicios externos:** Open-Meteo para el clima y OpenStreetMap para el mapa.
+- **Simulado:** solo dentro de las pruebas.
+
+## Qué no se toca a mano
+
+| Archivo                            | Cómo se actualiza                                 |
+| ---------------------------------- | ------------------------------------------------- |
+| `src/routeTree.gen.ts`             | `bun run dev` o `bun run build`. Se guarda en Git |
+| `bun.lock`                         | `bun install`. Se guarda en Git                   |
+| `src/lib/panel/database.types.ts`  | Se generan de nuevo tras cambiar la base          |
+| `supabase/migrations/`, `drizzle/` | Los gestiona Lovable. Aquí no existen             |
+| Bloque LOVABLE de `AGENTS.md`      | Lovable                                           |
+| `.output/`, `dist/`                | Salida de la compilación. Nunca van a Git         |
+
+## Hacia dónde va
+
+La meta es que cada módulo tenga sus límites, sin mover todo de golpe.
+
+```
+src/
+  routes/  components/  hooks/  styles/  test/   (como hoy)
+  domains/<módulo>/
+    types.ts     tipos y esquemas zod
+    rules.ts     reglas puras, sin red
+    data.ts      consultas y acciones
+  infrastructure/
+    supabase/  analytics/  map/
+  lib/
+    permissions/  formatting/  validation/  errors/
+```
+
+Reglas de dependencia: `routes → components → domains → infrastructure`. Un dominio no importa a otro; lo común va en `lib`.
+
+### Orden de migración
+
+| Paso | Qué                                                   | Por qué primero                                    |
+| ---- | ----------------------------------------------------- | -------------------------------------------------- |
+| 1    | Sacar tipos y utilidades comunes de `city-content.ts` | Diez módulos se importan en círculo a través de él |
+| 2    | Reportes y Comunidad                                  | Maneja datos personales                            |
+| 3    | Permisos y sesión                                     | Controla el acceso al panel                        |
+| 4    | Alertas y Tránsito                                    | Un error puede confundir en una emergencia         |
+| 5    | Partir `panel/content.ts` por tipo de contenido       | Los demás módulos dependen de él                   |
+| 6    | El resto, un módulo por entrega                       | Riesgo bajo                                        |
+
+Cada paso va en su propia entrega, no cambia comportamiento y deja el archivo antiguo reexportando hasta que nadie lo use.
