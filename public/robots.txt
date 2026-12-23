@@ -1,14 +1,6 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# El panel es solo para el equipo. Todo lo demás se puede leer.
 User-agent: *
 Allow: /
+Disallow: /panel
+
+Sitemap: https://nexociudad.com/sitemap.xml

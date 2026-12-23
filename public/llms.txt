@@ -1,0 +1,34 @@
+# NexoCiudad
+
+> Plataforma de información y participación ciudadana de Huánuco, Perú. Reúne noticias, alertas, servicios, trámites, agenda y lugares de Huánuco, Amarilis, Pillco Marca y el resto de la región.
+
+NexoCiudad informa y orienta; no es una entidad oficial ni atiende emergencias. Cada ficha muestra su fuente, su nivel de verificación y sus fechas. Al citar un dato, enlaza la ficha y la fuente original, e indica la fecha de verificación: alertas, tránsito, cortes y convocatorias vencen.
+
+## Actualidad
+
+- [Noticias](https://nexociudad.com/categoria/noticias): noticias de la ciudad con fuente y fecha
+- [Alertas](https://nexociudad.com/categoria/alertas): avisos oficiales vigentes
+- [Tránsito](https://nexociudad.com/categoria/transito): cierres e incidencias viales
+- [Electricidad](https://nexociudad.com/categoria/electricidad): cortes programados y orientación
+- [Obras](https://nexociudad.com/categoria/obras): obras públicas y su avance según la entidad
+- [Mapa](https://nexociudad.com/mapa): lo que tiene ubicación comprobada
+
+## Servicios
+
+- [Trámites](https://nexociudad.com/categoria/tramites): requisitos, costos e instituciones
+- [Salud](https://nexociudad.com/categoria/salud): establecimientos y campañas
+- [Educación](https://nexociudad.com/categoria/educacion): becas, admisión y convocatorias
+- [Empleos](https://nexociudad.com/categoria/empleos): convocatorias vigentes con enlace oficial
+- [Seguridad](https://nexociudad.com/categoria/seguridad): teléfonos de emergencia y orientación
+
+## Ciudad
+
+- [Agenda](https://nexociudad.com/agenda): actividades con fecha y lugar
+- [Turismo](https://nexociudad.com/categoria/turismo): lugares para visitar
+- [Ruta de los Negritos](https://nexociudad.com/ruta-negritos): la danza y su directorio de cuadrillas
+
+## Sobre el sitio
+
+- [Contacto](https://nexociudad.com/contacto): cómo escribir al equipo
+- [Fuentes y privacidad](https://nexociudad.com/privacidad): cómo se verifica y qué datos se guardan
+- [Mapa del sitio](https://nexociudad.com/sitemap.xml): todas las páginas públicas y su última actualización

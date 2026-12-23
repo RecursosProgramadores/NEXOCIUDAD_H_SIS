@@ -1,14 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppShell } from "@/components/nexociudad/app-shell";
-import { MapPage } from "@/components/nexociudad/pages";
+import { MapPage } from "@/components/nexociudad/map-page";
+import { loadCityContent } from "@/lib/city-content";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/mapa")({
-  head: () => ({ meta: [
-    { title: "Mapa ciudadano | NexoCiudad Huánuco" },
-    { name: "description", content: "Explora una vista ilustrativa de información ciudadana por tema y distrito." },
-    { property: "og:title", content: "Mapa ciudadano | NexoCiudad" },
-    { property: "og:description", content: "Una vista ilustrativa para explorar temas de la ciudad." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }),
-  component: () => <AppShell><MapPage /></AppShell>,
+  loader: ({ context }) => loadCityContent(context.queryClient),
+  head: () =>
+    pageHead({
+      title: "Mapa ciudadano | NexoCiudad Huánuco",
+      description:
+        "Cierres de calle, avisos, lugares y actividades en Huánuco, Amarilis y Pillco Marca.",
+      path: "/mapa",
+      crumbs: [{ name: "Mapa", path: "/mapa" }],
+    }),
+  component: MapRoute,
 });
+
+function MapRoute() {
+  return <MapPage initial={Route.useLoaderData()} />;
+}

@@ -1,14 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppShell } from "@/components/nexociudad/app-shell";
-import { ReportPage } from "@/components/nexociudad/pages";
+import { ReportPage } from "@/components/nexociudad/report-page";
+import { reportSearchSchema } from "@/lib/community";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/reportar")({
-  head: () => ({ meta: [
-    { title: "Reportar una incidencia | NexoCiudad Huánuco" },
-    { name: "description", content: "Comparte una situación de tu zona mediante un formulario de demostración." },
-    { property: "og:title", content: "Reportar una incidencia | NexoCiudad" },
-    { property: "og:description", content: "Tu ciudad también se construye con tu voz." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }),
-  component: () => <AppShell><ReportPage /></AppShell>,
+  validateSearch: reportSearchSchema,
+  head: () =>
+    pageHead({
+      title: "Participa: reportes, ideas y avisos | NexoCiudad Huánuco",
+      description:
+        "Envía un reporte, una idea o un aviso de tu barrio. El equipo de NexoCiudad lo revisa antes de publicar.",
+      path: "/reportar",
+      crumbs: [{ name: "Reportar", path: "/reportar" }],
+    }),
+  component: ReportRoute,
 });
+
+function ReportRoute() {
+  const search = Route.useSearch();
+  return (
+    <>
+      {/* La clave reinicia el formulario si se llega con otro tipo desde un enlace. */}
+      <ReportPage
+        key={`${search.tipo}${search.tema}${search.contenido}${search.distrito}`}
+        {...search}
+      />
+    </>
+  );
+}

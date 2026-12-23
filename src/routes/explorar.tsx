@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppShell } from "@/components/nexociudad/app-shell";
-import { ExplorePage } from "@/components/nexociudad/pages";
+import { ExplorePage } from "@/components/nexociudad/explore-page";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/explorar")({
-  head: () => ({ meta: [
-    { title: "Explorar categorías | NexoCiudad Huánuco" },
-    { name: "description", content: "Explora las 16 categorías de información, servicios y comunidad en Huánuco." },
-    { property: "og:title", content: "Explorar categorías | NexoCiudad" },
-    { property: "og:description", content: "Encuentra información, servicios y actividades para Huánuco." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }),
-  component: () => <AppShell><ExplorePage /></AppShell>,
+  head: () =>
+    pageHead({
+      title: "Explorar categorías | NexoCiudad Huánuco",
+      description: "Explora las 16 categorías de información, servicios y comunidad en Huánuco.",
+      path: "/explorar",
+      crumbs: [{ name: "Explorar", path: "/explorar" }],
+    }),
+  component: () => <ExplorePage />,
 });

@@ -1,14 +1,15 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppShell } from "@/components/nexociudad/app-shell";
 import { PrivacyPage } from "@/components/nexociudad/pages";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/privacidad")({
-  head: () => ({ meta: [
-    { title: "Privacidad y datos | NexoCiudad Huánuco" },
-    { name: "description", content: "Conoce cómo funciona la versión de demostración de NexoCiudad." },
-    { property: "og:title", content: "Privacidad y datos | NexoCiudad" },
-    { property: "og:description", content: "Información clara sobre esta experiencia de demostración." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }),
-  component: () => <AppShell><PrivacyPage /></AppShell>,
+  head: () =>
+    pageHead({
+      title: "Privacidad y datos | NexoCiudad Huánuco",
+      description:
+        "Qué datos guarda NexoCiudad, para qué, por cuánto tiempo y cómo pedir que se borren.",
+      path: "/privacidad",
+      crumbs: [{ name: "Privacidad", path: "/privacidad" }],
+    }),
+  component: () => <PrivacyPage />,
 });
