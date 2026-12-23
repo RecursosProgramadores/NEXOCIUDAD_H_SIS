@@ -20,6 +20,8 @@ import { toPanelError } from "@/lib/panel/errors";
 import { jobActions, jobChecks, jobFiltersSchema, readJobForm } from "@/lib/panel/jobs";
 import { canOpen, type Role } from "@/lib/panel/permissions";
 
+import { expectEmptyNotice } from "./heading-order";
+
 type Reply = { data: unknown; error: unknown };
 const backend = {
   tables: {} as Record<string, unknown>,
@@ -213,6 +215,11 @@ describe("Página de empleos", () => {
     expect(onChange).toHaveBeenLastCalledWith({ tipo: "privadas" });
     fireEvent.change(screen.getByLabelText("Distrito"), { target: { value: "amarilis" } });
     expect(onChange).toHaveBeenLastCalledWith({ distrito: "amarilis" });
+  });
+  it("una búsqueda sin coincidencias lo dice y conserva el orden de encabezados", () => {
+    page([job]);
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzzz" } });
+    expectEmptyNotice("No hay oportunidades con estos filtros", 2);
   });
   it("sin convocatorias vigentes lo dice, sin rellenar", () => {
     page([expired]);

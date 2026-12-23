@@ -29,6 +29,8 @@ import { requestDefaults } from "@/lib/panel/commerce";
 import { withDetails } from "@/lib/panel/content";
 import { allowedTransitions, canOpen } from "@/lib/panel/permissions";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const day = (offset: number) => limaToday(Date.now() + offset * 86_400_000);
 const promotion = (more: object = {}) => ({
   tier: "featured",
@@ -192,6 +194,7 @@ describe("página de comercio", () => {
     expect(within(list()!).getAllByRole("heading")[0]!.textContent).toBe("Negocio ficticio alfa");
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     expect(screen.getByText("Ningún negocio con estos filtros")).toBeTruthy();
+    expectEmptyNotice("Ningún negocio con estos filtros", 2);
   });
 
   it("tiene estado vacío y de error", async () => {

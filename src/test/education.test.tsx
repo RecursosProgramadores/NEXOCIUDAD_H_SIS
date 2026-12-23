@@ -26,6 +26,8 @@ import { withDetails } from "@/lib/panel/content";
 import { toPanelError } from "@/lib/panel/errors";
 import { canOpen } from "@/lib/panel/permissions";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const from = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
 const common = {
   verification: "unverified",
@@ -200,6 +202,7 @@ describe("página de educación", () => {
     expect(screen.getByText("1 resultado")).toBeTruthy();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     expect(screen.getByText("No encontramos nada con estos filtros")).toBeTruthy();
+    expectEmptyNotice("No encontramos nada con estos filtros", 2);
     fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
     fireEvent.change(screen.getByLabelText("Estado"), { target: { value: "proxima" } });
     expect(titles()).toEqual(["Oportunidad proxima"]);

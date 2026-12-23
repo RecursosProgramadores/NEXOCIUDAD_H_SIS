@@ -269,6 +269,7 @@ export function NewsPage({ initial }: { initial?: LoadedNews }) {
 
           {filtered && list.length === 0 && (
             <EmptyState
+              heading="h2"
               title="Ninguna noticia con estos filtros"
               description="Prueba con otra categoría u otro distrito, o quita los filtros."
             />

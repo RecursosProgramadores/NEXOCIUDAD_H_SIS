@@ -305,6 +305,7 @@ export function AlertsPage({
           />
           {visible.length === 0 && (
             <EmptyState
+              heading="h2"
               title="Ninguna alerta con estos filtros"
               description="Prueba con otra palabra, otro tipo o todos los distritos."
             />

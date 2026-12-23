@@ -167,6 +167,7 @@ export function TourismPage({
       )}
       {content.data && places.length === 0 && (
         <EmptyState
+          heading="h2"
           title="Todavía no hay lugares publicados"
           description="El equipo está verificando las fichas. Aparecerán aquí cuando estén revisadas."
           icon={<MapPin />}

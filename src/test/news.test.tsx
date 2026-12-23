@@ -20,6 +20,8 @@ import { mapKind } from "@/lib/map-items";
 import type { pageHead } from "@/lib/seo";
 import { filterNews, newsTopics, splitNews, type NewsItem } from "@/lib/news";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const photo = {
   kind: "image",
   url: "https://fotos.example.test/noticia.webp",
@@ -220,6 +222,7 @@ describe("Página de Noticias", () => {
     expect(screen.getByText("1 noticia con estos filtros")).toHaveAttribute("role", "status");
     fireEvent.change(screen.getByLabelText("Buscar"), { target: { value: "nada parecido" } });
     expect(screen.getByText("Ninguna noticia con estos filtros")).toBeInTheDocument();
+    expectEmptyNotice("Ninguna noticia con estos filtros", 2);
     fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
     expect(cards()).toHaveLength(3);
   });

@@ -33,6 +33,8 @@ import { contentTypes, withDetails } from "@/lib/panel/content";
 import { toPanelError } from "@/lib/panel/errors";
 import { canEditContent, canOpen } from "@/lib/panel/permissions";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const HOUR = 3_600_000;
 // Una sola hora base: si cambia el milisegundo entre dos filas, cambia su orden.
 const START = Date.now();
@@ -217,6 +219,7 @@ describe("Página de alertas", () => {
       target: { value: "entidad-ficticia-uno" },
     });
     expect(screen.getByText("Ninguna alerta con estos filtros")).toBeInTheDocument();
+    expectEmptyNotice("Ninguna alerta con estos filtros", 2);
     fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
     fireEvent.change(screen.getByRole("combobox", { name: "Estado" }), {
       target: { value: "canceladas" },

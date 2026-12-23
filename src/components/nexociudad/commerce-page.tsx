@@ -168,6 +168,7 @@ export function CommercePage({
           </p>
           {shown.length === 0 && (
             <EmptyState
+              heading="h2"
               title="Ningún negocio con estos filtros"
               description="Prueba con otra palabra, otra categoría o todos los distritos."
             />

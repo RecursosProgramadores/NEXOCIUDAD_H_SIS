@@ -272,6 +272,7 @@ export function WorksPage({
           />
           {visible.length === 0 && (
             <EmptyState
+              heading="h2"
               title="Ninguna obra con estos filtros"
               description="Prueba con otra palabra, otro tipo o todos los distritos."
             />

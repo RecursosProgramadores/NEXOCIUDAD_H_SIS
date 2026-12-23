@@ -30,6 +30,8 @@ import {
   type WorkItem,
 } from "@/lib/works";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const from = (days: number) => new Date(Date.now() + days * 86_400_000).toISOString();
 const row = (slug: string, more: object = {}) => ({
   verification: "official",
@@ -235,6 +237,7 @@ describe("Página de Obras", () => {
     pick("Estado", "paralizada");
     expect(titles()).toEqual([]);
     expect(screen.getByText("Ninguna obra con estos filtros")).toBeInTheDocument();
+    expectEmptyNotice("Ninguna obra con estos filtros", 2);
     fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
     expect(titles()).toHaveLength(5);
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "jiron ficticio" } });

@@ -19,6 +19,8 @@ import { emptyCultureFilters, fetchCulture, fetchCultureItem, filterCulture } fr
 import { contentTypes, type ContentField } from "@/lib/panel/content";
 import { allowedTransitions, canOpen } from "@/lib/panel/permissions";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const now = Date.now();
 const day = 86_400_000;
 const iso = (offset: number) => new Date(now + offset).toISOString();
@@ -288,6 +290,7 @@ describe("Página Eventos y cultura", () => {
     fireEvent.click(screen.getByRole("button", { name: /Quitar filtros/ }));
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "nada-coincide" } });
     expect(screen.getByText("Nada con estos filtros")).toBeInTheDocument();
+    expectEmptyNotice("Nada con estos filtros", 2);
   });
 });
 

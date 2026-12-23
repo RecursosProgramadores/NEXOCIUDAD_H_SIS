@@ -286,6 +286,7 @@ export function CulturePage({
 
       {ready && items.length === 0 ? (
         <EmptyState
+          heading="h2"
           icon={<Music2 />}
           title="Aún no hay contenido"
           description="Aquí aparecerá lo que publique el equipo de NexoCiudad sobre este tema."
@@ -389,6 +390,7 @@ export function CulturePage({
 
             {shown.length === 0 && !filtered ? null : shown.length === 0 ? (
               <EmptyState
+                heading="h2"
                 title="Nada con estos filtros"
                 description="Prueba con otra categoría, otro distrito o quita los filtros."
               />

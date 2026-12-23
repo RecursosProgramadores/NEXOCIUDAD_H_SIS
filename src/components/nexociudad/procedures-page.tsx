@@ -150,6 +150,7 @@ export function ProceduresPage({
       <ContentStatus content={content} />
       {content.data && total === 0 && (
         <EmptyState
+          heading="h2"
           title={
             empty ? "Estamos revisando el directorio" : "No encontramos nada con estos filtros"
           }

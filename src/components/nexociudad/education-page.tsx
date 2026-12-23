@@ -259,12 +259,14 @@ export function EducationPage({
       />
       {content.data && filtering && total === 0 && (
         <EmptyState
+          heading="h2"
           title="No encontramos nada con estos filtros"
           description="Prueba con otra palabra, otro tipo o todos los distritos."
         />
       )}
       {content.data && !filtering && opportunities.length === 0 && (
         <EmptyState
+          heading="h2"
           title="Todavía no hay oportunidades publicadas"
           description="Publicamos cada una después de comprobarla en su fuente oficial. Mientras tanto, mira los sitios oficiales de abajo."
           icon={<GraduationCap />}

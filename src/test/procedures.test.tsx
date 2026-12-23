@@ -28,6 +28,8 @@ import {
   type ProcedureFilters,
 } from "@/lib/procedures";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const now = "2026-12-22T15:00:00Z";
 const base = (slug: string) => ({
   slug,
@@ -189,6 +191,7 @@ describe("página de trámites", () => {
     expect(screen.queryByRole("link", { name: "Trámite ficticio beta" })).toBeNull();
     fireEvent.change(search, { target: { value: "zzz" } });
     expect(screen.getByText("No encontramos nada con estos filtros")).toBeTruthy();
+    expectEmptyNotice("No encontramos nada con estos filtros", 2);
   });
 
   it("llama y lleva a la ruta solo con el destino", async () => {

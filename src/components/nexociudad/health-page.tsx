@@ -219,6 +219,7 @@ export function HealthPage({
       <ContentStatus content={content} />
       {filtering && total === 0 && content.data && facilities.data && (
         <EmptyState
+          heading="h2"
           title="No encontramos nada con estos filtros"
           description="Prueba con otra palabra, otra categoría o todos los distritos."
         />

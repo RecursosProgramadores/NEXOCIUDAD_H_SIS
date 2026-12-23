@@ -89,6 +89,7 @@ export function FollowUpPage() {
       )}
       {participation.data === null && (
         <EmptyState
+          heading="h2"
           title="No encontramos ningún envío con ese enlace"
           description="Comprueba que lo copiaste completo."
           icon={<SearchX />}

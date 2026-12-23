@@ -168,6 +168,7 @@ export function JobsPage({
             </ul>
           ) : (
             <EmptyState
+              heading="h2"
               title="No hay oportunidades con estos filtros"
               description="Prueba con otro distrito, otro tipo u otra palabra."
             />
@@ -182,6 +183,7 @@ export function JobsPage({
       )}
       {jobs.data && open.length === 0 && (
         <EmptyState
+          heading="h2"
           title="Todavía no hay oportunidades vigentes"
           description="Publicamos solo convocatorias comprobadas en su fuente. Aparecerán aquí en cuanto estén revisadas."
           icon={<BriefcaseBusiness />}

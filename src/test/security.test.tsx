@@ -24,6 +24,8 @@ import {
   type SecurityFilters,
 } from "@/lib/security";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const now = "2026-12-22T15:00:00Z";
 const publication = (slug: string, more: object = {}) => ({
   slug,
@@ -208,6 +210,7 @@ describe("Lo publicado en Seguridad", () => {
     await screen.findByText("Título ficticio alerta");
     fireEvent.change(screen.getByLabelText("Buscar en seguridad"), { target: { value: "zzzz" } });
     expect(screen.getByText("No encontramos nada con estos filtros")).toBeInTheDocument();
+    expectEmptyNotice("No encontramos nada con estos filtros", 2);
     fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
     fireEvent.click(screen.getByRole("button", { name: "Desapariciones" }));
     expect(screen.getByRole("button", { name: "Desapariciones" })).toHaveAttribute(

@@ -23,6 +23,8 @@ import {
 import { mapItems } from "@/lib/map-items";
 import { availableActions, type ReportCase } from "@/lib/panel/community";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const TOKEN = "00000000-0000-4000-8000-0000000000aa";
 const row = (slug: string, more: object = {}) => ({
   public_slug: slug,
@@ -129,6 +131,7 @@ describe("Página de Comunidad", () => {
     expect(screen.getByText("1 participación")).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText("Estado"), { target: { value: "resuelto" } });
     expect(screen.getByText("No hay participaciones con estos filtros")).toBeInTheDocument();
+    expectEmptyNotice("No hay participaciones con estos filtros", 3);
     fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
     expect(screen.getByText("3 participaciones")).toBeInTheDocument();
   });

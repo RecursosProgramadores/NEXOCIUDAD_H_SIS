@@ -31,6 +31,8 @@ import { mapItems } from "@/lib/map-items";
 import { readRoute } from "@/lib/panel/content";
 import { allowedTransitions, canOpen } from "@/lib/panel/permissions";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const now = Date.now();
 const day = 86_400_000;
 const iso = (offset: number) => new Date(now + offset).toISOString();
@@ -278,6 +280,7 @@ describe("Página de agenda", () => {
     expect(screen.queryByRole("article", { name: "Concierto ficticio" })).toBeNull();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "nada que coincida" } });
     expect(screen.getByText("Nada con estos filtros")).toBeInTheDocument();
+    expectEmptyNotice("Nada con estos filtros", 3);
     fireEvent.click(screen.getByRole("button", { name: "Quitar filtros" }));
     expect(await screen.findAllByRole("article")).toHaveLength(4);
   });

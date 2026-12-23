@@ -32,6 +32,8 @@ import {
 } from "@/lib/power";
 import { powerPhoto, powerPhotos } from "@/lib/power-photos";
 
+import { expectEmptyNotice } from "./heading-order";
+
 const from = (hours: number) => new Date(Date.now() + hours * 3_600_000).toISOString();
 const notice = (slug: string, more: object = {}) => ({
   verification: "official",
@@ -235,6 +237,7 @@ describe("página de electricidad", () => {
     expect(titles()).toEqual(["programado"]);
     pick("Día", toLimaDay(from(24 * 20)));
     expect(screen.getByText("Nada con estos filtros")).toBeTruthy();
+    expectEmptyNotice("Nada con estos filtros", 2);
     clear();
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "zzz" } });
     expect(titles()).toEqual([]);

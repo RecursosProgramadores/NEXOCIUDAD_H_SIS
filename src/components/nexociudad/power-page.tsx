@@ -291,6 +291,7 @@ export function PowerPage({
       />
       {content.data && filtering && total === 0 && (
         <EmptyState
+          heading="h2"
           title="Nada con estos filtros"
           description="Prueba con otra palabra, otro día o todos los distritos."
         />

@@ -39,16 +39,19 @@ function ItemList({
   ready,
   title,
   description,
+  heading = "h3",
 }: {
   items: CityItem[];
   /** Falso mientras carga o si falló: entonces no se afirma que no hay nada. */
   ready: boolean;
   title: string;
   description: string;
+  /** `h2` cuando ningún título de sección va antes de la lista. */
+  heading?: "h2" | "h3";
 }) {
   if (items.length)
     return items.map((item) => <PostCard key={`${item.type}-${item.ref}`} item={item} />);
-  return ready ? <EmptyState title={title} description={description} /> : null;
+  return ready ? <EmptyState heading={heading} title={title} description={description} /> : null;
 }
 
 export function ServicesPage({ initial }: { initial?: LoadedContent }) {
@@ -244,6 +247,7 @@ export function SearchPage({
           <ItemList
             items={results}
             ready={content.data !== undefined}
+            heading="h2"
             title="No encontramos coincidencias"
             description="Prueba con otras palabras o elige todos los distritos."
           />
