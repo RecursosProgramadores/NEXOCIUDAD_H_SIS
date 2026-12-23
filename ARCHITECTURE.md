@@ -45,7 +45,7 @@ Todos leen datos reales de Supabase. Tabla principal de cada uno:
 | -------------------------- | -------------------------------- | ------------------------------------------------------------ |
 | Noticias                   | `news.ts`                        | `publications`                                               |
 | Alertas                    | `alerts.ts`                      | `publications`                                               |
-| Obras                      | `works.ts`                       | `publications`                                               |
+| Obras                      | `domains/works/`                 | `publications`                                               |
 | Electricidad               | `power.ts`                       | `publications`                                               |
 | Tránsito                   | `traffic.ts`                     | `publications`, `services`, `places`, `road_closures`        |
 | Educación                  | `education.ts`                   | `publications`, `places`                                     |
@@ -96,6 +96,8 @@ src/
     permissions/  formatting/  validation/  errors/
 ```
 
+Obras es el primero que ya vive así, en `src/domains/works`. `src/lib/works.ts` solo lo reexporta: el código nuevo puede importar de cualquiera de los dos, pero un dominio nunca importa el archivo antiguo.
+
 Reglas de dependencia: `routes → components → domains → infrastructure`. Un dominio no importa a otro; lo común va en `lib`.
 
 Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/architecture.test.ts`. Los imports de tipos no cuentan, porque desaparecen al compilar.
@@ -112,7 +114,7 @@ La base guarda momentos exactos. El día y la hora que ve una persona son siempr
 | 2       | Tipos comunes en `city-item.ts`                             | Hecha     |
 | 3       | Panel fuera de lo que descarga la web pública               | Hecha     |
 | 4       | Fechas de Perú en un solo sitio (`lima-time.ts`)            | Hecha     |
-| 5       | Obras como primer dominio separado                          | Pendiente |
+| 5       | Obras como primer dominio separado (`domains/works/`)       | Hecha     |
 | 6       | Partir `city-content.ts` por responsabilidades              | Pendiente |
 | 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Pendiente |
 | 8       | Partir `panel/content.ts` por tipo de contenido             | Pendiente |

@@ -162,16 +162,36 @@ describe("la web pública no descarga el panel", () => {
 
   it("ni a través de los componentes y datos públicos", () => {
     const publicFiles = Object.keys(graph).filter(
-      (name) => /^(components\/nexociudad\/|lib\/[^/]+$)/.test(name) && name !== "lib/supabase.ts",
+      (name) =>
+        /^(components\/nexociudad\/|domains\/|lib\/[^/]+$)/.test(name) &&
+        name !== "lib/supabase.ts",
     );
     expect(publicFiles.length).toBeGreaterThan(60);
     expect(heavy.filter((name) => reach(publicFiles).has(name))).toEqual([]);
   });
 });
 
+describe("los dominios", () => {
+  const graph = readGraph();
+  const domains = Object.keys(graph).filter((name) => name.startsWith("domains/"));
+
+  it("no dependen de pantallas, rutas ni panel", () => {
+    expect(domains).toContain("domains/works/rules.ts");
+    const wrong = domains.flatMap((name) =>
+      graph[name]!.filter((to) => /^(components|routes|hooks|lib\/panel)\//.test(to)),
+    );
+    expect(wrong).toEqual([]);
+  });
+
+  it("no pasan por el archivo antiguo que los reexporta", () => {
+    expect(domains.filter((name) => graph[name]!.includes("lib/works.ts"))).toEqual([]);
+  });
+});
+
 describe("cada módulo se puede cargar el primero", () => {
   const modules = import.meta.glob([
     "../lib/*.ts",
+    "../domains/**/*.ts",
     // Fallaba al cargarse antes que el resto.
     "../components/nexociudad/works-detail.tsx",
   ]);

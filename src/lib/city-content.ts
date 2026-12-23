@@ -6,6 +6,7 @@
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 
+import { readDocuments, toWork, workColumns, workFields } from "@/domains/works/data";
 import { alertLevels, alertTypes } from "@/lib/alerts";
 import { formatDay, formatMoment } from "@/lib/calendar";
 import type {
@@ -25,7 +26,6 @@ import type {
   TourismPhoto,
   TourismVideo,
   TrafficInfo,
-  WorkInfo,
 } from "@/lib/city-item";
 import { businessTypes, promotionLabels, verifiedViaNames } from "@/lib/commerce";
 import { kindInfo, publicKinds, publicStatuses } from "@/lib/community";
@@ -42,7 +42,7 @@ import type { Coordinates } from "@/lib/map-config";
 import { getApiConfig, request, requireConfig } from "@/lib/nexociudad-api";
 import { normalizeText, type CityCategory } from "@/lib/nexociudad-data";
 import { powerTypes } from "@/lib/power";
-import { amountKinds, readDocuments, workStates, workTypes } from "@/lib/works";
+import { workTypes } from "@/lib/works";
 import { topicNames } from "@/lib/tourism";
 import {
   incidentTypes,
@@ -251,21 +251,7 @@ const publication = z
     restores_at: text,
     advice: text,
     checked_at: text,
-    work_type: text,
-    work_state: z
-      .enum(Object.keys(workStates) as [keyof typeof workStates])
-      .nullish()
-      .default(null),
-    investment_code: text,
-    executing_unit: text,
-    work_site: text,
-    due_on: text,
-    amount: z.number().nullish().default(null),
-    amount_kind: text,
-    contractor: text,
-    progress: z.number().nullish().default(null),
-    progress_on: text,
-    beneficiaries: text,
+    ...workFields,
     documents: z.array(z.string()).nullish().default(null),
     alert_type: text,
     // Escritos aquí: `alerts.ts` puede no haber terminado de cargar cuando se crea este esquema.
@@ -339,31 +325,7 @@ const publication = z
           checkedAt: row.checked_at,
         }
       : undefined;
-    const work: WorkInfo | undefined = row.work_type
-      ? {
-          type: row.work_type,
-          state: row.work_state,
-          code: row.investment_code,
-          institution: row.institution,
-          unit: row.executing_unit,
-          site: row.work_site,
-          area: row.affected_area,
-          startsAt: row.occurred_at,
-          dueOn: row.due_on,
-          amount:
-            row.amount === null
-              ? null
-              : { value: row.amount, label: amountKinds[row.amount_kind ?? ""] ?? "Monto" },
-          contractor: row.contractor,
-          progress:
-            row.progress === null || row.progress_on === null
-              ? null
-              : { value: row.progress, on: row.progress_on },
-          beneficiaries: row.beneficiaries,
-          documents: readDocuments(row.documents),
-          checkedAt: row.checked_at,
-        }
-      : undefined;
+    const work = toWork(row);
     const alert: AlertInfo | undefined =
       row.alert_type && row.alert_level
         ? {
@@ -1249,7 +1211,7 @@ const placeDistrictFields = "districts(name,slug,province:provinces(slug,name))"
 const tables = {
   publication: {
     path: "publications",
-    select: `${shared},title,kind,published_at,expires_at,verified_on,latitude,longitude,location_verified_on,tags,category:categories(slug),status,origin,byline,edited_at,featured_position,occurred_at,incident_type,road_state,road_scope,road_name,cause,detour,route_path,power_type,power_state,institution,affected_area,restores_at,advice,checked_at,work_type,work_state,investment_code,executing_unit,work_site,due_on,amount,amount_kind,contractor,progress,progress_on,beneficiaries,documents,alert_type,alert_level,level_basis,alert_state,issued_at,close_condition,closed_at,${newsMediaFields}`,
+    select: `${shared},title,kind,published_at,expires_at,verified_on,latitude,longitude,location_verified_on,tags,category:categories(slug),status,origin,byline,edited_at,featured_position,occurred_at,incident_type,road_state,road_scope,road_name,cause,detour,route_path,power_type,power_state,institution,affected_area,restores_at,advice,checked_at,${workColumns},documents,alert_type,alert_level,level_basis,alert_state,issued_at,close_condition,closed_at,${newsMediaFields}`,
     body: ",body,consulted_on,update_note,correction_note,corrected_at,seo_title,seo_description,place:places(slug,name),event:events!publications_event_id_fkey(slug,title,starts_at)",
     filter: {
       status: "eq.published",

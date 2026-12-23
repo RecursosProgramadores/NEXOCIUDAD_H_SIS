@@ -28,6 +28,7 @@ Todo lo construido desde el commit `32f6cc8`.
 - Los módulos ya no se cargan en círculo y comparten sus tipos desde un solo archivo.
 - La web pública ya no descarga el código del panel ni el cliente con sesión.
 - La hora de Perú se calcula en un solo sitio, con pruebas de medianoche y vencimiento.
+- Obras es el primer módulo con sus tipos, reglas y datos separados.
 
 ### Retirado
 

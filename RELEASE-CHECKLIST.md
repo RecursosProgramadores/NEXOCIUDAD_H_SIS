@@ -32,6 +32,7 @@ Una entrega sale de un commit concreto. Si algo no se cumple, no se publica.
 - [ ] «Validar» está en verde en el pull request.
 - [ ] El registro de Vercel muestra Bun 1.5.0 y Node.js 22, también al compilar.
 - [ ] Inicio, una categoría, una ficha, mapa y agenda abren en el teléfono.
+- [ ] En Obras funcionan los filtros, la ficha y el punto en el mapa.
 - [ ] Una dirección inventada devuelve 404.
 - [ ] Las fechas de la agenda y de los avisos coinciden con la hora de Perú.
 - [ ] Un reporte de prueba con foto llega al panel y se retira después.
