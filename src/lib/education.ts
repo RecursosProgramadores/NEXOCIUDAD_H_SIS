@@ -5,6 +5,7 @@
 import { z } from "zod";
 
 import type { CityItem, EducationInfo, EducationModality, SchoolInfo } from "@/lib/city-item";
+import { DAY } from "@/lib/lima-time";
 import { normalizeText } from "@/lib/nexociudad-data";
 
 export const EDUCATION = "educacion";
@@ -68,7 +69,6 @@ export type EducationStatus = keyof typeof educationStatuses;
 export const closingRanges = { semana: "Cierra en 7 días", mes: "Cierra en 30 días" } as const;
 export type ClosingRange = keyof typeof closingRanges;
 const rangeDays: Record<ClosingRange, number> = { semana: 7, mes: 30 };
-const DAY = 86_400_000;
 /** «Cierran pronto». */
 const SOON_DAYS = 15;
 

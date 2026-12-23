@@ -33,6 +33,7 @@ Una entrega sale de un commit concreto. Si algo no se cumple, no se publica.
 - [ ] El registro de Vercel muestra Bun 1.5.0 y Node.js 22, también al compilar.
 - [ ] Inicio, una categoría, una ficha, mapa y agenda abren en el teléfono.
 - [ ] Una dirección inventada devuelve 404.
+- [ ] Las fechas de la agenda y de los avisos coinciden con la hora de Perú.
 - [ ] Un reporte de prueba con foto llega al panel y se retira después.
 - [ ] Entrar al panel funciona, y cada rol ve solo sus módulos.
 - [ ] Abrir una dirección del panel sin sesión lleva al acceso, y después de entrar vuelve a ella.

@@ -1,8 +1,10 @@
+import { LIMA } from "@/lib/lima-time";
+
 import type { Database } from "./database.types";
 
 type Enums = Database["public"]["Enums"];
 
-const timeZone = "America/Lima";
+const timeZone = LIMA;
 const dateTime = new Intl.DateTimeFormat("es-PE", {
   timeZone,
   day: "numeric",
@@ -27,12 +29,7 @@ export function formatDuration(milliseconds: number): string {
   return hours % 24 ? `${days} ${unit} ${hours % 24} h` : `${days} ${unit}`;
 }
 
-/** Perú no cambia de hora, así que el desfase es siempre -05:00. */
-export const limaDayStart = (day: string) => `${day}T00:00:00-05:00`;
-export const limaDayEnd = (day: string) => `${day}T23:59:59.999-05:00`;
-export const toLimaInput = (iso: string) =>
-  new Date(new Date(iso).getTime() - 5 * 3_600_000).toISOString().slice(0, 16);
-export const fromLimaInput = (local: string) => new Date(`${local}:00-05:00`).toISOString();
+export { fromLimaInput, limaDayEnd, limaDayStart, toLimaInput } from "@/lib/lima-time";
 
 export type Tone = "waiting" | "active" | "good" | "bad" | "off";
 

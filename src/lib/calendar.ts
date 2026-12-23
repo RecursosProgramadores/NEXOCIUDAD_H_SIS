@@ -1,5 +1,8 @@
 // Fechas de calendario como claves "AAAA-MM-DD" calculadas en UTC: así el día nunca
 // cambia por la zona horaria del servidor ni la del navegador.
+import { toLimaDay, toLimaTime } from "@/lib/lima-time";
+
+export { toLimaDay };
 
 export type CalendarView = "Día" | "Semana" | "Mes";
 
@@ -72,11 +75,6 @@ export function formatCalendarDay(dateKey: string) {
   return `${WEEKDAYS[toDate(dateKey).getUTCDay()]} ${dateKey.slice(8)}`;
 }
 
-/** Día en Perú, que no cambia de hora: el desfase es siempre -05:00. */
-export function toLimaDay(moment: string | number) {
-  return toKey(new Date(new Date(moment).getTime() - 5 * 3_600_000));
-}
-
 /** «12 nov 2026». Sin Intl, para que servidor y navegador escriban lo mismo. */
 export function formatDay(dateKey: string) {
   const date = toDate(dateKey);
@@ -89,6 +87,5 @@ export function formatShortMonth(dateKey: string) {
 
 /** «12 nov 2026, 14:30», en hora de Perú. */
 export function formatMoment(moment: string) {
-  const local = new Date(new Date(moment).getTime() - 5 * 3_600_000).toISOString();
-  return `${formatDay(local.slice(0, 10))}, ${local.slice(11, 16)}`;
+  return `${formatDay(toLimaDay(moment))}, ${toLimaTime(moment)}`;
 }

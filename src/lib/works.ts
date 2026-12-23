@@ -3,8 +3,8 @@
 // Nada se calcula ni se completa: un avance, un monto o un plazo solo existe si la entidad lo publicó.
 import { z } from "zod";
 
-import { toLimaDay } from "@/lib/calendar";
 import type { CityItem, WorkInfo, WorkState } from "@/lib/city-item";
+import { DAY, toLimaDay } from "@/lib/lima-time";
 import { normalizeText } from "@/lib/nexociudad-data";
 import { districtSlug } from "@/lib/traffic";
 
@@ -64,9 +64,7 @@ const settled: (WorkState | null)[] = ["culminada", "cancelada"];
 export function workState({ work }: WorkItem, now: number): WorkState | null {
   if (work.state === null || settled.includes(work.state)) return work.state;
   const checked = work.checkedAt ? Date.parse(work.checkedAt) : null;
-  return checked !== null && now - checked > STALE_DAYS * 86_400_000
-    ? "sin-informacion"
-    : work.state;
+  return checked !== null && now - checked > STALE_DAYS * DAY ? "sin-informacion" : work.state;
 }
 export function workStateLabel(item: WorkItem, now: number) {
   const state = workState(item, now);

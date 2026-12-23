@@ -1,7 +1,7 @@
 // Agenda ciudadana: filtros, rótulos y archivo de calendario. Sin interfaz: se prueba por separado.
 import type { CityItem, Confirmation } from "@/lib/city-content";
-import { toLimaDay } from "@/lib/calendar";
 import { ALL_DISTRICTS } from "@/lib/district-choice";
+import { DAY, HOUR, toLimaDay, toLimaTime } from "@/lib/lima-time";
 import { normalizeText } from "@/lib/nexociudad-data";
 
 export type AgendaItem = CityItem & { type: "event"; days: { first: string; last: string } };
@@ -103,7 +103,7 @@ export function isChristmasSeason(item: AgendaItem) {
 
 /** «18:00», en hora de Perú. */
 export function formatTime(moment: string) {
-  return new Date(Date.parse(moment) - 5 * 3_600_000).toISOString().slice(11, 16);
+  return toLimaTime(moment);
 }
 
 /** «6:00 p. m.» en hora de Perú, como se escribe en Huánuco. */
@@ -160,7 +160,7 @@ export function toIcs(item: CityItem, url: string, now = Date.now()): string {
   const allDay = agenda?.allDay ?? false;
   const lastDay = item.days?.last ?? toLimaDay(start);
   const end =
-    agenda?.endsAt ?? new Date(Date.parse(start) + (allDay ? 86_400_000 : 7_200_000)).toISOString();
+    agenda?.endsAt ?? new Date(Date.parse(start) + (allDay ? DAY : 2 * HOUR)).toISOString();
   const nextDay = new Date(`${lastDay}T00:00:00Z`);
   nextDay.setUTCDate(nextDay.getUTCDate() + 1);
   const where = [agenda?.venue ?? agenda?.startPoint, item.district].filter(Boolean).join(", ");

@@ -6,6 +6,7 @@ import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 
 import type { CityItem, CommunityInfo, PublicKind, PublicStatus } from "@/lib/city-item";
+import { fromLima } from "@/lib/lima-time";
 import { getApiConfig, request, requireConfig, toOccurredAt } from "@/lib/nexociudad-api";
 
 export const PENDING_LOCATION = "Ubicación pendiente de verificación";
@@ -191,7 +192,7 @@ export type ParticipationInput = {
 /** Un aviso anuncia algo por ocurrir; el resto cuenta algo que ya pasó. */
 export function toMoment(kind: ParticipationKind, date: string, time: string, now = new Date()) {
   if (kind !== "notice") return toOccurredAt(date, time, now);
-  return date ? new Date(`${date}T${time || "12:00"}:00-05:00`) : undefined;
+  return date ? fromLima(date, time || "12:00") : undefined;
 }
 
 /**

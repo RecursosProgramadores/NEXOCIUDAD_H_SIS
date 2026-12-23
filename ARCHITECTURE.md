@@ -30,6 +30,7 @@ Esto ahorra descarga; no protege nada. Cualquiera puede pedir esos archivos: lo 
 | `src/lib/city-content.ts`         | Reúne todo lo publicado. Lo usan casi todos los módulos públicos                  |
 | `src/lib/city-item.ts`            | Tipos de un contenido público. No ejecuta nada                                    |
 | `src/lib/validity.ts`             | Qué sigue vigente. No importa nada al ejecutarse                                  |
+| `src/lib/lima-time.ts`            | Hora de Perú. Ningún otro archivo la calcula                                      |
 | `src/lib/panel/filters.ts`        | Filtros de los listados del panel. Es lo único del panel que carga la web pública |
 | `src/lib/panel/entry.ts`          | Entrada al panel: comprueba la sesión. Se carga solo al abrirlo                   |
 | `src/lib/panel/content.ts`        | Formularios y estados de todo el contenido editorial                              |
@@ -99,6 +100,10 @@ Reglas de dependencia: `routes → components → domains → infrastructure`. U
 
 Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/architecture.test.ts`. Los imports de tipos no cuentan, porque desaparecen al compilar.
 
+### Fechas
+
+La base guarda momentos exactos. El día y la hora que ve una persona son siempre los de Perú y salen de `src/lib/lima-time.ts`, sea cual sea la zona horaria del servidor o del navegador. `src/test/lima-time.test.ts` comprueba la medianoche y que nadie repita el cálculo.
+
 ### Orden de migración
 
 | Entrega | Qué                                                         | Estado    |
@@ -106,7 +111,7 @@ Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/arc
 | 1       | Romper el círculo entre seis módulos (`validity.ts`)        | Hecha     |
 | 2       | Tipos comunes en `city-item.ts`                             | Hecha     |
 | 3       | Panel fuera de lo que descarga la web pública               | Hecha     |
-| 4       | Fechas de Perú en un solo sitio                             | Pendiente |
+| 4       | Fechas de Perú en un solo sitio (`lima-time.ts`)            | Hecha     |
 | 5       | Obras como primer dominio separado                          | Pendiente |
 | 6       | Partir `city-content.ts` por responsabilidades              | Pendiente |
 | 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Pendiente |

@@ -1,6 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
-import { limaToday } from "@/lib/commerce";
+import { DAY, limaToday } from "@/lib/lima-time";
 import { getSupabase } from "@/lib/supabase";
 
 import { toPanelError, unwrap } from "./errors";
@@ -27,7 +27,7 @@ export const commerceTotalsQuery = (readsRequests: boolean) =>
     queryFn: async () => {
       const supabase = getSupabase();
       const today = limaToday();
-      const soon = limaToday(Date.now() + 7 * 86_400_000);
+      const soon = limaToday(Date.now() + 7 * DAY);
       const places = () => supabase.from("places").select("id", head).eq("place_type", "commerce");
       const active = () =>
         supabase

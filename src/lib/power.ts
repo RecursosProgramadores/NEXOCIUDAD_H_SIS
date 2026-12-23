@@ -4,8 +4,8 @@
 // una API pública de cortes, así que nada de esto se presenta como información al instante.
 import { z } from "zod";
 
-import { toLimaDay } from "@/lib/calendar";
 import type { CityItem, PowerInfo, StoredState } from "@/lib/city-item";
+import { toLimaDay } from "@/lib/lima-time";
 import { normalizeText } from "@/lib/nexociudad-data";
 import { districtSlug } from "@/lib/traffic";
 

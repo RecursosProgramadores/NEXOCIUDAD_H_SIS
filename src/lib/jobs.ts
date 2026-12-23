@@ -1,7 +1,7 @@
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 
-import { toLimaDay } from "@/lib/calendar";
+import { DAY, HOUR, toLimaDay } from "@/lib/lima-time";
 import { getApiConfig, request, requireConfig } from "@/lib/nexociudad-api";
 import { normalizeText } from "@/lib/nexociudad-data";
 
@@ -26,7 +26,7 @@ export const jobValidities = {
 } as const;
 export type JobValidity = keyof typeof jobValidities;
 
-const SOON = 72 * 3_600_000;
+const SOON = 72 * HOUR;
 
 /** La misma regla que `public.validity` en la base: «vence pronto» son las últimas 72 horas. */
 export function jobValidity(
@@ -190,7 +190,7 @@ export function jobPlace({ district }: Pick<Job, "district">): string {
 /** «Cierra hoy», «Cierra mañana», «Cierra en 5 días». */
 export function closingPhrase(closesAt: string, now = Date.now()): string {
   if (Date.parse(closesAt) <= now) return "Cerrada";
-  const day = (moment: string) => Date.parse(toLimaDay(moment)) / 86_400_000;
+  const day = (moment: string) => Date.parse(toLimaDay(moment)) / DAY;
   const days = Math.round(day(closesAt) - day(new Date(now).toISOString()));
   if (days <= 0) return "Cierra hoy";
   return days === 1 ? "Cierra mañana" : `Cierra en ${days} días`;

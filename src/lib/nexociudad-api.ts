@@ -5,6 +5,7 @@
 // Supabase en Lovable.
 import { z } from "zod";
 
+import { fromLima, limaToday } from "@/lib/lima-time";
 import {
   categories as demoCategories,
   districts as demoDistricts,
@@ -163,9 +164,9 @@ export type CitizenReportInput = {
  */
 export function toOccurredAt(date: string, time: string, now = new Date()): Date | undefined {
   if (!date && !time) return undefined;
-  const today = new Date(now.getTime() - 5 * 3_600_000).toISOString().slice(0, 10);
+  const today = limaToday(now.getTime());
   const day = date || today;
-  const moment = new Date(`${day}T${time || "12:00"}:00-05:00`);
+  const moment = fromLima(day, time || "12:00");
   return day === today && moment > now ? now : moment;
 }
 

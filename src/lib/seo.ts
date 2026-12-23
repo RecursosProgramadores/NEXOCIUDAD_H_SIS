@@ -2,6 +2,7 @@
 // Regla: aquí no se inventa nada. Si un dato no está publicado, no sale en el JSON-LD.
 import type { CityItem } from "@/lib/city-content";
 import type { CultureItem } from "@/lib/culture";
+import { toLimaDay, toLimaIso } from "@/lib/lima-time";
 import { localCatalogs } from "@/lib/nexociudad-api";
 
 export const SITE_NAME = "NexoCiudad";
@@ -161,11 +162,7 @@ function articleNode(item: CityItem, news: NonNullable<CityItem["news"]>): Node 
 /** Un evento con la fecha por confirmar no se declara: el buscador la daría por cierta. */
 function eventNode(item: CityItem, agenda: NonNullable<CityItem["agenda"]>): Node | undefined {
   if (agenda.confirmation === "pending_confirmation") return undefined;
-  const day = (moment: string) => {
-    // Perú no cambia de hora: siempre -05:00.
-    const local = new Date(Date.parse(moment) - 5 * 3_600_000).toISOString();
-    return agenda.allDay ? local.slice(0, 10) : `${local.slice(0, 19)}-05:00`;
-  };
+  const day = agenda.allDay ? toLimaDay : toLimaIso;
   const place = agenda.venue ?? agenda.startPoint;
   return {
     "@type": "Event",

@@ -7,7 +7,7 @@ import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 
 import { alertLevels, alertTypes } from "@/lib/alerts";
-import { formatDay, formatMoment, toLimaDay } from "@/lib/calendar";
+import { formatDay, formatMoment } from "@/lib/calendar";
 import type {
   AlertInfo,
   BusinessInfo,
@@ -37,6 +37,7 @@ import {
   educationTypes,
   schoolKinds,
 } from "@/lib/education";
+import { DAY, toLimaDay } from "@/lib/lima-time";
 import type { Coordinates } from "@/lib/map-config";
 import { getApiConfig, request, requireConfig } from "@/lib/nexociudad-api";
 import { normalizeText, type CityCategory } from "@/lib/nexociudad-data";
@@ -559,7 +560,7 @@ const event = z
       dateLabel: formatDay(first),
       updated: formatMoment(row.updated_at),
       // Sin hora de fin, la base lo mantiene público un día.
-      until: row.ends_at ?? new Date(Date.parse(row.starts_at) + 86_400_000).toISOString(),
+      until: row.ends_at ?? new Date(Date.parse(row.starts_at) + DAY).toISOString(),
       status: [starts, where].filter(Boolean).join(" · "),
       days: { first, last },
       facts: [
@@ -1167,8 +1168,6 @@ const closure = z
       },
     };
   });
-
-const DAY = 86_400_000;
 
 /** El resumen lo escribe el equipo: el texto original y el contacto no salen de la base. */
 const community = z

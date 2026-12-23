@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { PageTitle } from "@/components/nexociudad/shared";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { limaToday } from "@/lib/lima-time";
 import {
   changeStatus,
   contentDetailQuery,
@@ -835,7 +836,7 @@ function PowerControls({ row, dirty }: { row: ContentDetail; dirty: boolean }) {
 function WorkControls({ row, dirty }: { row: ContentDetail; dirty: boolean }) {
   const { roles } = useAccess();
   const queryClient = useQueryClient();
-  const today = toLimaInput(new Date().toISOString()).slice(0, 10);
+  const today = limaToday();
   const save = useMutation({
     mutationFn: async (form: FormData) => {
       const text = (name: string) => String(form.get(name) ?? "").trim() || null;

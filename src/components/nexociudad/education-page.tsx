@@ -25,7 +25,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useNow } from "@/hooks/use-now";
-import { formatDay, formatShortMonth, toLimaDay } from "@/lib/calendar";
+import { formatDay, formatShortMonth } from "@/lib/calendar";
 import { itemKey, sourceLabel, type CityItem, type LoadedContent } from "@/lib/city-content";
 import {
   closingRanges,
@@ -48,6 +48,7 @@ import {
   type Opportunity,
 } from "@/lib/education";
 import { closingPhrase } from "@/lib/jobs";
+import { DAY, toLimaDay } from "@/lib/lima-time";
 import { SchoolMark } from "./map-kind";
 import { MapView } from "./map-view";
 import { DirectionsButton, PopupCard, Select, useMapCard } from "./procedures-page";
@@ -469,7 +470,7 @@ function KeyDate({ education, now }: { education: EducationInfo; now: number }) 
     );
   const day = toLimaDay(moment);
   const phrase = status === "vigente" ? closingPhrase(moment, now) : "";
-  const soon = status === "vigente" && Date.parse(moment) - now < 7 * 86_400_000;
+  const soon = status === "vigente" && Date.parse(moment) - now < 7 * DAY;
   return (
     <p
       className={`nc-job-date${soon ? " is-soon" : ""}${status === "cerrada" ? " is-unknown" : ""}`}

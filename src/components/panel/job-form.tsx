@@ -13,9 +13,9 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { jobKinds, jobModalities, jobSectors, NOT_STATED } from "@/lib/jobs";
+import { limaToday } from "@/lib/lima-time";
 import { sourceOptionsQuery } from "@/lib/panel/content";
 import { errorMessage } from "@/lib/panel/errors";
-import { toLimaInput } from "@/lib/panel/format";
 import { readJobForm, registerJob, saveJob, type JobDetail } from "@/lib/panel/jobs";
 import { territoryQuery } from "@/lib/panel/tourism";
 
@@ -107,7 +107,7 @@ export function JobForm({
     if (name === "closes_time") return String(stored).slice(0, 5);
     return Array.isArray(stored) ? stored.join("\n") : String(stored);
   };
-  const today = toLimaInput(new Date().toISOString()).slice(0, 10);
+  const today = limaToday();
   const sourceId = value("source_id");
 
   function submit(event: FormEvent<HTMLFormElement>) {

@@ -8,6 +8,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 
+import { DAY, LIMA } from "@/lib/lima-time";
 import { districtCenters, type Coordinates } from "@/lib/map-config";
 
 export const WEATHER_DISTRICTS = ["Huánuco", "Amarilis", "Pillco Marca"] as const;
@@ -16,7 +17,7 @@ export const DEFAULT_WEATHER_DISTRICT: WeatherDistrict = "Huánuco";
 
 export const REFRESH_MS = 15 * 60_000;
 /** Pasado este tiempo, una copia guardada ya no se muestra. */
-const CACHE_MAX_MS = 24 * 60 * 60_000;
+const CACHE_MAX_MS = DAY;
 const CACHE_KEY = "nexociudad:clima";
 
 export const SENAMHI_ALERTS_URL = "https://www.senamhi.gob.pe/?p=aviso-meteorologico";
@@ -347,14 +348,14 @@ export function formatWeatherDay(date: string, today: string) {
   const [y = 0, mo = 1, d = 1] = date.split("-").map(Number);
   const value = new Date(Date.UTC(y, mo - 1, d));
   const [ty = 0, tm = 1, td = 1] = today.split("-").map(Number);
-  if (value.getTime() - Date.UTC(ty, tm - 1, td) === 86_400_000) return "Mañana";
+  if (value.getTime() - Date.UTC(ty, tm - 1, td) === DAY) return "Mañana";
   return `${dayNames[value.getUTCDay()]} ${d} ${monthNames[mo - 1]}`;
 }
 
 /** Hora de la consulta en Perú, para «Actualizado a las…». */
 export function formatFetchedAt(ms: number) {
   return new Intl.DateTimeFormat("es-PE", {
-    timeZone: "America/Lima",
+    timeZone: LIMA,
     hour: "numeric",
     minute: "2-digit",
   }).format(ms);

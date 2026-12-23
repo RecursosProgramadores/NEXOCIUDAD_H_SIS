@@ -2,6 +2,7 @@
 import { isAlert, isOpenAlert, isPowerIssue, isRoadIssue } from "@/lib/alerts";
 import { filterByCategory, type CityItem } from "@/lib/city-content";
 import { jobValidity, type Job } from "@/lib/jobs";
+import { DAY } from "@/lib/lima-time";
 
 export type NavItem = { key: string; label: string } & (
   { to: "/" | "/explorar" | "/mapa" | "/agenda" } | { slug: string }
@@ -102,7 +103,7 @@ export type NavStatus = { text: string } & ({ count: number } | { tag: "live" | 
 export type NavStatuses = Partial<Record<string, NavStatus>>;
 export const countedKeys = ["transito", "electricidad", "alertas", "agenda", "empleos"];
 
-export const NEW_FOR = 3 * 24 * 3_600_000;
+export const NEW_FOR = 3 * DAY;
 export const LIVE_FOR = 30 * 60_000;
 
 export function navStatuses({

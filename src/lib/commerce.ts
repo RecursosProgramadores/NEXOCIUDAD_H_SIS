@@ -4,6 +4,7 @@
 import { z } from "zod";
 
 import type { BusinessInfo, CityItem, Promotion } from "@/lib/city-item";
+import { DAY, limaToday } from "@/lib/lima-time";
 import { getApiConfig, request, requireConfig } from "@/lib/nexociudad-api";
 import { normalizeText } from "@/lib/nexociudad-data";
 
@@ -49,9 +50,7 @@ export type Business = CityItem & { business: BusinessInfo };
 export type Sponsored = { item: Business; promotion: Promotion };
 const isBusiness = (item: CityItem): item is Business => item.business !== undefined;
 
-/** Hoy en Perú, como «2026-12-22». */
-export const limaToday = (now = Date.now()) =>
-  new Date(now - 5 * 3_600_000).toISOString().slice(0, 10);
+export { limaToday };
 
 /** La promoción vigente. La base ya oculta las vencidas; esto cubre una página que sigue abierta. */
 export function activePromotion(business: BusinessInfo, today = limaToday()): Promotion | null {
@@ -85,7 +84,7 @@ export const MAX_ALLIES = 4;
 export function homeAllies(items: CityItem[], today = limaToday()): Sponsored[] {
   const all = sponsored(businesses(items), today).filter(({ promotion }) => promotion.onHome);
   if (all.length <= MAX_ALLIES) return all;
-  const start = Math.floor(Date.parse(today) / 86_400_000) % all.length;
+  const start = Math.floor(Date.parse(today) / DAY) % all.length;
   return [...all.slice(start), ...all.slice(0, start)].slice(0, MAX_ALLIES);
 }
 

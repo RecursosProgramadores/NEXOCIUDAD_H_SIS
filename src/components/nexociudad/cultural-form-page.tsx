@@ -10,6 +10,7 @@ import { useReportImages } from "@/hooks/use-report-images";
 import { track } from "@/lib/analytics";
 import { catalogsQuery } from "@/lib/city-catalogs";
 import { submitCulturalActivity } from "@/lib/community";
+import { fromLima } from "@/lib/lima-time";
 import { ApiError, getApiConfig } from "@/lib/nexociudad-api";
 import { uploadReportImage } from "@/lib/report-images";
 import { FollowUpLink } from "./follow-up-page";
@@ -55,7 +56,7 @@ export function CulturalFormPage() {
         districtSlug: text("district"),
         groupName: text("group"),
         organizer: text("organizer"),
-        startsAt: new Date(`${date}T${text("time") || "12:00"}:00-05:00`),
+        startsAt: fromLima(date, text("time") || "12:00"),
         startPoint: text("start"),
         route: text("route"),
         endPoint: text("end"),

@@ -1,5 +1,6 @@
 import { queryOptions } from "@tanstack/react-query";
 
+import { HOUR } from "@/lib/lima-time";
 import { getSupabase } from "@/lib/supabase";
 
 import { toPanelError, unwrap } from "./errors";
@@ -11,7 +12,7 @@ export type ClosureView = "activos" | "por-caducar" | "archivo";
 
 async function listClosures(view: ClosureView, page: number) {
   const now = new Date();
-  const soon = new Date(now.getTime() + EXPIRING_HOURS * 3_600_000).toISOString();
+  const soon = new Date(now.getTime() + EXPIRING_HOURS * HOUR).toISOString();
   let query = getSupabase()
     .from("road_closures")
     .select("id,street,reason,status,starts_at,expires_at,district:districts!inner(name)", {

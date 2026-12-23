@@ -6,6 +6,7 @@ import { TriangleAlert } from "lucide-react";
 import { PageTitle } from "@/components/nexociudad/shared";
 import { Button } from "@/components/ui/button";
 import { useNow } from "@/hooks/use-now";
+import { fromLima } from "@/lib/lima-time";
 import { auditActions, entityNames } from "@/lib/panel/audit";
 import { EXPIRING_HOURS } from "@/lib/panel/closures";
 import { dashboardPeriods, dashboardQuery, type Dashboard } from "@/lib/panel/dashboard";
@@ -266,7 +267,7 @@ function BarList({ title, rows }: { title: string; rows: { name: string; total: 
 }
 
 /** El día llega como AAAA-MM-DD en hora de Perú; el mediodía evita que cambie de fecha. */
-const dayLabel = (day: string) => formatDate(`${day}T12:00:00-05:00`);
+const dayLabel = (day: string) => formatDate(fromLima(day, "12:00").toISOString());
 
 function DayChart({ days }: { days: { day: string; total: number }[] }) {
   const max = Math.max(...days.map((item) => item.total), 1);

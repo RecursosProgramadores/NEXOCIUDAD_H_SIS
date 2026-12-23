@@ -3,8 +3,9 @@
 // NexoCiudad no decide el nivel ni la vigencia: los copia de la entidad que emite el aviso.
 import { z } from "zod";
 
-import { formatDay, formatMoment, toLimaDay } from "@/lib/calendar";
+import { formatDay, formatMoment } from "@/lib/calendar";
 import type { AlertInfo, AlertLevel, CityItem, StoredAlertState } from "@/lib/city-item";
+import { toLimaDay } from "@/lib/lima-time";
 import { normalizeText } from "@/lib/nexociudad-data";
 import { isIncident, isPower } from "@/lib/power";
 import { emergencyNumbers } from "@/lib/security";

@@ -14,6 +14,7 @@ import { businessModes, businessTypes, promotionLabels, verifiedViaNames } from 
 import { educationLevels, educationModalities, educationTypes, schoolKinds } from "@/lib/education";
 import { campaignThemes, healthThemes } from "@/lib/health";
 import { powerIncidents, powerInfo, powerInstitutions, storedStates } from "@/lib/power";
+import { limaToday } from "@/lib/lima-time";
 import { modalityNames, procedureTopics } from "@/lib/procedures";
 import { ALERT_TAG, securityThemes } from "@/lib/security";
 import { topicNames } from "@/lib/tourism";
@@ -2363,9 +2364,7 @@ export function withDetails(
       ...values,
       place_type: "health",
       practical_source_url: values["opening_hours"] ? values["source_url"] : null,
-      practical_checked_on: values["opening_hours"]
-        ? (values["verified_on"] ?? toLimaInput(new Date().toISOString()).slice(0, 10))
-        : null,
+      practical_checked_on: values["opening_hours"] ? (values["verified_on"] ?? limaToday()) : null,
       location_source: located ? (current?.["location_source"] ?? "Fuente oficial enlazada") : null,
       location_verified_on: located ? values["verified_on"] : null,
     };
@@ -2383,7 +2382,7 @@ export function withDetails(
     const moved =
       values["latitude"] !== current?.["latitude"] ||
       values["longitude"] !== current?.["longitude"];
-    const today = toLimaInput(new Date().toISOString()).slice(0, 10);
+    const today = limaToday();
     return {
       ...values,
       place_type: "institution",
@@ -2406,7 +2405,7 @@ export function withDetails(
     const moved =
       values["latitude"] !== current?.["latitude"] ||
       values["longitude"] !== current?.["longitude"];
-    const today = toLimaInput(new Date().toISOString()).slice(0, 10);
+    const today = limaToday();
     return {
       ...values,
       place_type: "commerce",
@@ -2478,12 +2477,12 @@ export function withDetails(
             ? "service_company"
             : "institution",
       // Día en que se registró la fuente. La hora de verificación la pone la base.
-      consulted_on: current?.["consulted_on"] ?? toLimaInput(new Date().toISOString()).slice(0, 10),
+      consulted_on: current?.["consulted_on"] ?? limaToday(),
       ...placed(values, current),
     };
   }
   if (type === "works") {
-    const today = toLimaInput(new Date().toISOString()).slice(0, 10);
+    const today = limaToday();
     const [start, due] = [values["occurred_at"], values["due_on"]];
     if (start && due && String(due) < String(start))
       throw new PanelError("validation", "La culminación debe ser posterior al inicio.");
@@ -2533,7 +2532,7 @@ export function withDetails(
           : ["Electrocentro", "SEDA Huánuco"].includes(from)
             ? "service_company"
             : "institution",
-      consulted_on: current?.["consulted_on"] ?? toLimaInput(new Date().toISOString()).slice(0, 10),
+      consulted_on: current?.["consulted_on"] ?? limaToday(),
       // Quien registra la alerta acaba de leer la fuente. La hora la pone la base.
       ...(!current && { checked_at: new Date().toISOString() }),
       ...placed(values, current),
@@ -2562,9 +2561,7 @@ export function withDetails(
       place_type: "education",
       source_url: source,
       practical_source_url: values["opening_hours"] ? source : null,
-      practical_checked_on: values["opening_hours"]
-        ? (values["verified_on"] ?? toLimaInput(new Date().toISOString()).slice(0, 10))
-        : null,
+      practical_checked_on: values["opening_hours"] ? (values["verified_on"] ?? limaToday()) : null,
       ...placed(values, current),
     };
   }
@@ -2578,9 +2575,7 @@ export function withDetails(
       ...values,
       place_type: "transport",
       practical_source_url: values["opening_hours"] ? values["source_url"] : null,
-      practical_checked_on: values["opening_hours"]
-        ? (values["verified_on"] ?? toLimaInput(new Date().toISOString()).slice(0, 10))
-        : null,
+      practical_checked_on: values["opening_hours"] ? (values["verified_on"] ?? limaToday()) : null,
       ...placed(values, current),
     };
   }
@@ -2608,7 +2603,7 @@ export function withDetails(
     if (url === before && (!url || current?.["consulted_on"])) return values;
     return {
       ...values,
-      consulted_on: url ? toLimaInput(new Date().toISOString()).slice(0, 10) : null,
+      consulted_on: url ? limaToday() : null,
       // La fuente registrada era la del enlace anterior.
       ...(before && url !== before ? { source_id: null } : {}),
     };
@@ -2634,8 +2629,7 @@ function placed(values: Record<string, unknown>, current?: Record<string, unknow
     location_source:
       (!moved && current?.["location_source"]) || "Punto comprobado por el equipo de NexoCiudad",
     location_verified_on:
-      (!moved && current?.["location_verified_on"]) ||
-      (values["verified_on"] ?? toLimaInput(new Date().toISOString()).slice(0, 10)),
+      (!moved && current?.["location_verified_on"]) || (values["verified_on"] ?? limaToday()),
   };
 }
 

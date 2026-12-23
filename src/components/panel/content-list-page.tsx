@@ -5,6 +5,7 @@ import { Plus, Search } from "lucide-react";
 
 import { PageTitle } from "@/components/nexociudad/shared";
 import { Button } from "@/components/ui/button";
+import { DAY, fromLima } from "@/lib/lima-time";
 import {
   contentFiltersSchema,
   contentListQuery,
@@ -56,9 +57,11 @@ const isExpired = ({
 }) => {
   const end = expires_at
     ? // Una fecha sin hora vale hasta el final de ese día, en hora de Perú.
-      Date.parse(expires_at.length === 10 ? `${expires_at}T23:59:59-05:00` : expires_at)
+      expires_at.length === 10
+      ? fromLima(expires_at, "23:59", "59").getTime()
+      : Date.parse(expires_at)
     : starts_at
-      ? Date.parse(starts_at) + 86_400_000
+      ? Date.parse(starts_at) + DAY
       : null;
   return end !== null && end <= Date.now();
 };

@@ -1,8 +1,10 @@
+import { fromLima } from "@/lib/lima-time";
+
 /**
  * Contenido de temporada: las fotos están en `public/temporada/negritos-2026-2027/`.
  * La sección se retira sola al terminar el 20 de enero de 2027 (hora de Perú).
  */
-export const NEGRITOS_CAST_UNTIL = Date.parse("2027-01-21T00:00:00-05:00");
+export const NEGRITOS_CAST_UNTIL = fromLima("2027-01-21").getTime();
 export const CAST_LICENSE_URL = "https://creativecommons.org/licenses/by-sa/4.0/deed.es";
 
 type CastMember = {
