@@ -3,7 +3,7 @@
 // Lo pagado va siempre aparte y con su etiqueta. La lista general es alfabética: pagar no la altera.
 import { z } from "zod";
 
-import type { BusinessInfo, CityItem } from "@/lib/city-content";
+import type { BusinessInfo, CityItem, Promotion } from "@/lib/city-item";
 import { getApiConfig, request, requireConfig } from "@/lib/nexociudad-api";
 import { normalizeText } from "@/lib/nexociudad-data";
 
@@ -43,17 +43,7 @@ export const promotionLabels: Record<string, string> = {
   aliado: "Aliado de NexoCiudad",
 };
 
-export type Promotion = {
-  tier: "featured" | "campaign";
-  /** Texto visible: nunca falta. */
-  label: string;
-  offer: string | null;
-  details: string | null;
-  startsOn: string;
-  endsOn: string;
-  onHome: boolean;
-  position: number | null;
-};
+export type { Promotion };
 
 export type Business = CityItem & { business: BusinessInfo };
 export type Sponsored = { item: Business; promotion: Promotion };

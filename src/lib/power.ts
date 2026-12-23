@@ -5,7 +5,7 @@
 import { z } from "zod";
 
 import { toLimaDay } from "@/lib/calendar";
-import type { CityItem } from "@/lib/city-content";
+import type { CityItem, PowerInfo, StoredState } from "@/lib/city-item";
 import { normalizeText } from "@/lib/nexociudad-data";
 import { districtSlug } from "@/lib/traffic";
 
@@ -48,23 +48,12 @@ export const storedStates = {
   active: "Activo",
   resolved: "Resuelto",
   unconfirmed: "Por confirmar",
-} as const;
-export type StoredState = keyof typeof storedStates;
+} as const satisfies Record<StoredState, string>;
+export type { StoredState };
 export type PowerState = StoredState | "expired";
 export const powerStates: Record<PowerState, string> = { ...storedStates, expired: "Vencido" };
 
-export type PowerInfo = {
-  type: string;
-  /** `null` en consejos, trámites y comunicados. */
-  state: StoredState | null;
-  institution: string | null;
-  area: string | null;
-  startsAt: string | null;
-  restoresAt: string | null;
-  advice: string | null;
-  /** Última vez que alguien del equipo abrió la fuente. */
-  checkedAt: string | null;
-};
+export type { PowerInfo };
 export type PowerItem = CityItem & { power: PowerInfo };
 export const isPower = (item: CityItem): item is PowerItem => item.power !== undefined;
 export const isIncident = ({ power }: PowerItem) => power.type in powerIncidents;

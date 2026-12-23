@@ -1,6 +1,6 @@
 // Qué sigue vigente y qué ya empezó. No importa ningún módulo al ejecutarse: lo usan el mapa y
 // Tránsito, y así no se cargan en círculo.
-import type { CityItem } from "@/lib/city-content";
+import type { CityItem } from "@/lib/city-item";
 
 export const started = (item: CityItem, now: number) => Date.parse(item.date) <= now;
 

@@ -4,7 +4,7 @@
 // contactos locales vienen del directorio de servicios, donde el equipo los verifica.
 import { z } from "zod";
 
-import type { CityItem } from "@/lib/city-content";
+import type { CityItem } from "@/lib/city-item";
 import { normalizeText } from "@/lib/nexociudad-data";
 
 export const SECURITY = "seguridad";

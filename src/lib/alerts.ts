@@ -4,7 +4,7 @@
 import { z } from "zod";
 
 import { formatDay, formatMoment, toLimaDay } from "@/lib/calendar";
-import type { CityItem } from "@/lib/city-content";
+import type { AlertInfo, AlertLevel, CityItem, StoredAlertState } from "@/lib/city-item";
 import { normalizeText } from "@/lib/nexociudad-data";
 import { isIncident, isPower } from "@/lib/power";
 import { emergencyNumbers } from "@/lib/security";
@@ -35,8 +35,8 @@ export const alertLevels = {
   importante: "Importante",
   alta: "Alta",
   critica: "Crítica",
-} as const;
-export type AlertLevel = keyof typeof alertLevels;
+} as const satisfies Record<AlertLevel, string>;
+export type { AlertLevel };
 const levelKeys = Object.keys(alertLevels) as [AlertLevel, ...AlertLevel[]];
 /** De 1 a 5. */
 export const levelRank = (level: AlertLevel) => levelKeys.indexOf(level) + 1;
@@ -45,8 +45,8 @@ export const storedAlertStates = {
   active: "Activa",
   resolved: "Resuelta",
   cancelled: "Cancelada",
-} as const;
-export type StoredAlertState = keyof typeof storedAlertStates;
+} as const satisfies Record<StoredAlertState, string>;
+export type { StoredAlertState };
 export type AlertState = StoredAlertState | "upcoming" | "updated" | "expired";
 export const alertStates: Record<AlertState, string> = {
   ...storedAlertStates,
@@ -55,24 +55,7 @@ export const alertStates: Record<AlertState, string> = {
   expired: "Vencida",
 };
 
-export type AlertInfo = {
-  type: string;
-  level: AlertLevel;
-  /** Lo que dice la fuente y sustenta el nivel. */
-  basis: string | null;
-  state: StoredAlertState;
-  institution: string | null;
-  area: string | null;
-  advice: string | null;
-  issuedAt: string | null;
-  startsAt: string | null;
-  /** Cuándo termina, si la fuente no da una fecha. */
-  closeCondition: string | null;
-  closedAt: string | null;
-  editedAt: string | null;
-  checkedAt: string | null;
-  documents: { title: string; url: string }[];
-};
+export type { AlertInfo };
 export type AlertItem = CityItem & { alert: AlertInfo };
 export const isAlert = (item: CityItem): item is AlertItem => item.alert !== undefined;
 

@@ -6,10 +6,29 @@
 import { queryOptions, type QueryClient } from "@tanstack/react-query";
 import { z } from "zod";
 
-import { alertLevels, alertTypes, type AlertInfo } from "@/lib/alerts";
+import { alertLevels, alertTypes } from "@/lib/alerts";
 import { formatDay, formatMoment, toLimaDay } from "@/lib/calendar";
-import { businessTypes, promotionLabels, verifiedViaNames, type Promotion } from "@/lib/commerce";
-import { kindInfo, publicKinds, publicStatuses, type CommunityInfo } from "@/lib/community";
+import type {
+  AlertInfo,
+  BusinessInfo,
+  CityItem,
+  CityItemType,
+  EducationInfo,
+  FacilityInfo,
+  Fact,
+  InstitutionInfo,
+  PowerInfo,
+  Promotion,
+  SchoolInfo,
+  TerminalInfo,
+  TourismInfo,
+  TourismPhoto,
+  TourismVideo,
+  TrafficInfo,
+  WorkInfo,
+} from "@/lib/city-item";
+import { businessTypes, promotionLabels, verifiedViaNames } from "@/lib/commerce";
+import { kindInfo, publicKinds, publicStatuses } from "@/lib/community";
 import { ALL_DISTRICTS } from "@/lib/district-choice";
 import {
   EDUCATION,
@@ -17,14 +36,12 @@ import {
   educationStatuses,
   educationTypes,
   schoolKinds,
-  type EducationInfo,
-  type SchoolInfo,
 } from "@/lib/education";
 import type { Coordinates } from "@/lib/map-config";
 import { getApiConfig, request, requireConfig } from "@/lib/nexociudad-api";
 import { normalizeText, type CityCategory } from "@/lib/nexociudad-data";
-import { powerTypes, type PowerInfo } from "@/lib/power";
-import { amountKinds, readDocuments, workStates, workTypes, type WorkInfo } from "@/lib/works";
+import { powerTypes } from "@/lib/power";
+import { amountKinds, readDocuments, workStates, workTypes } from "@/lib/works";
 import { topicNames } from "@/lib/tourism";
 import {
   incidentTypes,
@@ -32,261 +49,25 @@ import {
   terminalKinds,
   TRAFFIC,
   transportTypes,
-  type TerminalInfo,
-  type TrafficInfo,
-  type TransitInfo,
 } from "@/lib/traffic";
 
-export type CityItemType = "publication" | "event" | "service" | "place" | "closure" | "community";
-export type Fact = { label: string; value: string; href?: string };
-
-type Named = { slug: string; name: string };
-export type TourismPhoto = {
-  url: string;
-  alt: string;
-  /** Lugar de la foto, si no es el mismo de la ficha. */
-  place?: string;
-  author: string;
-  license: string;
-  licenseUrl: string | null;
-  sourceUrl: string | null;
-};
-export type TourismVideo = { id: string; title: string; channel: string; official: boolean };
-/** Lo que una ficha turística añade a un lugar. */
-export type TourismInfo = {
-  province: Named | null;
-  districtSlug: string | null;
-  locality: string | null;
-  topics: string[];
-  /** Primera foto aprobada. */
-  image: TourismPhoto | null;
-  featured: number | null;
-  verifiedOn: string | null;
-  officialUrl: string | null;
-  howToGetThere: string | null;
-  safety: string | null;
-  practical: {
-    facts: { label: string; value: string | null }[];
-    sourceUrl: string | null;
-    checkedOn: string | null;
-  };
-  /** Vacíos en los listados: solo se descargan en la página de detalle. */
-  photos: TourismPhoto[];
-  videos: TourismVideo[];
-  sources: { title: string; url: string; official: boolean; checkedOn: string }[];
-};
-
-/** Lo que el directorio de salud añade a un lugar. */
-export type FacilityInfo = {
-  type: string;
-  category: string | null;
-  operator: string | null;
-  province: string | null;
-  districtSlug: string | null;
-  address: string | null;
-  phone: string | null;
-  phoneHref: string | undefined;
-  officialUrl: string | null;
-  hours: string | null;
-  services: string[];
-  verifiedOn: string | null;
-  image: TourismPhoto | null;
-};
-
-/** Lo que el directorio de instituciones añade a un lugar. */
-export type InstitutionInfo = {
-  type: string;
-  responsible: string | null;
-  districtSlug: string | null;
-  address: string | null;
-  hours: string | null;
-  phone: string | null;
-  phoneHref: string | undefined;
-  email: string | null;
-  officialUrl: string | null;
-  services: string[];
-  verifiedOn: string | null;
-  featured: number | null;
-  image: TourismPhoto | null;
-};
-
-/** Lo que el directorio de comercios añade a un lugar. */
-export type BusinessInfo = {
-  type: string;
-  mode: string;
-  districtSlug: string | null;
-  address: string | null;
-  hours: string | null;
-  phone: string | null;
-  phoneHref: string | undefined;
-  whatsapp: string | null;
-  socialUrl: string | null;
-  website: string | null;
-  verifiedOn: string | null;
-  image: TourismPhoto | null;
-  /** Espacios pagados. Puede traer alguno que aún no empieza o ya venció: usar `activePromotion`. */
-  promotions: Promotion[];
-};
-
-export type Modality = "online" | "presencial" | "mixta";
-/** Lo que un trámite añade a un servicio. `null` o vacío: la fuente oficial no lo dice. */
-export type ProcedureInfo = {
-  topic: string;
-  /** `null` si la institución todavía no está publicada. */
-  institution: {
-    slug: string;
-    name: string;
-    address: string | null;
-    district: string | null;
-    districtSlug: string | null;
-  } | null;
-  audience: string | null;
-  requirements: string[];
-  steps: string[];
-  cost: string | null;
-  duration: string | null;
-  modality: Modality | null;
-  officialUrl: string | null;
-  verifiedOn: string | null;
-};
-
-/** Lo que una campaña de salud añade a un evento. */
-export type CampaignInfo = {
-  theme: string | null;
-  audience: string | null;
-  requirements: string | null;
-  schedule: string | null;
-};
-
-export type Confirmation = "confirmed" | "pending_confirmation" | "changed" | "cancelled";
-
-/** Lo que la agenda añade a un evento. Cada fecha de una cuadrilla es un evento aparte. */
-export type AgendaInfo = {
-  eventType: string;
-  confirmation: Confirmation;
-  /** Qué cambió o por qué se canceló. Lo escribe el equipo para el público. */
-  changeNote: string | null;
-  cancelled: boolean;
-  startsAt: string;
-  endsAt: string | null;
-  allDay: boolean;
-  venue: string | null;
-  organizer: string | null;
-  /** Contacto institucional o autorizado. Nunca el de quien envió el registro. */
-  publicContact: string | null;
-  group: { slug: string; name: string; summary: string; organizer: string | null } | null;
-  startPoint: string | null;
-  endPoint: string | null;
-  stops: string[];
-  /** Solo con ubicación comprobada. */
-  start: Coordinates | null;
-  end: Coordinates | null;
-  route: Coordinates[] | null;
-  image: { url: string; alt: string; credit: string } | null;
-  video: string | null;
-  verifiedOn: string | null;
-};
-
-/** Lo que una publicación añade como noticia. */
-export type NewsInfo = {
-  /** Editorial o Comunidad. Las guías y la agenda no son noticias. */
-  isNews: boolean;
-  /** Ya no se muestra como actualidad: se está corrigiendo o ampliando. */
-  updating: boolean;
-  updateNote: string | null;
-  correction: { note: string; date: string } | null;
-  /** Qué clase de fuente es. `null` si el equipo no la clasificó. */
-  originLabel: string | null;
-  fromCitizens: boolean;
-  byline: string | null;
-  featured: number | null;
-  image: TourismPhoto | null;
-  publishedAt: string;
-  /** Último cambio de fondo después de publicarla. */
-  editedAt: string | null;
-  seo: { title: string | null; description: string | null };
-  place: { slug: string; name: string } | null;
-  event: { slug: string; title: string; day: string } | null;
-  /** Vacíos en los listados. */
-  gallery: TourismPhoto[];
-  videos: TourismVideo[];
-};
-
-export type CityItem = {
-  type: CityItemType;
-  /** Slug o, en los cierres, identificador. Es lo que va en la dirección de la página. */
-  ref: string;
-  category: string;
-  title: string;
-  summary: string;
-  /** `null` significa toda la ciudad. */
-  district: string | null;
-  kind: string;
-  /** Nivel de verificación, o la vigencia en los cierres. */
-  tag: string;
-  source: { name: string; url: string | null };
-  /** Momento de publicación, o de inicio en eventos y cierres. */
-  date: string;
-  dateLabel: string;
-  /** Última modificación, en hora de Perú. */
-  updated: string;
-  /** Momento en que deja de estar vigente, o `null` si no caduca. */
-  until: string | null;
-  status: string;
-  /** Primer y último día en la agenda. Solo eventos. */
-  days: { first: string; last: string } | null;
-  facts: Fact[];
-  /** Punto exacto, si se conoce. El mapa nunca lo deduce de una dirección. */
-  point: Coordinates | null;
-  /** Vacío en los listados: solo se descarga en la página de detalle. */
-  body: string;
-  /** Solo en los lugares del catálogo turístico. */
-  tourism?: TourismInfo;
-  /** Solo en las participaciones ciudadanas. */
-  community?: CommunityInfo;
-  /** Solo en los eventos. */
-  agenda?: AgendaInfo;
-  /** Solo en los establecimientos de salud. */
-  facility?: FacilityInfo;
-  /** Solo en las instituciones. */
-  institution?: InstitutionInfo;
-  /** Solo en los comercios. */
-  business?: BusinessInfo;
-  /** Solo en los trámites. */
-  procedure?: ProcedureInfo;
-  /** Solo en las campañas de salud. */
-  campaign?: CampaignInfo;
-  /** Solo en las incidencias viales y los cierres. */
-  traffic?: TrafficInfo;
-  /** Solo en los avisos de electricidad. */
-  power?: PowerInfo;
-  /** Solo en las obras públicas. */
-  work?: WorkInfo;
-  /** Solo en las alertas oficiales. */
-  alert?: AlertInfo;
-  /** Solo en las rutas de transporte. */
-  transit?: TransitInfo;
-  /** Solo en los terminales y paraderos. */
-  terminal?: TerminalInfo;
-  /** Solo en las oportunidades educativas. */
-  education?: EducationInfo;
-  /** Solo en las instituciones educativas. */
-  school?: SchoolInfo;
-  /** Último cambio de fondo, sin formato. Solo en lo que puede cambiar en horas. */
-  changedAt?: string;
-  /** Solo en las publicaciones. */
-  news?: NewsInfo;
-  /** Etiquetas internas de una publicación. */
-  tags?: string[];
-  /** Contacto de un servicio, con la fecha en que se comprobó. */
-  service?: {
-    phone: string | null;
-    phoneHref: string | undefined;
-    schedule: string | null;
-    coverage: string | null;
-    verifiedOn: string | null;
-  };
-};
+export type {
+  AgendaInfo,
+  BusinessInfo,
+  CampaignInfo,
+  CityItem,
+  CityItemType,
+  Confirmation,
+  FacilityInfo,
+  Fact,
+  InstitutionInfo,
+  Modality,
+  NewsInfo,
+  ProcedureInfo,
+  TourismInfo,
+  TourismPhoto,
+  TourismVideo,
+} from "@/lib/city-item";
 
 export const itemKey = (item: CityItem) => `${item.type}-${item.ref}`;
 

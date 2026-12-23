@@ -4,7 +4,14 @@
 // avisa un vecino se muestra como pendiente hasta que alguien del equipo lo confirma.
 import { z } from "zod";
 
-import type { CityItem } from "@/lib/city-content";
+import type {
+  CityItem,
+  RoadScope,
+  RoadState,
+  TerminalInfo,
+  TrafficInfo,
+  TransitInfo,
+} from "@/lib/city-item";
 import { normalizeText } from "@/lib/nexociudad-data";
 import type { SecurityGuide } from "@/lib/security";
 import { isCurrent } from "@/lib/validity";
@@ -23,13 +30,13 @@ export const incidentTypes: Record<string, string> = {
   "estado-via": "Estado de la vía",
   recomendacion: "Recomendación",
 };
-export type RoadState = "normal" | "restringida" | "interrumpida";
+export type { RoadState };
 export const roadStates: Record<RoadState, string> = {
   interrumpida: "Vía interrumpida",
   restringida: "Paso restringido",
   normal: "Vía transitable",
 };
-export type RoadScope = "urbana" | "departamental" | "nacional";
+export type { RoadScope };
 export const roadScopes: Record<RoadScope, string> = {
   urbana: "Calles de la ciudad",
   departamental: "Vías departamentales",
@@ -51,39 +58,7 @@ export const terminalKinds: Record<string, string> = {
   punto: "Punto de movilidad",
 };
 
-export type TrafficInfo = {
-  type: string;
-  /** `null` solo en una recomendación general. */
-  state: RoadState | null;
-  scope: RoadScope | null;
-  road: string | null;
-  cause: string | null;
-  detour: string | null;
-  startsAt: string | null;
-  verifiedOn: string | null;
-  /** Trazado comprobado del tramo o del desvío. */
-  route: [number, number][] | null;
-};
-export type TransitInfo = {
-  type: string;
-  operator: string | null;
-  origin: string | null;
-  destination: string | null;
-  stops: string[];
-  schedule: string | null;
-  fare: string | null;
-  authorization: string | null;
-  verifiedOn: string | null;
-};
-export type TerminalInfo = {
-  kind: string;
-  operator: string | null;
-  address: string | null;
-  hours: string | null;
-  phone: string | null;
-  phoneHref: string | undefined;
-  verifiedOn: string | null;
-};
+export type { TerminalInfo, TrafficInfo, TransitInfo };
 
 /** Color del marcador y de la placa. Va siempre con icono y texto. */
 export type RoadTone = "closed" | "limited" | "open" | "works";

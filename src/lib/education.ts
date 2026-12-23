@@ -4,7 +4,7 @@
 // oportunidad se calcula con sus fechas, así nunca se anuncia como abierta una que ya cerró.
 import { z } from "zod";
 
-import type { CityItem, TourismPhoto } from "@/lib/city-content";
+import type { CityItem, EducationInfo, EducationModality, SchoolInfo } from "@/lib/city-item";
 import { normalizeText } from "@/lib/nexociudad-data";
 
 export const EDUCATION = "educacion";
@@ -48,8 +48,8 @@ export const educationModalities = {
   presencial: "Presencial",
   online: "Virtual",
   mixta: "Híbrida",
-} as const;
-export type EducationModality = keyof typeof educationModalities;
+} as const satisfies Record<EducationModality, string>;
+export type { EducationModality };
 export const schoolKinds: Record<string, string> = {
   universidad: "Universidad",
   instituto: "Instituto",
@@ -72,36 +72,7 @@ const DAY = 86_400_000;
 /** «Cierran pronto». */
 const SOON_DAYS = 15;
 
-export type EducationInfo = {
-  type: string;
-  level: string;
-  institution: string;
-  /** Ficha de la institución, si está publicada. */
-  place: { slug: string; name: string; address: string | null } | null;
-  audience: string | null;
-  requirements: string[];
-  modality: EducationModality | null;
-  opensAt: string | null;
-  closesAt: string | null;
-  /** Exámenes, resultados u otras fechas que da la fuente. */
-  dates: string | null;
-  venue: string | null;
-  coverage: string | null;
-  cost: string | null;
-  /** Dónde inscribirse o informarse. Siempre fuera de NexoCiudad. */
-  officialUrl: string;
-  verifiedOn: string | null;
-};
-export type SchoolInfo = {
-  kind: string;
-  address: string | null;
-  hours: string | null;
-  phone: string | null;
-  phoneHref: string | undefined;
-  officialUrl: string | null;
-  verifiedOn: string | null;
-  image: TourismPhoto | null;
-};
+export type { EducationInfo, SchoolInfo };
 export type Opportunity = CityItem & { education: EducationInfo };
 
 export function educationStatus(

@@ -5,7 +5,7 @@
 import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 
-import type { CityItem } from "@/lib/city-content";
+import type { CityItem, CommunityInfo, PublicKind, PublicStatus } from "@/lib/city-item";
 import { getApiConfig, request, requireConfig, toOccurredAt } from "@/lib/nexociudad-api";
 
 export const PENDING_LOCATION = "Ubicación pendiente de verificación";
@@ -27,31 +27,21 @@ export const kindInfo: Record<ParticipationKind, { name: string; plural: string;
   };
 
 /** Las correcciones se atienden, pero no se publican. */
-export const publicKinds = ["report", "idea", "notice"] as const;
-export type PublicKind = (typeof publicKinds)[number];
+export const publicKinds = ["report", "idea", "notice"] as const satisfies readonly PublicKind[];
+export type { PublicKind };
 
 /** Estados que ve cualquier persona. */
 export const publicStatuses = {
   published: { name: "Publicado", param: "publicado" },
   in_progress: { name: "En atención", param: "en-atencion" },
   resolved: { name: "Resuelto", param: "resuelto" },
-} as const;
-export type PublicStatus = keyof typeof publicStatuses;
+} as const satisfies Record<PublicStatus, { name: string; param: string }>;
+export type { PublicStatus };
 
 export const publicStatusParam = (value: string) =>
   Object.values(publicStatuses).find(({ param }) => param === value)?.param;
 
-/** Lo que una participación añade a un elemento público. */
-export type CommunityInfo = {
-  kind: PublicKind;
-  topic: string;
-  topicSlug?: string | null;
-  status: PublicStatus;
-  place: string | null;
-  response: string | null;
-  /** Fecha de la actividad, ya escrita. Solo avisos. */
-  eventLabel: string | null;
-};
+export type { CommunityInfo };
 export type CommunityItem = CityItem & { community: CommunityInfo };
 
 export const isCommunity = (item: CityItem): item is CommunityItem => item.community !== undefined;

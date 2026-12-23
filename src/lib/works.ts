@@ -4,7 +4,7 @@
 import { z } from "zod";
 
 import { toLimaDay } from "@/lib/calendar";
-import type { CityItem } from "@/lib/city-content";
+import type { CityItem, WorkInfo, WorkState } from "@/lib/city-item";
 import { normalizeText } from "@/lib/nexociudad-data";
 import { districtSlug } from "@/lib/traffic";
 
@@ -38,8 +38,8 @@ export const workStates = {
   mantenimiento: "En mantenimiento",
   cancelada: "Cancelada",
   "sin-informacion": "Sin información actualizada",
-} as const;
-export type WorkState = keyof typeof workStates;
+} as const satisfies Record<WorkState, string>;
+export type { WorkState };
 const stateKeys = Object.keys(workStates) as [WorkState, ...WorkState[]];
 
 export const amountKinds: Record<string, string> = {
@@ -48,27 +48,7 @@ export const amountKinds: Record<string, string> = {
   contrato: "Monto contratado",
 };
 
-export type WorkInfo = {
-  type: string;
-  /** `null`: la fuente no permite confirmarlo. */
-  state: WorkState | null;
-  code: string | null;
-  institution: string | null;
-  unit: string | null;
-  /** Centro poblado, calle o referencia. */
-  site: string | null;
-  /** Calles o zonas afectadas. */
-  area: string | null;
-  startsAt: string | null;
-  dueOn: string | null;
-  amount: { value: number; label: string } | null;
-  contractor: string | null;
-  progress: { value: number; on: string } | null;
-  beneficiaries: string | null;
-  documents: { title: string; url: string }[];
-  /** Última vez que alguien del equipo abrió la fuente. */
-  checkedAt: string | null;
-};
+export type { WorkInfo };
 export type WorkItem = CityItem & { work: WorkInfo };
 export const isWork = (item: CityItem): item is WorkItem => item.work !== undefined;
 
