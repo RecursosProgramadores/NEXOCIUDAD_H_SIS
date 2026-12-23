@@ -4,6 +4,7 @@ import { z } from "zod";
 import { getSupabase } from "@/lib/supabase";
 
 import { unwrap } from "./errors";
+import { dashboardPeriods } from "./filters";
 
 const named = z.array(z.object({ name: z.string(), total: z.number() }));
 
@@ -46,7 +47,7 @@ export const dashboardSchema = z.object({
 });
 export type Dashboard = z.output<typeof dashboardSchema>;
 
-export const dashboardPeriods = [7, 30, 90] as const;
+export { dashboardPeriods };
 
 export const dashboardQuery = (days: number) =>
   queryOptions({

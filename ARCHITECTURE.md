@@ -16,18 +16,25 @@ Una sola aplicación con dos partes: la web pública, que se pinta en el servido
 
 La web pública nunca importa nada del panel. El panel sí puede reutilizar piezas públicas.
 
+El router conoce todas las rutas, también las del panel. De cada una, el navegador descarga al empezar lo que está fuera de `component`, `errorComponent` y `notFoundComponent`. Por eso una ruta del panel solo puede usar ahí `filters.ts`, y pide la sesión con `import()`. Lo comprueba `src/test/architecture.test.ts`.
+
+Esto ahorra descarga; no protege nada. Cualquiera puede pedir esos archivos: lo que protege los datos es RLS.
+
 ## Piezas clave
 
-| Archivo                           | Por qué importa                                                  |
-| --------------------------------- | ---------------------------------------------------------------- |
-| `src/server.ts`                   | Errores del servidor y `noindex` fuera del dominio oficial       |
-| `src/lib/nexociudad-api.ts`       | Lectura pública por REST. Valida cada respuesta                  |
-| `src/lib/supabase.ts`             | Cliente con sesión, solo para el panel                           |
-| `src/lib/city-content.ts`         | Reúne todo lo publicado. Lo usan casi todos los módulos públicos |
-| `src/lib/validity.ts`             | Qué sigue vigente. No importa nada al ejecutarse                 |
-| `src/lib/panel/content.ts`        | Formularios y estados de todo el contenido editorial             |
-| `src/lib/panel/permissions.ts`    | Qué enseña el panel a cada rol. La seguridad real es RLS         |
-| `src/lib/panel/database.types.ts` | Tipos generados desde Supabase                                   |
+| Archivo                           | Por qué importa                                                                   |
+| --------------------------------- | --------------------------------------------------------------------------------- |
+| `src/server.ts`                   | Errores del servidor y `noindex` fuera del dominio oficial                        |
+| `src/lib/nexociudad-api.ts`       | Lectura pública por REST. Valida cada respuesta                                   |
+| `src/lib/supabase.ts`             | Cliente con sesión, solo para el panel                                            |
+| `src/lib/city-content.ts`         | Reúne todo lo publicado. Lo usan casi todos los módulos públicos                  |
+| `src/lib/city-item.ts`            | Tipos de un contenido público. No ejecuta nada                                    |
+| `src/lib/validity.ts`             | Qué sigue vigente. No importa nada al ejecutarse                                  |
+| `src/lib/panel/filters.ts`        | Filtros de los listados del panel. Es lo único del panel que carga la web pública |
+| `src/lib/panel/entry.ts`          | Entrada al panel: comprueba la sesión. Se carga solo al abrirlo                   |
+| `src/lib/panel/content.ts`        | Formularios y estados de todo el contenido editorial                              |
+| `src/lib/panel/permissions.ts`    | Qué enseña el panel a cada rol. La seguridad real es RLS                          |
+| `src/lib/panel/database.types.ts` | Tipos generados desde Supabase                                                    |
 
 ## Módulos
 
@@ -94,14 +101,16 @@ Ningún módulo se importa en círculo al ejecutarse: lo comprueba `src/test/arc
 
 ### Orden de migración
 
-| Paso | Qué                                                  | Por qué primero                                  |
-| ---- | ---------------------------------------------------- | ------------------------------------------------ |
-| 1    | Romper el círculo entre seis módulos (`validity.ts`) | Hecho. Fallaba según qué archivo cargara primero |
-| 1b   | Sacar los tipos comunes de `city-content.ts`         | Diez módulos aún se cruzan en los tipos          |
-| 2    | Reportes y Comunidad                                 | Maneja datos personales                          |
-| 3    | Permisos y sesión                                    | Controla el acceso al panel                      |
-| 4    | Alertas y Tránsito                                   | Un error puede confundir en una emergencia       |
-| 5    | Partir `panel/content.ts` por tipo de contenido      | Los demás módulos dependen de él                 |
-| 6    | El resto, un módulo por entrega                      | Riesgo bajo                                      |
+| Entrega | Qué                                                         | Estado    |
+| ------- | ----------------------------------------------------------- | --------- |
+| 1       | Romper el círculo entre seis módulos (`validity.ts`)        | Hecha     |
+| 2       | Tipos comunes en `city-item.ts`                             | Hecha     |
+| 3       | Panel fuera de lo que descarga la web pública               | Hecha     |
+| 4       | Fechas de Perú en un solo sitio                             | Pendiente |
+| 5       | Obras como primer dominio separado                          | Pendiente |
+| 6       | Partir `city-content.ts` por responsabilidades              | Pendiente |
+| 7       | Filtros comunes de Alertas, Obras, Electricidad y Educación | Pendiente |
+| 8       | Partir `panel/content.ts` por tipo de contenido             | Pendiente |
+| 9       | Partir reportes y editor, y reforzar permisos               | Pendiente |
 
 Cada paso va en su propia entrega, no cambia comportamiento y deja el archivo antiguo reexportando hasta que nadie lo use.

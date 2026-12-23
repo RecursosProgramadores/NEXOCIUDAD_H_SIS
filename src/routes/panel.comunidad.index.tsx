@@ -2,7 +2,7 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 
 import { RequireModule } from "@/components/panel/access";
 import { ReportsPage } from "@/components/panel/reports-page";
-import { reportFiltersSchema } from "@/lib/panel/reports";
+import { reportFiltersSchema } from "@/lib/panel/filters";
 
 export const Route = createFileRoute("/panel/comunidad/")({
   validateSearch: reportFiltersSchema,

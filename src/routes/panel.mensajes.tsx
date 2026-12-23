@@ -2,7 +2,7 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 
 import { RequireModule } from "@/components/panel/access";
 import { MessagesPage } from "@/components/panel/messages-page";
-import { messageFiltersSchema } from "@/lib/panel/messages";
+import { messageFiltersSchema } from "@/lib/panel/filters";
 
 export const Route = createFileRoute("/panel/mensajes")({
   validateSearch: messageFiltersSchema,

@@ -4,7 +4,7 @@ import { z } from "zod";
 import { RequireModule } from "@/components/panel/access";
 import { ContentListPage } from "@/components/panel/content-list-page";
 import { HealthTabs } from "@/components/panel/health-tabs";
-import { contentFiltersSchema } from "@/lib/panel/content";
+import { contentFiltersSchema } from "@/lib/panel/filters";
 
 export const Route = createFileRoute("/panel/salud/")({
   validateSearch: contentFiltersSchema

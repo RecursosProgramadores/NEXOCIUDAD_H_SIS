@@ -3,7 +3,7 @@ import { createFileRoute, redirect, useRouter } from "@tanstack/react-router";
 import { z } from "zod";
 
 import { LoginPage } from "@/components/panel/login-page";
-import { accessQuery, safeReturnPath } from "@/lib/panel/session";
+import { safeReturnPath } from "@/lib/panel/session";
 import panelCss from "@/styles/panel.css?url";
 
 export const Route = createFileRoute("/panel_/acceso")({
@@ -18,9 +18,10 @@ export const Route = createFileRoute("/panel_/acceso")({
     links: [{ rel: "stylesheet", href: panelCss }],
   }),
   beforeLoad: async ({ context, search }) => {
+    const session = await import("@/lib/panel/session");
     // Si no se puede comprobar la sesión, se muestra el formulario.
-    const access = await context.queryClient.fetchQuery(accessQuery).catch(() => null);
-    if (access) throw redirect({ href: safeReturnPath(search.volver), replace: true });
+    const access = await context.queryClient.fetchQuery(session.accessQuery).catch(() => null);
+    if (access) throw redirect({ href: session.safeReturnPath(search.volver), replace: true });
   },
   component: Acceso,
 });

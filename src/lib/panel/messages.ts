@@ -4,22 +4,16 @@ import { z } from "zod";
 import { getSupabase } from "@/lib/supabase";
 
 import { toPanelError, unwrap } from "./errors";
+import { messageFiltersSchema, messageStatuses, PAGE_SIZE, type MessageFilters } from "./filters";
 import type { Tone } from "./format";
-import { PAGE_SIZE } from "./reports";
 
+export type MessageStatus = (typeof messageStatuses)[number];
 export const messageStatus = {
   new: { label: "Nuevo", plural: "Nuevos", tone: "waiting" },
   answered: { label: "Atendido", plural: "Atendidos", tone: "good" },
   archived: { label: "Archivado", plural: "Archivados", tone: "off" },
-} as const satisfies Record<string, { label: string; plural: string; tone: Tone }>;
-export type MessageStatus = keyof typeof messageStatus;
-export const messageStatuses = Object.keys(messageStatus) as [MessageStatus, ...MessageStatus[]];
-
-export const messageFiltersSchema = z.object({
-  estado: z.enum(messageStatuses).catch("new").default("new"),
-  pagina: z.number().int().min(1).max(5000).catch(1).default(1),
-});
-export type MessageFilters = z.output<typeof messageFiltersSchema>;
+} as const satisfies Record<MessageStatus, { label: string; plural: string; tone: Tone }>;
+export { messageFiltersSchema, messageStatuses, type MessageFilters };
 
 /** Los nuevos, del más antiguo al más reciente: así nadie queda esperando al final. */
 export const messagesQuery = ({ estado, pagina }: MessageFilters) =>

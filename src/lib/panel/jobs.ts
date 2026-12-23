@@ -6,33 +6,13 @@ import { getSupabase } from "@/lib/supabase";
 
 import type { Database, Json } from "./database.types";
 import { PanelError, toPanelError, unwrap } from "./errors";
+import { jobFiltersSchema, PAGE_SIZE, type JobPanelFilters } from "./filters";
 import { allowedTransitions, type EditorialStatus, type Role } from "./permissions";
-import { cleanSearch, PAGE_SIZE } from "./reports";
+import { cleanSearch } from "./reports";
 
 type JobUpdate = Database["public"]["Tables"]["job_opportunities"]["Update"];
 
-const optionalId = z.string().uuid().optional().catch(undefined);
-const keyOf = (labels: Record<string, string>) =>
-  z
-    .string()
-    .refine((value) => value in labels)
-    .optional()
-    .catch(undefined);
-
-export const jobFiltersSchema = z.object({
-  estado: z
-    .enum(["draft", "in_review", "approved", "published", "archived", "todos"])
-    .catch("todos")
-    .default("todos"),
-  fuente: optionalId,
-  distrito: optionalId,
-  sector: keyOf(jobSectors),
-  modalidad: keyOf(jobModalities),
-  avisos: z.literal(true).optional().catch(undefined),
-  q: z.string().max(80).optional().catch(undefined),
-  pagina: z.number().int().min(1).max(5000).catch(1).default(1),
-});
-export type JobPanelFilters = z.output<typeof jobFiltersSchema>;
+export { jobFiltersSchema, type JobPanelFilters };
 
 /** Avisos del público sin atender, por convocatoria. */
 export const openJobReportsQuery = queryOptions({

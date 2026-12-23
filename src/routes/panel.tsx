@@ -1,23 +1,16 @@
 import { useEffect } from "react";
-import { useQuery, useQueryClient, type QueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Outlet, redirect, useRouter } from "@tanstack/react-router";
 
 import { AccessProvider } from "@/components/panel/access";
+import { Loading } from "@/components/panel/loading";
 import { PanelShell } from "@/components/panel/panel-shell";
-import { ErrorNotice, Loading, Notice } from "@/components/panel/panel-states";
+import { ErrorNotice, Notice } from "@/components/panel/panel-states";
 import { usePanelSignOut } from "@/hooks/use-panel-sign-out";
 import { PanelError } from "@/lib/panel/errors";
 import { accessQuery } from "@/lib/panel/session";
 import { getSupabase } from "@/lib/supabase";
 import panelCss from "@/styles/panel.css?url";
-
-function setPanelDefaults(queryClient: QueryClient) {
-  queryClient.setQueryDefaults(["panel"], {
-    // Un permiso denegado no se arregla repitiendo la petición.
-    retry: (failures, error) =>
-      failures < 2 && !(error instanceof PanelError && ["auth", "permission"].includes(error.kind)),
-  });
-}
 
 export const Route = createFileRoute("/panel")({
   // La sesión vive en el navegador: el servidor nunca ve ni pinta datos del panel.
@@ -30,8 +23,8 @@ export const Route = createFileRoute("/panel")({
     links: [{ rel: "stylesheet", href: panelCss }],
   }),
   beforeLoad: async ({ context, location }) => {
-    setPanelDefaults(context.queryClient);
-    const access = await context.queryClient.fetchQuery(accessQuery);
+    const { enterPanel } = await import("@/lib/panel/entry");
+    const access = await enterPanel(context.queryClient);
     if (!access) {
       throw redirect({ to: "/panel/acceso", search: { volver: location.href }, replace: true });
     }

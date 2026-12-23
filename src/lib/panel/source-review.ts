@@ -6,8 +6,8 @@ import { getSupabase } from "@/lib/supabase";
 
 import type { Database, Json } from "./database.types";
 import { toPanelError, unwrap } from "./errors";
+import { PAGE_SIZE, reviewFiltersSchema, type ReviewFilters } from "./filters";
 import { fromLimaInput } from "./format";
-import { PAGE_SIZE } from "./reports";
 
 export type ProposalStatus = Database["public"]["Enums"]["proposal_status"];
 export type ProposalDecision = "accepted" | "needs_changes" | "rejected" | "archived";
@@ -136,15 +136,7 @@ export async function registerCapture(form: FormData, token: string): Promise<Ca
   );
 }
 
-export const reviewFiltersSchema = z.object({
-  estado: z
-    .enum(["pending", "needs_changes", "accepted", "rejected", "archived", "todos"])
-    .catch("pending")
-    .default("pending"),
-  fuente: z.string().uuid().optional().catch(undefined),
-  pagina: z.number().int().min(1).max(5000).catch(1).default(1),
-});
-export type ReviewFilters = z.output<typeof reviewFiltersSchema>;
+export { reviewFiltersSchema, type ReviewFilters };
 
 export const proposalListQuery = (filters: ReviewFilters) =>
   queryOptions({

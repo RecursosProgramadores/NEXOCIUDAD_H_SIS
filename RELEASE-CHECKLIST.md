@@ -11,6 +11,7 @@ Una entrega sale de un commit concreto. Si algo no se cumple, no se publica.
 - [ ] `bun run auditar` termina en «Sin problemas» contra la compilación.
 - [ ] `bun audit` revisado: no hay avisos nuevos sin explicar.
 - [ ] `src/routeTree.gen.ts` y `bun.lock` están al día.
+- [ ] `src/test/architecture.test.ts` pasa: sin imports en círculo y sin código del panel en la web pública.
 - [ ] No hay secretos, compilados ni originales de imagen.
 - [ ] `CHANGELOG.md` actualizado.
 - [ ] El manifiesto anota commit, rama, variables, resultados y riesgos.
@@ -34,6 +35,7 @@ Una entrega sale de un commit concreto. Si algo no se cumple, no se publica.
 - [ ] Una dirección inventada devuelve 404.
 - [ ] Un reporte de prueba con foto llega al panel y se retira después.
 - [ ] Entrar al panel funciona, y cada rol ve solo sus módulos.
+- [ ] Abrir una dirección del panel sin sesión lleva al acceso, y después de entrar vuelve a ella.
 
 ## 4. Publicar
 

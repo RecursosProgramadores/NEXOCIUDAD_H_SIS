@@ -2,7 +2,7 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 
 import { RequireModule } from "@/components/panel/access";
 import { JobsListPage } from "@/components/panel/jobs-list-page";
-import { jobFiltersSchema } from "@/lib/panel/jobs";
+import { jobFiltersSchema } from "@/lib/panel/filters";
 
 export const Route = createFileRoute("/panel/empleos/")({
   validateSearch: jobFiltersSchema,

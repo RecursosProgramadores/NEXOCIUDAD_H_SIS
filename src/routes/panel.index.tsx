@@ -3,7 +3,7 @@ import { z } from "zod";
 
 import { RequireModule } from "@/components/panel/access";
 import { DashboardPage } from "@/components/panel/dashboard-page";
-import { dashboardPeriods } from "@/lib/panel/dashboard";
+import { dashboardPeriods } from "@/lib/panel/filters";
 
 const searchSchema = z.object({
   dias: z

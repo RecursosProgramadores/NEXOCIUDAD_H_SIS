@@ -1,5 +1,6 @@
 // Vigila que los módulos no se importen en círculo. Un ciclo solo falla según qué archivo se
 // cargue primero, así que puede pasar inadvertido hasta que alguien reordena un import.
+// También vigila que la web pública no arrastre el código del panel.
 import { readdirSync, readFileSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import ts from "typescript";
@@ -57,13 +58,17 @@ function findCycle(graph: Graph): string[] {
   return [];
 }
 
-describe("imports en círculo", () => {
-  const graph: Graph = Object.fromEntries(
+/** Todos los archivos de la aplicación, con lo que carga cada uno. */
+const readGraph = (): Graph =>
+  Object.fromEntries(
     readdirSync(root, { recursive: true, encoding: "utf8" })
       .map((name) => join(root, name))
       .filter((file) => /\.tsx?$/.test(file) && !toName(file).startsWith("test/"))
       .map((file) => [toName(file), loads(file)]),
   );
+
+describe("imports en círculo", () => {
+  const graph = readGraph();
 
   it("reconoce un círculo, y lee los imports de verdad", () => {
     expect(findCycle({ a: ["b"], b: ["c"], c: ["b"] })).toEqual(["b", "c", "b"]);
@@ -75,6 +80,92 @@ describe("imports en círculo", () => {
 
   it("no hay ninguno en la aplicación", () => {
     expect(findCycle(graph).join(" → ")).toBe("");
+  });
+});
+
+/**
+ * Lo que una ruta carga aunque nadie la abra. El compilador aparta `component`, `errorComponent` y
+ * `notFoundComponent`; todo lo demás viaja en el archivo que descarga cualquier visitante.
+ */
+function startupImports(file: string): string[] {
+  const apart = ["component", "errorComponent", "notFoundComponent"];
+  const source = ts.createSourceFile(
+    file,
+    readFileSync(file, "utf8"),
+    ts.ScriptTarget.ESNext,
+    true,
+  );
+  const imported = new Map<string, string>();
+  const local = new Map<string, ts.Node>();
+  const pending: ts.Node[] = [];
+  const used = new Set<string>();
+  for (const node of source.statements) {
+    if (ts.isImportDeclaration(node) && ts.isStringLiteral(node.moduleSpecifier)) {
+      const names = node.importClause?.namedBindings;
+      if (!names || !ts.isNamedImports(names) || node.importClause?.isTypeOnly) continue;
+      for (const name of names.elements) imported.set(name.name.text, node.moduleSpecifier.text);
+    } else if (ts.isFunctionDeclaration(node) && node.name) {
+      local.set(node.name.text, node);
+    } else if (ts.isVariableStatement(node)) {
+      for (const item of node.declarationList.declarations) {
+        if (item.name.getText() === "Route") pending.push(item);
+        else local.set(item.name.getText(), item);
+      }
+    }
+  }
+  const read = (node: ts.Node) => {
+    if (ts.isPropertyAssignment(node) && apart.includes(node.name.getText())) return;
+    // De `a.b` solo cuenta `a`.
+    if (ts.isPropertyAccessExpression(node)) return read(node.expression);
+    if (ts.isIdentifier(node) && !used.has(node.text)) {
+      used.add(node.text);
+      const declared = local.get(node.text);
+      if (declared) pending.push(declared);
+    }
+    ts.forEachChild(node, read);
+  };
+  while (pending.length > 0) read(pending.pop()!);
+  return [...used].flatMap((name) => {
+    const from = imported.get(name);
+    const found = from && ts.resolveModuleName(from, file, options, ts.sys).resolvedModule;
+    return found && !found.isExternalLibraryImport ? [toName(found.resolvedFileName)] : [];
+  });
+}
+
+describe("la web pública no descarga el panel", () => {
+  const graph = readGraph();
+  const reach = (start: string[]) => {
+    const seen = new Set<string>();
+    const pending = [...start];
+    while (pending.length > 0) {
+      const name = pending.pop()!;
+      if (seen.has(name)) continue;
+      seen.add(name);
+      pending.push(...(graph[name] ?? []));
+    }
+    return seen;
+  };
+  const heavy = ["lib/supabase.ts", "lib/panel/session.ts", "lib/panel/content.ts"];
+  const routes = readdirSync(join(root, "routes")).map((name) => `routes/${name}`);
+
+  it("reconoce lo que una pantalla del panel sí necesita", () => {
+    expect(reach(["routes/panel.obras.$id.tsx"])).toContain("lib/supabase.ts");
+    expect(startupImports(join(root, "routes/panel.obras.index.tsx"))).toEqual([
+      "lib/panel/filters.ts",
+    ]);
+  });
+
+  it.each(routes)("%s", (route) => {
+    const loaded = reach(startupImports(join(root, route)));
+    expect(heavy.filter((name) => loaded.has(name))).toEqual([]);
+  });
+
+  it("ni a través de los componentes y datos públicos", () => {
+    const publicFiles = Object.keys(graph).filter(
+      (name) => /^(components\/nexociudad\/|lib\/[^/]+$)/.test(name) && name !== "lib/supabase.ts",
+    );
+    expect(publicFiles.length).toBeGreaterThan(60);
+    expect(heavy.filter((name) => reach(publicFiles).has(name))).toEqual([]);
   });
 });
 

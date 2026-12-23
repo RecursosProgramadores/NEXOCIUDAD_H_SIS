@@ -1,51 +1,13 @@
 import { queryOptions } from "@tanstack/react-query";
 import { z } from "zod";
 
-import { participationKinds } from "@/lib/community";
 import { getSupabase } from "@/lib/supabase";
 
 import { toPanelError, unwrap } from "./errors";
+import { PAGE_SIZE, reportFiltersSchema, type ReportFilters } from "./filters";
 import { limaDayEnd, limaDayStart } from "./format";
 
-export const PAGE_SIZE = 20;
-
-const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-
-/** Filtros de la bandeja. Viven en la URL para poder compartir y volver atrás. */
-export const reportFiltersSchema = z.object({
-  estado: z
-    .enum([
-      "pending",
-      "in_review",
-      "verified",
-      "referred",
-      "published",
-      "in_progress",
-      "resolved",
-      "rejected",
-      "duplicate",
-      "archived",
-      "todos",
-    ])
-    .catch("pending")
-    .default("pending"),
-  distrito: z.string().uuid().optional().catch(undefined),
-  clase: z.enum(participationKinds).optional().catch(undefined),
-  tema: z
-    .string()
-    .regex(/^[a-z0-9-]{2,60}$/)
-    .optional()
-    .catch(undefined),
-  /** Categoría general. La usa la página de cierres. */
-  tipo: z.string().uuid().optional().catch(undefined),
-  responsable: z.enum(["mio", "nadie"]).optional().catch(undefined),
-  desde: day.optional().catch(undefined),
-  hasta: day.optional().catch(undefined),
-  q: z.string().max(80).optional().catch(undefined),
-  orden: z.enum(["prioridad", "antiguos", "recientes"]).catch("prioridad").default("prioridad"),
-  pagina: z.number().int().min(1).max(5000).catch(1).default(1),
-});
-export type ReportFilters = z.output<typeof reportFiltersSchema>;
+export { PAGE_SIZE, reportFiltersSchema, type ReportFilters };
 
 /** Deja solo texto que no pueda alterar el filtro de la API ni actuar como comodín. */
 export function cleanSearch(text: string): string {

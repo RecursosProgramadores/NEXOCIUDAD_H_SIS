@@ -7,8 +7,9 @@ import { getSupabase } from "@/lib/supabase";
 import { parseYoutubeId, topicNames, youtubeUrl } from "@/lib/tourism";
 
 import { PanelError, toPanelError, unwrap } from "./errors";
+import { PAGE_SIZE, tourismFiltersSchema, type TourismFilters } from "./filters";
 import { DEFAULT_LICENSE, imageAlt } from "./image-details";
-import { cleanSearch, PAGE_SIZE } from "./reports";
+import { cleanSearch } from "./reports";
 
 /** Provincias con sus distritos, en el orden de la base. */
 export const territoryQuery = queryOptions({
@@ -30,25 +31,7 @@ export const missingFilters = {
   verificacion: "Sin fecha de verificación",
 } as const;
 
-const optionalId = z.string().uuid().optional().catch(undefined);
-export const tourismFiltersSchema = z.object({
-  estado: z
-    .enum(["draft", "in_review", "approved", "published", "archived", "todos"])
-    .catch("todos")
-    .default("todos"),
-  provincia: optionalId,
-  distrito: optionalId,
-  tema: z
-    .string()
-    .refine((topic) => topic in topicNames)
-    .optional()
-    .catch(undefined),
-  falta: z.enum(["ubicacion", "descripcion", "verificacion"]).optional().catch(undefined),
-  destacados: z.literal(true).optional().catch(undefined),
-  q: z.string().max(80).optional().catch(undefined),
-  pagina: z.number().int().min(1).max(5000).catch(1).default(1),
-});
-export type TourismFilters = z.output<typeof tourismFiltersSchema>;
+export { tourismFiltersSchema, type TourismFilters };
 
 export const tourismListQuery = (filters: TourismFilters) =>
   queryOptions({

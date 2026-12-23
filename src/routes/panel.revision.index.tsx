@@ -2,7 +2,7 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 
 import { RequireModule } from "@/components/panel/access";
 import { SourceReviewList } from "@/components/panel/source-review-list";
-import { reviewFiltersSchema } from "@/lib/panel/source-review";
+import { reviewFiltersSchema } from "@/lib/panel/filters";
 
 export const Route = createFileRoute("/panel/revision/")({
   validateSearch: reviewFiltersSchema,

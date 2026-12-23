@@ -25,6 +25,8 @@ Todo lo construido desde el commit `32f6cc8`.
 - Pruebas automáticas y control de cada pull request.
 - Bun 1.5.0 y Node.js 22 fijados.
 - Guías de arquitectura, trabajo y entrega.
+- Los módulos ya no se cargan en círculo y comparten sus tipos desde un solo archivo.
+- La web pública ya no descarga el código del panel ni el cliente con sesión.
 
 ### Retirado
 

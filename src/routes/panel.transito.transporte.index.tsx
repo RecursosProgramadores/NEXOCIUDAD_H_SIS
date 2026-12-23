@@ -3,7 +3,7 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 import { RequireModule } from "@/components/panel/access";
 import { ContentListPage } from "@/components/panel/content-list-page";
 import { TrafficTabs } from "@/components/panel/traffic-tabs";
-import { contentFiltersSchema } from "@/lib/panel/content";
+import { contentFiltersSchema } from "@/lib/panel/filters";
 
 export const Route = createFileRoute("/panel/transito/transporte/")({
   validateSearch: contentFiltersSchema,

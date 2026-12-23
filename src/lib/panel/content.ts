@@ -6,6 +6,7 @@ import { getSupabase } from "@/lib/supabase";
 import type { Database } from "./database.types";
 import { PanelError, toPanelError, unwrap } from "./errors";
 import { imageAlt } from "./image-details";
+import { contentFiltersSchema, contentStatuses, PAGE_SIZE, type ContentFilters } from "./filters";
 import { fromLimaInput, toLimaInput } from "./format";
 import type { EditorialStatus } from "./permissions";
 import { facilityNames, institutionNames, newsOrigins } from "@/lib/city-content";
@@ -19,7 +20,7 @@ import { topicNames } from "@/lib/tourism";
 import { incidentTypes, terminalKinds, transportTypes } from "@/lib/traffic";
 import { alertLevels, alertTypes } from "@/lib/alerts";
 import { amountKinds, workStates, workTypes } from "@/lib/works";
-import { cleanSearch, PAGE_SIZE } from "./reports";
+import { cleanSearch } from "./reports";
 
 export type ContentType =
   | "publications"
@@ -2067,35 +2068,12 @@ const table = (type: ContentType) =>
                 : type) as "publications",
   );
 
-const statuses = [
-  "draft",
-  "in_review",
-  "approved",
-  "published",
-  "needs_update",
-  "cancelled",
-  "finished",
-  "archived",
-] as const;
-
-export const contentFiltersSchema = z.object({
-  estado: z
-    .enum([...statuses, "por_confirmar", "todos"])
-    .catch("todos")
-    .default("todos"),
-  q: z.string().max(80).optional().catch(undefined),
-  /** Solo en fichas culturales: las de la Ruta de los Negritos. */
-  ruta: z.literal("negritos").optional().catch(undefined),
-  /** Solo lo de una categoría. */
-  categoria: z.literal("salud").optional().catch(undefined),
-  pagina: z.number().int().min(1).max(5000).catch(1).default(1),
-});
-export type ContentFilters = z.output<typeof contentFiltersSchema>;
+export { contentFiltersSchema, type ContentFilters };
 
 const listRow = z.object({
   id: z.string(),
   title: z.string(),
-  status: z.enum(statuses),
+  status: z.enum(contentStatuses),
   verification: z.enum(["unverified", "verified", "official"]),
   is_demo: z.boolean(),
   created_by: z.string().nullable(),
@@ -2183,7 +2161,7 @@ const detailRow = z
   .object({
     id: z.string(),
     slug: z.string(),
-    status: z.enum(statuses),
+    status: z.enum(contentStatuses),
     verification: z.enum(["unverified", "verified", "official"]),
     is_demo: z.boolean(),
     created_by: z.string().nullable(),

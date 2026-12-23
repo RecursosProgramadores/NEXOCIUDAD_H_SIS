@@ -1,6 +1,6 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
 
-import { reportFiltersSchema } from "@/lib/panel/reports";
+import { reportFiltersSchema } from "@/lib/panel/filters";
 
 /** Dirección anterior de la bandeja. */
 export const Route = createFileRoute("/panel/reportes/")({

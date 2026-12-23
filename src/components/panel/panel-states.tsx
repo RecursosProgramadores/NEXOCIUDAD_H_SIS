@@ -13,10 +13,13 @@ import {
 } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { errorMessage, PanelError } from "@/lib/panel/errors";
+import { PAGE_SIZE } from "@/lib/panel/filters";
 import type { Tone } from "@/lib/panel/format";
-import { PAGE_SIZE } from "@/lib/panel/reports";
+
+import { Loading } from "./loading";
+
+export { Loading };
 
 const toneIcons = {
   waiting: Clock,
@@ -100,17 +103,6 @@ export function ErrorNotice({ error, onRetry }: { error: unknown; onRetry: () =>
         Reintentar
       </Button>
     </Notice>
-  );
-}
-
-export function Loading({ rows = 5 }: { rows?: number }) {
-  return (
-    <div className="nc-panel-loading" role="status">
-      <span className="sr-only">Cargando…</span>
-      {Array.from({ length: rows }, (_, index) => (
-        <Skeleton key={index} className="h-11" />
-      ))}
-    </div>
   );
 }
 

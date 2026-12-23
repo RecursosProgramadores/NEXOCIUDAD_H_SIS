@@ -2,7 +2,7 @@ import { createFileRoute, stripSearchParams } from "@tanstack/react-router";
 
 import { RequireModule } from "@/components/panel/access";
 import { TourismListPage } from "@/components/panel/tourism-list-page";
-import { tourismFiltersSchema } from "@/lib/panel/tourism";
+import { tourismFiltersSchema } from "@/lib/panel/filters";
 
 export const Route = createFileRoute("/panel/turismo/")({
   validateSearch: tourismFiltersSchema,
