@@ -1,0 +1,43 @@
+/* Modo claro y oscuro del panel. `data-theme` lo pone src/lib/preferences.ts y solo existe en /panel.
+   El claro usa los tokens de src/styles.css. El oscuro cambia sus valores, no las reglas:
+   --nc-navy es siempre «tinta» y --background «superficie», así que se invierten juntos.
+   --nc-night y --nc-paper no cambian: van sobre turquesa, amarillo y el menú. Una regla por línea. */
+:root { --nc-night: #0F1E3A; --nc-paper: #F5F7FA; --nc-side: var(--nc-night); }
+
+html[data-theme="oscuro"] { color-scheme: dark; }
+html[data-theme="oscuro"], .nc-theme-dark {
+  --background: #14223D; --foreground: #EAF0F8;
+  --nc-side: #0C1830; --nc-canvas: #0A1426;
+  --nc-navy: #EAF0F8; --nc-ink-muted: #A7B5CC;
+  --nc-line: #283A5A; --nc-field: #7787A5;
+  --nc-turquoise-deep: #3AD6C8; --nc-turquoise-soft: #11404A;
+  --nc-amber-soft: #3D3416;
+  --nc-coral: #FF9C92; --nc-coral-soft: #452227;
+  --nc-shadow: 0 18px 34px -20px rgb(0 0 0 / .75);
+  --primary: #14BFB0; --primary-foreground: #0F1E3A;
+  --secondary: #11404A; --secondary-foreground: #EAF0F8;
+  --muted: #0A1426; --muted-foreground: #A7B5CC;
+  --accent: #11404A; --accent-foreground: #EAF0F8;
+  --card: #14223D; --card-foreground: #EAF0F8;
+  --popover: #192A4A; --popover-foreground: #EAF0F8;
+  --destructive: #FF9C92; --destructive-foreground: #0F1E3A;
+  --border: #283A5A; --input: #7787A5; --ring: #3AD6C8;
+}
+/* La muestra clara se ve igual aunque el panel esté en oscuro. */
+.nc-theme-light { --background: #FFFFFF; --nc-side: #0F1E3A; --nc-canvas: #F5F7FA; --nc-navy: #0F1E3A; --nc-line: #DBE2EC; --primary: #0F1E3A; }
+
+/* Lo que flota se separa por tono: sobre oscuro una sombra apenas se ve. */
+[data-theme="oscuro"] :is(.nc-ptodo, .nc-pfind, .nc-panel-dialog, .nc-team-sheet) { background: var(--popover); }
+[data-theme="oscuro"] .nc-pside { box-shadow: inset -1px 0 0 var(--nc-line); }
+[data-theme="oscuro"] .bg-black\/80 { background: rgb(4 9 19 / .72); }
+
+/* El modo nuevo se abre en círculo desde el control pulsado (src/lib/panel/theme.ts). */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-new(root) { z-index: 1; }
+
+.nc-ptheme > svg { grid-area: 1 / 1; transition: transform .38s cubic-bezier(.3, 1.3, .5, 1), opacity .2s ease; }
+.nc-ptheme > svg:last-of-type { opacity: 0; transform: rotate(-80deg) scale(.4); }
+.nc-ptheme[aria-checked="true"] > svg:first-of-type { opacity: 0; transform: rotate(80deg) scale(.4); }
+.nc-ptheme[aria-checked="true"] > svg:last-of-type { opacity: 1; transform: none; color: var(--nc-amber); }
+.nc-pside .nc-ptheme { color: var(--nc-paper); }
+.nc-pside .nc-ptheme:not(:disabled):hover { background: var(--nc-navy-soft); }

@@ -1,0 +1,37 @@
+name: Validar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validar-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: package.json
+      - run: bun install --frozen-lockfile
+      - name: Sin secretos ni compilados en Git
+        run: |
+          if git ls-files | grep -E '(^|/)(dist|\.output|\.vercel)/|(^|/)\.env' | grep -vx '.env.example'; then exit 1; fi
+          if git grep -nIE 'sb_secret_[A-Za-z0-9]|eyJhbGciOi[A-Za-z0-9]|gh[pousr]_[A-Za-z0-9]{20}|-----BEGIN [A-Z ]*PRIVATE KEY'; then exit 1; fi
+      - run: bun run typecheck
+      - run: bun run lint
+      - run: bun run test
+      - run: bun run build
+      - name: Rutas generadas al día
+        run: git diff --exit-code -- src/routeTree.gen.ts bun.lock

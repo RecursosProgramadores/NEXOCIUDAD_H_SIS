@@ -1,21 +1,21 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppShell } from "@/components/nexociudad/app-shell";
-import { HomePage } from "@/components/nexociudad/pages";
+import { HomePage } from "@/components/nexociudad/home-page";
+import { loadCityContent } from "@/lib/city-content";
+import { organizationNode, pageHead, websiteNode } from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "NexoCiudad — Huánuco, conectada contigo" },
-      { name: "description", content: "Información, servicios y comunidad para Huánuco, Amarilis y Pillco Marca." },
-      { property: "og:title", content: "NexoCiudad — Huánuco, conectada contigo" },
-      { property: "og:description", content: "Información, servicios y comunidad para Huánuco, Amarilis y Pillco Marca." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  loader: ({ context }) => loadCityContent(context.queryClient),
+  head: () =>
+    pageHead({
+      title: "NexoCiudad | Una Huánuco más informada, más conectada",
+      description:
+        "Noticias, alertas, servicios, agenda y trámites de Huánuco, Amarilis y Pillco Marca, con su fuente y su fecha.",
+      path: "/",
+      nodes: [websiteNode, organizationNode],
+    }),
   component: HomeRoute,
 });
 
 function HomeRoute() {
-  return <AppShell><HomePage /></AppShell>;
+  return <HomePage initial={Route.useLoaderData()} />;
 }

@@ -1,14 +1,30 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { AppShell } from "@/components/nexociudad/app-shell";
-import { EventsPage } from "@/components/nexociudad/pages";
+import { z } from "zod";
+import { AgendaPage } from "@/components/nexociudad/agenda-page";
+import { loadCityContent } from "@/lib/city-content";
+import { pageHead } from "@/lib/seo";
 
 export const Route = createFileRoute("/agenda")({
-  head: () => ({ meta: [
-    { title: "Agenda y cultura | NexoCiudad Huánuco" },
-    { name: "description", content: "Descubre eventos, cultura y actividades comunitarias en Huánuco." },
-    { property: "og:title", content: "Agenda y cultura | NexoCiudad" },
-    { property: "og:description", content: "Actividades y momentos para compartir en Huánuco." },
-    { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-  ] }),
-  component: () => <AppShell><EventsPage /></AppShell>,
+  validateSearch: z.object({
+    cultura: z
+      .string()
+      .max(120)
+      .regex(/^[a-z0-9-]+$/)
+      .optional()
+      .catch(undefined),
+  }),
+  loader: ({ context }) => loadCityContent(context.queryClient),
+  head: () =>
+    pageHead({
+      title: "Agenda ciudadana | NexoCiudad Huánuco",
+      description:
+        "Agenda ciudadana de Huánuco: cuadrillas de negritos, actividades navideñas, cultura y comunidad, con fecha, lugar y recorrido.",
+      path: "/agenda",
+      crumbs: [{ name: "Agenda", path: "/agenda" }],
+    }),
+  component: EventsRoute,
 });
+
+function EventsRoute() {
+  return <AgendaPage initial={Route.useLoaderData()} culture={Route.useSearch().cultura} />;
+}

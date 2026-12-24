@@ -12,12 +12,89 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AgendaRouteImport } from './routes/agenda'
 import { Route as BuscarRouteImport } from './routes/buscar'
+import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as ExplorarRouteImport } from './routes/explorar'
 import { Route as MapaRouteImport } from './routes/mapa'
+import { Route as PanelRouteImport } from './routes/panel'
 import { Route as PrivacidadRouteImport } from './routes/privacidad'
 import { Route as ReportarRouteImport } from './routes/reportar'
+import { Route as RutaNegritosRouteImport } from './routes/ruta-negritos'
+import { Route as SeguimientoRouteImport } from './routes/seguimiento'
+import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as AgendaRegistrarRouteImport } from './routes/agenda_.registrar'
 import { Route as CategoriaSlugRouteImport } from './routes/categoria.$slug'
+import { Route as CierreIdRouteImport } from './routes/cierre.$id'
+import { Route as ComercioRegistrarRouteImport } from './routes/comercio.registrar'
+import { Route as ComunidadSlugRouteImport } from './routes/comunidad.$slug'
+import { Route as CulturaSlugRouteImport } from './routes/cultura.$slug'
+import { Route as EmpleoSlugRouteImport } from './routes/empleo.$slug'
+import { Route as EventoSlugRouteImport } from './routes/evento.$slug'
+import { Route as LugarSlugRouteImport } from './routes/lugar.$slug'
+import { Route as PanelIndexRouteImport } from './routes/panel.index'
+import { Route as PanelAuditoriaRouteImport } from './routes/panel.auditoria'
+import { Route as PanelConfiguracionRouteImport } from './routes/panel.configuracion'
+import { Route as PanelFuentesRouteImport } from './routes/panel.fuentes'
+import { Route as PanelMensajesRouteImport } from './routes/panel.mensajes'
+import { Route as PanelPerfilRouteImport } from './routes/panel.perfil'
+import { Route as PanelUsuariosRouteImport } from './routes/panel.usuarios'
+import { Route as PanelAccesoRouteImport } from './routes/panel_.acceso'
 import { Route as PublicacionPostIdRouteImport } from './routes/publicacion.$postId'
+import { Route as ServicioSlugRouteImport } from './routes/servicio.$slug'
+import { Route as PanelAlertasIndexRouteImport } from './routes/panel.alertas.index'
+import { Route as PanelAlertasIdRouteImport } from './routes/panel.alertas.$id'
+import { Route as PanelCierresIndexRouteImport } from './routes/panel.cierres.index'
+import { Route as PanelCierresIdRouteImport } from './routes/panel.cierres.$id'
+import { Route as PanelComercioIndexRouteImport } from './routes/panel.comercio.index'
+import { Route as PanelComercioIdRouteImport } from './routes/panel.comercio.$id'
+import { Route as PanelComunidadIndexRouteImport } from './routes/panel.comunidad.index'
+import { Route as PanelComunidadIdRouteImport } from './routes/panel.comunidad.$id'
+import { Route as PanelCuadrillasIndexRouteImport } from './routes/panel.cuadrillas.index'
+import { Route as PanelCuadrillasIdRouteImport } from './routes/panel.cuadrillas.$id'
+import { Route as PanelEducacionIndexRouteImport } from './routes/panel.educacion.index'
+import { Route as PanelEducacionIdRouteImport } from './routes/panel.educacion.$id'
+import { Route as PanelElectricidadIndexRouteImport } from './routes/panel.electricidad.index'
+import { Route as PanelElectricidadIdRouteImport } from './routes/panel.electricidad.$id'
+import { Route as PanelEmpleosIndexRouteImport } from './routes/panel.empleos.index'
+import { Route as PanelEmpleosIdRouteImport } from './routes/panel.empleos.$id'
+import { Route as PanelEventosIndexRouteImport } from './routes/panel.eventos.index'
+import { Route as PanelEventosIdRouteImport } from './routes/panel.eventos.$id'
+import { Route as PanelFuentesCapturaRouteImport } from './routes/panel.fuentes_.captura'
+import { Route as PanelLugaresIndexRouteImport } from './routes/panel.lugares.index'
+import { Route as PanelLugaresIdRouteImport } from './routes/panel.lugares.$id'
+import { Route as PanelObrasIndexRouteImport } from './routes/panel.obras.index'
+import { Route as PanelObrasIdRouteImport } from './routes/panel.obras.$id'
+import { Route as PanelPublicacionesIndexRouteImport } from './routes/panel.publicaciones.index'
+import { Route as PanelPublicacionesIdRouteImport } from './routes/panel.publicaciones.$id'
+import { Route as PanelReportesIndexRouteImport } from './routes/panel.reportes.index'
+import { Route as PanelReportesIdRouteImport } from './routes/panel.reportes.$id'
+import { Route as PanelRevisionIndexRouteImport } from './routes/panel.revision.index'
+import { Route as PanelRevisionIdRouteImport } from './routes/panel.revision.$id'
+import { Route as PanelSaludIndexRouteImport } from './routes/panel.salud.index'
+import { Route as PanelSeguridadIndexRouteImport } from './routes/panel.seguridad.index'
+import { Route as PanelSeguridadIdRouteImport } from './routes/panel.seguridad.$id'
+import { Route as PanelServiciosIndexRouteImport } from './routes/panel.servicios.index'
+import { Route as PanelServiciosIdRouteImport } from './routes/panel.servicios.$id'
+import { Route as PanelTramitesIndexRouteImport } from './routes/panel.tramites.index'
+import { Route as PanelTramitesIdRouteImport } from './routes/panel.tramites.$id'
+import { Route as PanelTransitoIndexRouteImport } from './routes/panel.transito.index'
+import { Route as PanelTransitoIdRouteImport } from './routes/panel.transito.$id'
+import { Route as PanelTurismoIndexRouteImport } from './routes/panel.turismo.index'
+import { Route as PanelTurismoIdRouteImport } from './routes/panel.turismo.$id'
+import { Route as PanelComercioPromocionesIndexRouteImport } from './routes/panel.comercio.promociones.index'
+import { Route as PanelComercioPromocionesIdRouteImport } from './routes/panel.comercio.promociones.$id'
+import { Route as PanelEducacionInstitucionesIndexRouteImport } from './routes/panel.educacion.instituciones.index'
+import { Route as PanelEducacionInstitucionesIdRouteImport } from './routes/panel.educacion.instituciones.$id'
+import { Route as PanelSaludCampanasIndexRouteImport } from './routes/panel.salud.campanas.index'
+import { Route as PanelSaludCampanasIdRouteImport } from './routes/panel.salud.campanas.$id'
+import { Route as PanelSaludCentrosIndexRouteImport } from './routes/panel.salud.centros.index'
+import { Route as PanelSaludCentrosIdRouteImport } from './routes/panel.salud.centros.$id'
+import { Route as PanelTramitesInstitucionesIndexRouteImport } from './routes/panel.tramites.instituciones.index'
+import { Route as PanelTramitesInstitucionesIdRouteImport } from './routes/panel.tramites.instituciones.$id'
+import { Route as PanelTransitoTerminalesIndexRouteImport } from './routes/panel.transito.terminales.index'
+import { Route as PanelTransitoTerminalesIdRouteImport } from './routes/panel.transito.terminales.$id'
+import { Route as PanelTransitoTransporteIndexRouteImport } from './routes/panel.transito.transporte.index'
+import { Route as PanelTransitoTransporteIdRouteImport } from './routes/panel.transito.transporte.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,6 +111,11 @@ const BuscarRoute = BuscarRouteImport.update({
   path: '/buscar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ExplorarRoute = ExplorarRouteImport.update({
   id: '/explorar',
   path: '/explorar',
@@ -42,6 +124,11 @@ const ExplorarRoute = ExplorarRouteImport.update({
 const MapaRoute = MapaRouteImport.update({
   id: '/mapa',
   path: '/mapa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelRoute = PanelRouteImport.update({
+  id: '/panel',
+  path: '/panel',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PrivacidadRoute = PrivacidadRouteImport.update({
@@ -54,9 +141,109 @@ const ReportarRoute = ReportarRouteImport.update({
   path: '/reportar',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RutaNegritosRoute = RutaNegritosRouteImport.update({
+  id: '/ruta-negritos',
+  path: '/ruta-negritos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeguimientoRoute = SeguimientoRouteImport.update({
+  id: '/seguimiento',
+  path: '/seguimiento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosRoute = ServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendaRegistrarRoute = AgendaRegistrarRouteImport.update({
+  id: '/agenda_/registrar',
+  path: '/agenda/registrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const CategoriaSlugRoute = CategoriaSlugRouteImport.update({
   id: '/categoria/$slug',
   path: '/categoria/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CierreIdRoute = CierreIdRouteImport.update({
+  id: '/cierre/$id',
+  path: '/cierre/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComercioRegistrarRoute = ComercioRegistrarRouteImport.update({
+  id: '/comercio/registrar',
+  path: '/comercio/registrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComunidadSlugRoute = ComunidadSlugRouteImport.update({
+  id: '/comunidad/$slug',
+  path: '/comunidad/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CulturaSlugRoute = CulturaSlugRouteImport.update({
+  id: '/cultura/$slug',
+  path: '/cultura/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EmpleoSlugRoute = EmpleoSlugRouteImport.update({
+  id: '/empleo/$slug',
+  path: '/empleo/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EventoSlugRoute = EventoSlugRouteImport.update({
+  id: '/evento/$slug',
+  path: '/evento/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LugarSlugRoute = LugarSlugRouteImport.update({
+  id: '/lugar/$slug',
+  path: '/lugar/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelIndexRoute = PanelIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAuditoriaRoute = PanelAuditoriaRouteImport.update({
+  id: '/auditoria',
+  path: '/auditoria',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelConfiguracionRoute = PanelConfiguracionRouteImport.update({
+  id: '/configuracion',
+  path: '/configuracion',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelFuentesRoute = PanelFuentesRouteImport.update({
+  id: '/fuentes',
+  path: '/fuentes',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelMensajesRoute = PanelMensajesRouteImport.update({
+  id: '/mensajes',
+  path: '/mensajes',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelPerfilRoute = PanelPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelUsuariosRoute = PanelUsuariosRouteImport.update({
+  id: '/usuarios',
+  path: '/usuarios',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAccesoRoute = PanelAccesoRouteImport.update({
+  id: '/panel_/acceso',
+  path: '/panel/acceso',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PublicacionPostIdRoute = PublicacionPostIdRouteImport.update({
@@ -64,40 +251,555 @@ const PublicacionPostIdRoute = PublicacionPostIdRouteImport.update({
   path: '/publicacion/$postId',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ServicioSlugRoute = ServicioSlugRouteImport.update({
+  id: '/servicio/$slug',
+  path: '/servicio/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PanelAlertasIndexRoute = PanelAlertasIndexRouteImport.update({
+  id: '/alertas/',
+  path: '/alertas/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelAlertasIdRoute = PanelAlertasIdRouteImport.update({
+  id: '/alertas/$id',
+  path: '/alertas/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelCierresIndexRoute = PanelCierresIndexRouteImport.update({
+  id: '/cierres/',
+  path: '/cierres/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelCierresIdRoute = PanelCierresIdRouteImport.update({
+  id: '/cierres/$id',
+  path: '/cierres/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelComercioIndexRoute = PanelComercioIndexRouteImport.update({
+  id: '/comercio/',
+  path: '/comercio/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelComercioIdRoute = PanelComercioIdRouteImport.update({
+  id: '/comercio/$id',
+  path: '/comercio/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelComunidadIndexRoute = PanelComunidadIndexRouteImport.update({
+  id: '/comunidad/',
+  path: '/comunidad/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelComunidadIdRoute = PanelComunidadIdRouteImport.update({
+  id: '/comunidad/$id',
+  path: '/comunidad/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelCuadrillasIndexRoute = PanelCuadrillasIndexRouteImport.update({
+  id: '/cuadrillas/',
+  path: '/cuadrillas/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelCuadrillasIdRoute = PanelCuadrillasIdRouteImport.update({
+  id: '/cuadrillas/$id',
+  path: '/cuadrillas/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelEducacionIndexRoute = PanelEducacionIndexRouteImport.update({
+  id: '/educacion/',
+  path: '/educacion/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelEducacionIdRoute = PanelEducacionIdRouteImport.update({
+  id: '/educacion/$id',
+  path: '/educacion/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelElectricidadIndexRoute = PanelElectricidadIndexRouteImport.update({
+  id: '/electricidad/',
+  path: '/electricidad/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelElectricidadIdRoute = PanelElectricidadIdRouteImport.update({
+  id: '/electricidad/$id',
+  path: '/electricidad/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelEmpleosIndexRoute = PanelEmpleosIndexRouteImport.update({
+  id: '/empleos/',
+  path: '/empleos/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelEmpleosIdRoute = PanelEmpleosIdRouteImport.update({
+  id: '/empleos/$id',
+  path: '/empleos/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelEventosIndexRoute = PanelEventosIndexRouteImport.update({
+  id: '/eventos/',
+  path: '/eventos/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelEventosIdRoute = PanelEventosIdRouteImport.update({
+  id: '/eventos/$id',
+  path: '/eventos/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelFuentesCapturaRoute = PanelFuentesCapturaRouteImport.update({
+  id: '/fuentes_/captura',
+  path: '/fuentes/captura',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelLugaresIndexRoute = PanelLugaresIndexRouteImport.update({
+  id: '/lugares/',
+  path: '/lugares/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelLugaresIdRoute = PanelLugaresIdRouteImport.update({
+  id: '/lugares/$id',
+  path: '/lugares/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelObrasIndexRoute = PanelObrasIndexRouteImport.update({
+  id: '/obras/',
+  path: '/obras/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelObrasIdRoute = PanelObrasIdRouteImport.update({
+  id: '/obras/$id',
+  path: '/obras/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelPublicacionesIndexRoute = PanelPublicacionesIndexRouteImport.update({
+  id: '/publicaciones/',
+  path: '/publicaciones/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelPublicacionesIdRoute = PanelPublicacionesIdRouteImport.update({
+  id: '/publicaciones/$id',
+  path: '/publicaciones/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelReportesIndexRoute = PanelReportesIndexRouteImport.update({
+  id: '/reportes/',
+  path: '/reportes/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelReportesIdRoute = PanelReportesIdRouteImport.update({
+  id: '/reportes/$id',
+  path: '/reportes/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelRevisionIndexRoute = PanelRevisionIndexRouteImport.update({
+  id: '/revision/',
+  path: '/revision/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelRevisionIdRoute = PanelRevisionIdRouteImport.update({
+  id: '/revision/$id',
+  path: '/revision/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelSaludIndexRoute = PanelSaludIndexRouteImport.update({
+  id: '/salud/',
+  path: '/salud/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelSeguridadIndexRoute = PanelSeguridadIndexRouteImport.update({
+  id: '/seguridad/',
+  path: '/seguridad/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelSeguridadIdRoute = PanelSeguridadIdRouteImport.update({
+  id: '/seguridad/$id',
+  path: '/seguridad/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelServiciosIndexRoute = PanelServiciosIndexRouteImport.update({
+  id: '/servicios/',
+  path: '/servicios/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelServiciosIdRoute = PanelServiciosIdRouteImport.update({
+  id: '/servicios/$id',
+  path: '/servicios/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTramitesIndexRoute = PanelTramitesIndexRouteImport.update({
+  id: '/tramites/',
+  path: '/tramites/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTramitesIdRoute = PanelTramitesIdRouteImport.update({
+  id: '/tramites/$id',
+  path: '/tramites/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTransitoIndexRoute = PanelTransitoIndexRouteImport.update({
+  id: '/transito/',
+  path: '/transito/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTransitoIdRoute = PanelTransitoIdRouteImport.update({
+  id: '/transito/$id',
+  path: '/transito/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTurismoIndexRoute = PanelTurismoIndexRouteImport.update({
+  id: '/turismo/',
+  path: '/turismo/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTurismoIdRoute = PanelTurismoIdRouteImport.update({
+  id: '/turismo/$id',
+  path: '/turismo/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelComercioPromocionesIndexRoute =
+  PanelComercioPromocionesIndexRouteImport.update({
+    id: '/comercio/promociones/',
+    path: '/comercio/promociones/',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelComercioPromocionesIdRoute =
+  PanelComercioPromocionesIdRouteImport.update({
+    id: '/comercio/promociones/$id',
+    path: '/comercio/promociones/$id',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelEducacionInstitucionesIndexRoute =
+  PanelEducacionInstitucionesIndexRouteImport.update({
+    id: '/educacion/instituciones/',
+    path: '/educacion/instituciones/',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelEducacionInstitucionesIdRoute =
+  PanelEducacionInstitucionesIdRouteImport.update({
+    id: '/educacion/instituciones/$id',
+    path: '/educacion/instituciones/$id',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelSaludCampanasIndexRoute = PanelSaludCampanasIndexRouteImport.update({
+  id: '/salud/campanas/',
+  path: '/salud/campanas/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelSaludCampanasIdRoute = PanelSaludCampanasIdRouteImport.update({
+  id: '/salud/campanas/$id',
+  path: '/salud/campanas/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelSaludCentrosIndexRoute = PanelSaludCentrosIndexRouteImport.update({
+  id: '/salud/centros/',
+  path: '/salud/centros/',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelSaludCentrosIdRoute = PanelSaludCentrosIdRouteImport.update({
+  id: '/salud/centros/$id',
+  path: '/salud/centros/$id',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelTramitesInstitucionesIndexRoute =
+  PanelTramitesInstitucionesIndexRouteImport.update({
+    id: '/tramites/instituciones/',
+    path: '/tramites/instituciones/',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelTramitesInstitucionesIdRoute =
+  PanelTramitesInstitucionesIdRouteImport.update({
+    id: '/tramites/instituciones/$id',
+    path: '/tramites/instituciones/$id',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelTransitoTerminalesIndexRoute =
+  PanelTransitoTerminalesIndexRouteImport.update({
+    id: '/transito/terminales/',
+    path: '/transito/terminales/',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelTransitoTerminalesIdRoute =
+  PanelTransitoTerminalesIdRouteImport.update({
+    id: '/transito/terminales/$id',
+    path: '/transito/terminales/$id',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelTransitoTransporteIndexRoute =
+  PanelTransitoTransporteIndexRouteImport.update({
+    id: '/transito/transporte/',
+    path: '/transito/transporte/',
+    getParentRoute: () => PanelRoute,
+  } as any)
+const PanelTransitoTransporteIdRoute =
+  PanelTransitoTransporteIdRouteImport.update({
+    id: '/transito/transporte/$id',
+    path: '/transito/transporte/$id',
+    getParentRoute: () => PanelRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/agenda': typeof AgendaRoute
   '/buscar': typeof BuscarRoute
+  '/contacto': typeof ContactoRoute
   '/explorar': typeof ExplorarRoute
   '/mapa': typeof MapaRoute
+  '/panel': typeof PanelRouteWithChildren
   '/privacidad': typeof PrivacidadRoute
   '/reportar': typeof ReportarRoute
+  '/ruta-negritos': typeof RutaNegritosRoute
+  '/seguimiento': typeof SeguimientoRoute
+  '/servicios': typeof ServiciosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/agenda/registrar': typeof AgendaRegistrarRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/cierre/$id': typeof CierreIdRoute
+  '/comercio/registrar': typeof ComercioRegistrarRoute
+  '/comunidad/$slug': typeof ComunidadSlugRoute
+  '/cultura/$slug': typeof CulturaSlugRoute
+  '/empleo/$slug': typeof EmpleoSlugRoute
+  '/evento/$slug': typeof EventoSlugRoute
+  '/lugar/$slug': typeof LugarSlugRoute
+  '/panel/auditoria': typeof PanelAuditoriaRoute
+  '/panel/configuracion': typeof PanelConfiguracionRoute
+  '/panel/fuentes': typeof PanelFuentesRoute
+  '/panel/mensajes': typeof PanelMensajesRoute
+  '/panel/perfil': typeof PanelPerfilRoute
+  '/panel/usuarios': typeof PanelUsuariosRoute
+  '/panel/acceso': typeof PanelAccesoRoute
   '/publicacion/$postId': typeof PublicacionPostIdRoute
+  '/servicio/$slug': typeof ServicioSlugRoute
+  '/panel/': typeof PanelIndexRoute
+  '/panel/alertas/$id': typeof PanelAlertasIdRoute
+  '/panel/cierres/$id': typeof PanelCierresIdRoute
+  '/panel/comercio/$id': typeof PanelComercioIdRoute
+  '/panel/comunidad/$id': typeof PanelComunidadIdRoute
+  '/panel/cuadrillas/$id': typeof PanelCuadrillasIdRoute
+  '/panel/educacion/$id': typeof PanelEducacionIdRoute
+  '/panel/electricidad/$id': typeof PanelElectricidadIdRoute
+  '/panel/empleos/$id': typeof PanelEmpleosIdRoute
+  '/panel/eventos/$id': typeof PanelEventosIdRoute
+  '/panel/fuentes/captura': typeof PanelFuentesCapturaRoute
+  '/panel/lugares/$id': typeof PanelLugaresIdRoute
+  '/panel/obras/$id': typeof PanelObrasIdRoute
+  '/panel/publicaciones/$id': typeof PanelPublicacionesIdRoute
+  '/panel/reportes/$id': typeof PanelReportesIdRoute
+  '/panel/revision/$id': typeof PanelRevisionIdRoute
+  '/panel/seguridad/$id': typeof PanelSeguridadIdRoute
+  '/panel/servicios/$id': typeof PanelServiciosIdRoute
+  '/panel/tramites/$id': typeof PanelTramitesIdRoute
+  '/panel/transito/$id': typeof PanelTransitoIdRoute
+  '/panel/turismo/$id': typeof PanelTurismoIdRoute
+  '/panel/alertas/': typeof PanelAlertasIndexRoute
+  '/panel/cierres/': typeof PanelCierresIndexRoute
+  '/panel/comercio/': typeof PanelComercioIndexRoute
+  '/panel/comunidad/': typeof PanelComunidadIndexRoute
+  '/panel/cuadrillas/': typeof PanelCuadrillasIndexRoute
+  '/panel/educacion/': typeof PanelEducacionIndexRoute
+  '/panel/electricidad/': typeof PanelElectricidadIndexRoute
+  '/panel/empleos/': typeof PanelEmpleosIndexRoute
+  '/panel/eventos/': typeof PanelEventosIndexRoute
+  '/panel/lugares/': typeof PanelLugaresIndexRoute
+  '/panel/obras/': typeof PanelObrasIndexRoute
+  '/panel/publicaciones/': typeof PanelPublicacionesIndexRoute
+  '/panel/reportes/': typeof PanelReportesIndexRoute
+  '/panel/revision/': typeof PanelRevisionIndexRoute
+  '/panel/salud/': typeof PanelSaludIndexRoute
+  '/panel/seguridad/': typeof PanelSeguridadIndexRoute
+  '/panel/servicios/': typeof PanelServiciosIndexRoute
+  '/panel/tramites/': typeof PanelTramitesIndexRoute
+  '/panel/transito/': typeof PanelTransitoIndexRoute
+  '/panel/turismo/': typeof PanelTurismoIndexRoute
+  '/panel/comercio/promociones/$id': typeof PanelComercioPromocionesIdRoute
+  '/panel/educacion/instituciones/$id': typeof PanelEducacionInstitucionesIdRoute
+  '/panel/salud/campanas/$id': typeof PanelSaludCampanasIdRoute
+  '/panel/salud/centros/$id': typeof PanelSaludCentrosIdRoute
+  '/panel/tramites/instituciones/$id': typeof PanelTramitesInstitucionesIdRoute
+  '/panel/transito/terminales/$id': typeof PanelTransitoTerminalesIdRoute
+  '/panel/transito/transporte/$id': typeof PanelTransitoTransporteIdRoute
+  '/panel/comercio/promociones/': typeof PanelComercioPromocionesIndexRoute
+  '/panel/educacion/instituciones/': typeof PanelEducacionInstitucionesIndexRoute
+  '/panel/salud/campanas/': typeof PanelSaludCampanasIndexRoute
+  '/panel/salud/centros/': typeof PanelSaludCentrosIndexRoute
+  '/panel/tramites/instituciones/': typeof PanelTramitesInstitucionesIndexRoute
+  '/panel/transito/terminales/': typeof PanelTransitoTerminalesIndexRoute
+  '/panel/transito/transporte/': typeof PanelTransitoTransporteIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/agenda': typeof AgendaRoute
   '/buscar': typeof BuscarRoute
+  '/contacto': typeof ContactoRoute
   '/explorar': typeof ExplorarRoute
   '/mapa': typeof MapaRoute
   '/privacidad': typeof PrivacidadRoute
   '/reportar': typeof ReportarRoute
+  '/ruta-negritos': typeof RutaNegritosRoute
+  '/seguimiento': typeof SeguimientoRoute
+  '/servicios': typeof ServiciosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/agenda/registrar': typeof AgendaRegistrarRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/cierre/$id': typeof CierreIdRoute
+  '/comercio/registrar': typeof ComercioRegistrarRoute
+  '/comunidad/$slug': typeof ComunidadSlugRoute
+  '/cultura/$slug': typeof CulturaSlugRoute
+  '/empleo/$slug': typeof EmpleoSlugRoute
+  '/evento/$slug': typeof EventoSlugRoute
+  '/lugar/$slug': typeof LugarSlugRoute
+  '/panel/auditoria': typeof PanelAuditoriaRoute
+  '/panel/configuracion': typeof PanelConfiguracionRoute
+  '/panel/fuentes': typeof PanelFuentesRoute
+  '/panel/mensajes': typeof PanelMensajesRoute
+  '/panel/perfil': typeof PanelPerfilRoute
+  '/panel/usuarios': typeof PanelUsuariosRoute
+  '/panel/acceso': typeof PanelAccesoRoute
   '/publicacion/$postId': typeof PublicacionPostIdRoute
+  '/servicio/$slug': typeof ServicioSlugRoute
+  '/panel': typeof PanelIndexRoute
+  '/panel/alertas/$id': typeof PanelAlertasIdRoute
+  '/panel/cierres/$id': typeof PanelCierresIdRoute
+  '/panel/comercio/$id': typeof PanelComercioIdRoute
+  '/panel/comunidad/$id': typeof PanelComunidadIdRoute
+  '/panel/cuadrillas/$id': typeof PanelCuadrillasIdRoute
+  '/panel/educacion/$id': typeof PanelEducacionIdRoute
+  '/panel/electricidad/$id': typeof PanelElectricidadIdRoute
+  '/panel/empleos/$id': typeof PanelEmpleosIdRoute
+  '/panel/eventos/$id': typeof PanelEventosIdRoute
+  '/panel/fuentes/captura': typeof PanelFuentesCapturaRoute
+  '/panel/lugares/$id': typeof PanelLugaresIdRoute
+  '/panel/obras/$id': typeof PanelObrasIdRoute
+  '/panel/publicaciones/$id': typeof PanelPublicacionesIdRoute
+  '/panel/reportes/$id': typeof PanelReportesIdRoute
+  '/panel/revision/$id': typeof PanelRevisionIdRoute
+  '/panel/seguridad/$id': typeof PanelSeguridadIdRoute
+  '/panel/servicios/$id': typeof PanelServiciosIdRoute
+  '/panel/tramites/$id': typeof PanelTramitesIdRoute
+  '/panel/transito/$id': typeof PanelTransitoIdRoute
+  '/panel/turismo/$id': typeof PanelTurismoIdRoute
+  '/panel/alertas': typeof PanelAlertasIndexRoute
+  '/panel/cierres': typeof PanelCierresIndexRoute
+  '/panel/comercio': typeof PanelComercioIndexRoute
+  '/panel/comunidad': typeof PanelComunidadIndexRoute
+  '/panel/cuadrillas': typeof PanelCuadrillasIndexRoute
+  '/panel/educacion': typeof PanelEducacionIndexRoute
+  '/panel/electricidad': typeof PanelElectricidadIndexRoute
+  '/panel/empleos': typeof PanelEmpleosIndexRoute
+  '/panel/eventos': typeof PanelEventosIndexRoute
+  '/panel/lugares': typeof PanelLugaresIndexRoute
+  '/panel/obras': typeof PanelObrasIndexRoute
+  '/panel/publicaciones': typeof PanelPublicacionesIndexRoute
+  '/panel/reportes': typeof PanelReportesIndexRoute
+  '/panel/revision': typeof PanelRevisionIndexRoute
+  '/panel/salud': typeof PanelSaludIndexRoute
+  '/panel/seguridad': typeof PanelSeguridadIndexRoute
+  '/panel/servicios': typeof PanelServiciosIndexRoute
+  '/panel/tramites': typeof PanelTramitesIndexRoute
+  '/panel/transito': typeof PanelTransitoIndexRoute
+  '/panel/turismo': typeof PanelTurismoIndexRoute
+  '/panel/comercio/promociones/$id': typeof PanelComercioPromocionesIdRoute
+  '/panel/educacion/instituciones/$id': typeof PanelEducacionInstitucionesIdRoute
+  '/panel/salud/campanas/$id': typeof PanelSaludCampanasIdRoute
+  '/panel/salud/centros/$id': typeof PanelSaludCentrosIdRoute
+  '/panel/tramites/instituciones/$id': typeof PanelTramitesInstitucionesIdRoute
+  '/panel/transito/terminales/$id': typeof PanelTransitoTerminalesIdRoute
+  '/panel/transito/transporte/$id': typeof PanelTransitoTransporteIdRoute
+  '/panel/comercio/promociones': typeof PanelComercioPromocionesIndexRoute
+  '/panel/educacion/instituciones': typeof PanelEducacionInstitucionesIndexRoute
+  '/panel/salud/campanas': typeof PanelSaludCampanasIndexRoute
+  '/panel/salud/centros': typeof PanelSaludCentrosIndexRoute
+  '/panel/tramites/instituciones': typeof PanelTramitesInstitucionesIndexRoute
+  '/panel/transito/terminales': typeof PanelTransitoTerminalesIndexRoute
+  '/panel/transito/transporte': typeof PanelTransitoTransporteIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/agenda': typeof AgendaRoute
   '/buscar': typeof BuscarRoute
+  '/contacto': typeof ContactoRoute
   '/explorar': typeof ExplorarRoute
   '/mapa': typeof MapaRoute
+  '/panel': typeof PanelRouteWithChildren
   '/privacidad': typeof PrivacidadRoute
   '/reportar': typeof ReportarRoute
+  '/ruta-negritos': typeof RutaNegritosRoute
+  '/seguimiento': typeof SeguimientoRoute
+  '/servicios': typeof ServiciosRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/agenda_/registrar': typeof AgendaRegistrarRoute
   '/categoria/$slug': typeof CategoriaSlugRoute
+  '/cierre/$id': typeof CierreIdRoute
+  '/comercio/registrar': typeof ComercioRegistrarRoute
+  '/comunidad/$slug': typeof ComunidadSlugRoute
+  '/cultura/$slug': typeof CulturaSlugRoute
+  '/empleo/$slug': typeof EmpleoSlugRoute
+  '/evento/$slug': typeof EventoSlugRoute
+  '/lugar/$slug': typeof LugarSlugRoute
+  '/panel/auditoria': typeof PanelAuditoriaRoute
+  '/panel/configuracion': typeof PanelConfiguracionRoute
+  '/panel/fuentes': typeof PanelFuentesRoute
+  '/panel/mensajes': typeof PanelMensajesRoute
+  '/panel/perfil': typeof PanelPerfilRoute
+  '/panel/usuarios': typeof PanelUsuariosRoute
+  '/panel_/acceso': typeof PanelAccesoRoute
   '/publicacion/$postId': typeof PublicacionPostIdRoute
+  '/servicio/$slug': typeof ServicioSlugRoute
+  '/panel/': typeof PanelIndexRoute
+  '/panel/alertas/$id': typeof PanelAlertasIdRoute
+  '/panel/cierres/$id': typeof PanelCierresIdRoute
+  '/panel/comercio/$id': typeof PanelComercioIdRoute
+  '/panel/comunidad/$id': typeof PanelComunidadIdRoute
+  '/panel/cuadrillas/$id': typeof PanelCuadrillasIdRoute
+  '/panel/educacion/$id': typeof PanelEducacionIdRoute
+  '/panel/electricidad/$id': typeof PanelElectricidadIdRoute
+  '/panel/empleos/$id': typeof PanelEmpleosIdRoute
+  '/panel/eventos/$id': typeof PanelEventosIdRoute
+  '/panel/fuentes_/captura': typeof PanelFuentesCapturaRoute
+  '/panel/lugares/$id': typeof PanelLugaresIdRoute
+  '/panel/obras/$id': typeof PanelObrasIdRoute
+  '/panel/publicaciones/$id': typeof PanelPublicacionesIdRoute
+  '/panel/reportes/$id': typeof PanelReportesIdRoute
+  '/panel/revision/$id': typeof PanelRevisionIdRoute
+  '/panel/seguridad/$id': typeof PanelSeguridadIdRoute
+  '/panel/servicios/$id': typeof PanelServiciosIdRoute
+  '/panel/tramites/$id': typeof PanelTramitesIdRoute
+  '/panel/transito/$id': typeof PanelTransitoIdRoute
+  '/panel/turismo/$id': typeof PanelTurismoIdRoute
+  '/panel/alertas/': typeof PanelAlertasIndexRoute
+  '/panel/cierres/': typeof PanelCierresIndexRoute
+  '/panel/comercio/': typeof PanelComercioIndexRoute
+  '/panel/comunidad/': typeof PanelComunidadIndexRoute
+  '/panel/cuadrillas/': typeof PanelCuadrillasIndexRoute
+  '/panel/educacion/': typeof PanelEducacionIndexRoute
+  '/panel/electricidad/': typeof PanelElectricidadIndexRoute
+  '/panel/empleos/': typeof PanelEmpleosIndexRoute
+  '/panel/eventos/': typeof PanelEventosIndexRoute
+  '/panel/lugares/': typeof PanelLugaresIndexRoute
+  '/panel/obras/': typeof PanelObrasIndexRoute
+  '/panel/publicaciones/': typeof PanelPublicacionesIndexRoute
+  '/panel/reportes/': typeof PanelReportesIndexRoute
+  '/panel/revision/': typeof PanelRevisionIndexRoute
+  '/panel/salud/': typeof PanelSaludIndexRoute
+  '/panel/seguridad/': typeof PanelSeguridadIndexRoute
+  '/panel/servicios/': typeof PanelServiciosIndexRoute
+  '/panel/tramites/': typeof PanelTramitesIndexRoute
+  '/panel/transito/': typeof PanelTransitoIndexRoute
+  '/panel/turismo/': typeof PanelTurismoIndexRoute
+  '/panel/comercio/promociones/$id': typeof PanelComercioPromocionesIdRoute
+  '/panel/educacion/instituciones/$id': typeof PanelEducacionInstitucionesIdRoute
+  '/panel/salud/campanas/$id': typeof PanelSaludCampanasIdRoute
+  '/panel/salud/centros/$id': typeof PanelSaludCentrosIdRoute
+  '/panel/tramites/instituciones/$id': typeof PanelTramitesInstitucionesIdRoute
+  '/panel/transito/terminales/$id': typeof PanelTransitoTerminalesIdRoute
+  '/panel/transito/transporte/$id': typeof PanelTransitoTransporteIdRoute
+  '/panel/comercio/promociones/': typeof PanelComercioPromocionesIndexRoute
+  '/panel/educacion/instituciones/': typeof PanelEducacionInstitucionesIndexRoute
+  '/panel/salud/campanas/': typeof PanelSaludCampanasIndexRoute
+  '/panel/salud/centros/': typeof PanelSaludCentrosIndexRoute
+  '/panel/tramites/instituciones/': typeof PanelTramitesInstitucionesIndexRoute
+  '/panel/transito/terminales/': typeof PanelTransitoTerminalesIndexRoute
+  '/panel/transito/transporte/': typeof PanelTransitoTransporteIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -105,46 +807,292 @@ export interface FileRouteTypes {
     | '/'
     | '/agenda'
     | '/buscar'
+    | '/contacto'
     | '/explorar'
     | '/mapa'
+    | '/panel'
     | '/privacidad'
     | '/reportar'
+    | '/ruta-negritos'
+    | '/seguimiento'
+    | '/servicios'
+    | '/sitemap.xml'
+    | '/agenda/registrar'
     | '/categoria/$slug'
+    | '/cierre/$id'
+    | '/comercio/registrar'
+    | '/comunidad/$slug'
+    | '/cultura/$slug'
+    | '/empleo/$slug'
+    | '/evento/$slug'
+    | '/lugar/$slug'
+    | '/panel/auditoria'
+    | '/panel/configuracion'
+    | '/panel/fuentes'
+    | '/panel/mensajes'
+    | '/panel/perfil'
+    | '/panel/usuarios'
+    | '/panel/acceso'
     | '/publicacion/$postId'
+    | '/servicio/$slug'
+    | '/panel/'
+    | '/panel/alertas/$id'
+    | '/panel/cierres/$id'
+    | '/panel/comercio/$id'
+    | '/panel/comunidad/$id'
+    | '/panel/cuadrillas/$id'
+    | '/panel/educacion/$id'
+    | '/panel/electricidad/$id'
+    | '/panel/empleos/$id'
+    | '/panel/eventos/$id'
+    | '/panel/fuentes/captura'
+    | '/panel/lugares/$id'
+    | '/panel/obras/$id'
+    | '/panel/publicaciones/$id'
+    | '/panel/reportes/$id'
+    | '/panel/revision/$id'
+    | '/panel/seguridad/$id'
+    | '/panel/servicios/$id'
+    | '/panel/tramites/$id'
+    | '/panel/transito/$id'
+    | '/panel/turismo/$id'
+    | '/panel/alertas/'
+    | '/panel/cierres/'
+    | '/panel/comercio/'
+    | '/panel/comunidad/'
+    | '/panel/cuadrillas/'
+    | '/panel/educacion/'
+    | '/panel/electricidad/'
+    | '/panel/empleos/'
+    | '/panel/eventos/'
+    | '/panel/lugares/'
+    | '/panel/obras/'
+    | '/panel/publicaciones/'
+    | '/panel/reportes/'
+    | '/panel/revision/'
+    | '/panel/salud/'
+    | '/panel/seguridad/'
+    | '/panel/servicios/'
+    | '/panel/tramites/'
+    | '/panel/transito/'
+    | '/panel/turismo/'
+    | '/panel/comercio/promociones/$id'
+    | '/panel/educacion/instituciones/$id'
+    | '/panel/salud/campanas/$id'
+    | '/panel/salud/centros/$id'
+    | '/panel/tramites/instituciones/$id'
+    | '/panel/transito/terminales/$id'
+    | '/panel/transito/transporte/$id'
+    | '/panel/comercio/promociones/'
+    | '/panel/educacion/instituciones/'
+    | '/panel/salud/campanas/'
+    | '/panel/salud/centros/'
+    | '/panel/tramites/instituciones/'
+    | '/panel/transito/terminales/'
+    | '/panel/transito/transporte/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/agenda'
     | '/buscar'
+    | '/contacto'
     | '/explorar'
     | '/mapa'
     | '/privacidad'
     | '/reportar'
+    | '/ruta-negritos'
+    | '/seguimiento'
+    | '/servicios'
+    | '/sitemap.xml'
+    | '/agenda/registrar'
     | '/categoria/$slug'
+    | '/cierre/$id'
+    | '/comercio/registrar'
+    | '/comunidad/$slug'
+    | '/cultura/$slug'
+    | '/empleo/$slug'
+    | '/evento/$slug'
+    | '/lugar/$slug'
+    | '/panel/auditoria'
+    | '/panel/configuracion'
+    | '/panel/fuentes'
+    | '/panel/mensajes'
+    | '/panel/perfil'
+    | '/panel/usuarios'
+    | '/panel/acceso'
     | '/publicacion/$postId'
+    | '/servicio/$slug'
+    | '/panel'
+    | '/panel/alertas/$id'
+    | '/panel/cierres/$id'
+    | '/panel/comercio/$id'
+    | '/panel/comunidad/$id'
+    | '/panel/cuadrillas/$id'
+    | '/panel/educacion/$id'
+    | '/panel/electricidad/$id'
+    | '/panel/empleos/$id'
+    | '/panel/eventos/$id'
+    | '/panel/fuentes/captura'
+    | '/panel/lugares/$id'
+    | '/panel/obras/$id'
+    | '/panel/publicaciones/$id'
+    | '/panel/reportes/$id'
+    | '/panel/revision/$id'
+    | '/panel/seguridad/$id'
+    | '/panel/servicios/$id'
+    | '/panel/tramites/$id'
+    | '/panel/transito/$id'
+    | '/panel/turismo/$id'
+    | '/panel/alertas'
+    | '/panel/cierres'
+    | '/panel/comercio'
+    | '/panel/comunidad'
+    | '/panel/cuadrillas'
+    | '/panel/educacion'
+    | '/panel/electricidad'
+    | '/panel/empleos'
+    | '/panel/eventos'
+    | '/panel/lugares'
+    | '/panel/obras'
+    | '/panel/publicaciones'
+    | '/panel/reportes'
+    | '/panel/revision'
+    | '/panel/salud'
+    | '/panel/seguridad'
+    | '/panel/servicios'
+    | '/panel/tramites'
+    | '/panel/transito'
+    | '/panel/turismo'
+    | '/panel/comercio/promociones/$id'
+    | '/panel/educacion/instituciones/$id'
+    | '/panel/salud/campanas/$id'
+    | '/panel/salud/centros/$id'
+    | '/panel/tramites/instituciones/$id'
+    | '/panel/transito/terminales/$id'
+    | '/panel/transito/transporte/$id'
+    | '/panel/comercio/promociones'
+    | '/panel/educacion/instituciones'
+    | '/panel/salud/campanas'
+    | '/panel/salud/centros'
+    | '/panel/tramites/instituciones'
+    | '/panel/transito/terminales'
+    | '/panel/transito/transporte'
   id:
     | '__root__'
     | '/'
     | '/agenda'
     | '/buscar'
+    | '/contacto'
     | '/explorar'
     | '/mapa'
+    | '/panel'
     | '/privacidad'
     | '/reportar'
+    | '/ruta-negritos'
+    | '/seguimiento'
+    | '/servicios'
+    | '/sitemap.xml'
+    | '/agenda_/registrar'
     | '/categoria/$slug'
+    | '/cierre/$id'
+    | '/comercio/registrar'
+    | '/comunidad/$slug'
+    | '/cultura/$slug'
+    | '/empleo/$slug'
+    | '/evento/$slug'
+    | '/lugar/$slug'
+    | '/panel/auditoria'
+    | '/panel/configuracion'
+    | '/panel/fuentes'
+    | '/panel/mensajes'
+    | '/panel/perfil'
+    | '/panel/usuarios'
+    | '/panel_/acceso'
     | '/publicacion/$postId'
+    | '/servicio/$slug'
+    | '/panel/'
+    | '/panel/alertas/$id'
+    | '/panel/cierres/$id'
+    | '/panel/comercio/$id'
+    | '/panel/comunidad/$id'
+    | '/panel/cuadrillas/$id'
+    | '/panel/educacion/$id'
+    | '/panel/electricidad/$id'
+    | '/panel/empleos/$id'
+    | '/panel/eventos/$id'
+    | '/panel/fuentes_/captura'
+    | '/panel/lugares/$id'
+    | '/panel/obras/$id'
+    | '/panel/publicaciones/$id'
+    | '/panel/reportes/$id'
+    | '/panel/revision/$id'
+    | '/panel/seguridad/$id'
+    | '/panel/servicios/$id'
+    | '/panel/tramites/$id'
+    | '/panel/transito/$id'
+    | '/panel/turismo/$id'
+    | '/panel/alertas/'
+    | '/panel/cierres/'
+    | '/panel/comercio/'
+    | '/panel/comunidad/'
+    | '/panel/cuadrillas/'
+    | '/panel/educacion/'
+    | '/panel/electricidad/'
+    | '/panel/empleos/'
+    | '/panel/eventos/'
+    | '/panel/lugares/'
+    | '/panel/obras/'
+    | '/panel/publicaciones/'
+    | '/panel/reportes/'
+    | '/panel/revision/'
+    | '/panel/salud/'
+    | '/panel/seguridad/'
+    | '/panel/servicios/'
+    | '/panel/tramites/'
+    | '/panel/transito/'
+    | '/panel/turismo/'
+    | '/panel/comercio/promociones/$id'
+    | '/panel/educacion/instituciones/$id'
+    | '/panel/salud/campanas/$id'
+    | '/panel/salud/centros/$id'
+    | '/panel/tramites/instituciones/$id'
+    | '/panel/transito/terminales/$id'
+    | '/panel/transito/transporte/$id'
+    | '/panel/comercio/promociones/'
+    | '/panel/educacion/instituciones/'
+    | '/panel/salud/campanas/'
+    | '/panel/salud/centros/'
+    | '/panel/tramites/instituciones/'
+    | '/panel/transito/terminales/'
+    | '/panel/transito/transporte/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AgendaRoute: typeof AgendaRoute
   BuscarRoute: typeof BuscarRoute
+  ContactoRoute: typeof ContactoRoute
   ExplorarRoute: typeof ExplorarRoute
   MapaRoute: typeof MapaRoute
+  PanelRoute: typeof PanelRouteWithChildren
   PrivacidadRoute: typeof PrivacidadRoute
   ReportarRoute: typeof ReportarRoute
+  RutaNegritosRoute: typeof RutaNegritosRoute
+  SeguimientoRoute: typeof SeguimientoRoute
+  ServiciosRoute: typeof ServiciosRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  AgendaRegistrarRoute: typeof AgendaRegistrarRoute
   CategoriaSlugRoute: typeof CategoriaSlugRoute
+  CierreIdRoute: typeof CierreIdRoute
+  ComercioRegistrarRoute: typeof ComercioRegistrarRoute
+  ComunidadSlugRoute: typeof ComunidadSlugRoute
+  CulturaSlugRoute: typeof CulturaSlugRoute
+  EmpleoSlugRoute: typeof EmpleoSlugRoute
+  EventoSlugRoute: typeof EventoSlugRoute
+  LugarSlugRoute: typeof LugarSlugRoute
+  PanelAccesoRoute: typeof PanelAccesoRoute
   PublicacionPostIdRoute: typeof PublicacionPostIdRoute
+  ServicioSlugRoute: typeof ServicioSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -170,6 +1118,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BuscarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/explorar': {
       id: '/explorar'
       path: '/explorar'
@@ -182,6 +1137,13 @@ declare module '@tanstack/react-router' {
       path: '/mapa'
       fullPath: '/mapa'
       preLoaderRoute: typeof MapaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel': {
+      id: '/panel'
+      path: '/panel'
+      fullPath: '/panel'
+      preLoaderRoute: typeof PanelRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/privacidad': {
@@ -198,11 +1160,151 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportarRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/ruta-negritos': {
+      id: '/ruta-negritos'
+      path: '/ruta-negritos'
+      fullPath: '/ruta-negritos'
+      preLoaderRoute: typeof RutaNegritosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/seguimiento': {
+      id: '/seguimiento'
+      path: '/seguimiento'
+      fullPath: '/seguimiento'
+      preLoaderRoute: typeof SeguimientoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios': {
+      id: '/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agenda_/registrar': {
+      id: '/agenda_/registrar'
+      path: '/agenda/registrar'
+      fullPath: '/agenda/registrar'
+      preLoaderRoute: typeof AgendaRegistrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/categoria/$slug': {
       id: '/categoria/$slug'
       path: '/categoria/$slug'
       fullPath: '/categoria/$slug'
       preLoaderRoute: typeof CategoriaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cierre/$id': {
+      id: '/cierre/$id'
+      path: '/cierre/$id'
+      fullPath: '/cierre/$id'
+      preLoaderRoute: typeof CierreIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comercio/registrar': {
+      id: '/comercio/registrar'
+      path: '/comercio/registrar'
+      fullPath: '/comercio/registrar'
+      preLoaderRoute: typeof ComercioRegistrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comunidad/$slug': {
+      id: '/comunidad/$slug'
+      path: '/comunidad/$slug'
+      fullPath: '/comunidad/$slug'
+      preLoaderRoute: typeof ComunidadSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cultura/$slug': {
+      id: '/cultura/$slug'
+      path: '/cultura/$slug'
+      fullPath: '/cultura/$slug'
+      preLoaderRoute: typeof CulturaSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/empleo/$slug': {
+      id: '/empleo/$slug'
+      path: '/empleo/$slug'
+      fullPath: '/empleo/$slug'
+      preLoaderRoute: typeof EmpleoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/evento/$slug': {
+      id: '/evento/$slug'
+      path: '/evento/$slug'
+      fullPath: '/evento/$slug'
+      preLoaderRoute: typeof EventoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lugar/$slug': {
+      id: '/lugar/$slug'
+      path: '/lugar/$slug'
+      fullPath: '/lugar/$slug'
+      preLoaderRoute: typeof LugarSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel/': {
+      id: '/panel/'
+      path: '/'
+      fullPath: '/panel/'
+      preLoaderRoute: typeof PanelIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/auditoria': {
+      id: '/panel/auditoria'
+      path: '/auditoria'
+      fullPath: '/panel/auditoria'
+      preLoaderRoute: typeof PanelAuditoriaRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/configuracion': {
+      id: '/panel/configuracion'
+      path: '/configuracion'
+      fullPath: '/panel/configuracion'
+      preLoaderRoute: typeof PanelConfiguracionRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/fuentes': {
+      id: '/panel/fuentes'
+      path: '/fuentes'
+      fullPath: '/panel/fuentes'
+      preLoaderRoute: typeof PanelFuentesRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/mensajes': {
+      id: '/panel/mensajes'
+      path: '/mensajes'
+      fullPath: '/panel/mensajes'
+      preLoaderRoute: typeof PanelMensajesRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/perfil': {
+      id: '/panel/perfil'
+      path: '/perfil'
+      fullPath: '/panel/perfil'
+      preLoaderRoute: typeof PanelPerfilRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/usuarios': {
+      id: '/panel/usuarios'
+      path: '/usuarios'
+      fullPath: '/panel/usuarios'
+      preLoaderRoute: typeof PanelUsuariosRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel_/acceso': {
+      id: '/panel_/acceso'
+      path: '/panel/acceso'
+      fullPath: '/panel/acceso'
+      preLoaderRoute: typeof PanelAccesoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/publicacion/$postId': {
@@ -212,19 +1314,550 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PublicacionPostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/servicio/$slug': {
+      id: '/servicio/$slug'
+      path: '/servicio/$slug'
+      fullPath: '/servicio/$slug'
+      preLoaderRoute: typeof ServicioSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/panel/alertas/': {
+      id: '/panel/alertas/'
+      path: '/alertas'
+      fullPath: '/panel/alertas/'
+      preLoaderRoute: typeof PanelAlertasIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/alertas/$id': {
+      id: '/panel/alertas/$id'
+      path: '/alertas/$id'
+      fullPath: '/panel/alertas/$id'
+      preLoaderRoute: typeof PanelAlertasIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/cierres/': {
+      id: '/panel/cierres/'
+      path: '/cierres'
+      fullPath: '/panel/cierres/'
+      preLoaderRoute: typeof PanelCierresIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/cierres/$id': {
+      id: '/panel/cierres/$id'
+      path: '/cierres/$id'
+      fullPath: '/panel/cierres/$id'
+      preLoaderRoute: typeof PanelCierresIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/comercio/': {
+      id: '/panel/comercio/'
+      path: '/comercio'
+      fullPath: '/panel/comercio/'
+      preLoaderRoute: typeof PanelComercioIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/comercio/$id': {
+      id: '/panel/comercio/$id'
+      path: '/comercio/$id'
+      fullPath: '/panel/comercio/$id'
+      preLoaderRoute: typeof PanelComercioIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/comunidad/': {
+      id: '/panel/comunidad/'
+      path: '/comunidad'
+      fullPath: '/panel/comunidad/'
+      preLoaderRoute: typeof PanelComunidadIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/comunidad/$id': {
+      id: '/panel/comunidad/$id'
+      path: '/comunidad/$id'
+      fullPath: '/panel/comunidad/$id'
+      preLoaderRoute: typeof PanelComunidadIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/cuadrillas/': {
+      id: '/panel/cuadrillas/'
+      path: '/cuadrillas'
+      fullPath: '/panel/cuadrillas/'
+      preLoaderRoute: typeof PanelCuadrillasIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/cuadrillas/$id': {
+      id: '/panel/cuadrillas/$id'
+      path: '/cuadrillas/$id'
+      fullPath: '/panel/cuadrillas/$id'
+      preLoaderRoute: typeof PanelCuadrillasIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/educacion/': {
+      id: '/panel/educacion/'
+      path: '/educacion'
+      fullPath: '/panel/educacion/'
+      preLoaderRoute: typeof PanelEducacionIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/educacion/$id': {
+      id: '/panel/educacion/$id'
+      path: '/educacion/$id'
+      fullPath: '/panel/educacion/$id'
+      preLoaderRoute: typeof PanelEducacionIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/electricidad/': {
+      id: '/panel/electricidad/'
+      path: '/electricidad'
+      fullPath: '/panel/electricidad/'
+      preLoaderRoute: typeof PanelElectricidadIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/electricidad/$id': {
+      id: '/panel/electricidad/$id'
+      path: '/electricidad/$id'
+      fullPath: '/panel/electricidad/$id'
+      preLoaderRoute: typeof PanelElectricidadIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/empleos/': {
+      id: '/panel/empleos/'
+      path: '/empleos'
+      fullPath: '/panel/empleos/'
+      preLoaderRoute: typeof PanelEmpleosIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/empleos/$id': {
+      id: '/panel/empleos/$id'
+      path: '/empleos/$id'
+      fullPath: '/panel/empleos/$id'
+      preLoaderRoute: typeof PanelEmpleosIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/eventos/': {
+      id: '/panel/eventos/'
+      path: '/eventos'
+      fullPath: '/panel/eventos/'
+      preLoaderRoute: typeof PanelEventosIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/eventos/$id': {
+      id: '/panel/eventos/$id'
+      path: '/eventos/$id'
+      fullPath: '/panel/eventos/$id'
+      preLoaderRoute: typeof PanelEventosIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/fuentes_/captura': {
+      id: '/panel/fuentes_/captura'
+      path: '/fuentes/captura'
+      fullPath: '/panel/fuentes/captura'
+      preLoaderRoute: typeof PanelFuentesCapturaRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/lugares/': {
+      id: '/panel/lugares/'
+      path: '/lugares'
+      fullPath: '/panel/lugares/'
+      preLoaderRoute: typeof PanelLugaresIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/lugares/$id': {
+      id: '/panel/lugares/$id'
+      path: '/lugares/$id'
+      fullPath: '/panel/lugares/$id'
+      preLoaderRoute: typeof PanelLugaresIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/obras/': {
+      id: '/panel/obras/'
+      path: '/obras'
+      fullPath: '/panel/obras/'
+      preLoaderRoute: typeof PanelObrasIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/obras/$id': {
+      id: '/panel/obras/$id'
+      path: '/obras/$id'
+      fullPath: '/panel/obras/$id'
+      preLoaderRoute: typeof PanelObrasIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/publicaciones/': {
+      id: '/panel/publicaciones/'
+      path: '/publicaciones'
+      fullPath: '/panel/publicaciones/'
+      preLoaderRoute: typeof PanelPublicacionesIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/publicaciones/$id': {
+      id: '/panel/publicaciones/$id'
+      path: '/publicaciones/$id'
+      fullPath: '/panel/publicaciones/$id'
+      preLoaderRoute: typeof PanelPublicacionesIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/reportes/': {
+      id: '/panel/reportes/'
+      path: '/reportes'
+      fullPath: '/panel/reportes/'
+      preLoaderRoute: typeof PanelReportesIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/reportes/$id': {
+      id: '/panel/reportes/$id'
+      path: '/reportes/$id'
+      fullPath: '/panel/reportes/$id'
+      preLoaderRoute: typeof PanelReportesIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/revision/': {
+      id: '/panel/revision/'
+      path: '/revision'
+      fullPath: '/panel/revision/'
+      preLoaderRoute: typeof PanelRevisionIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/revision/$id': {
+      id: '/panel/revision/$id'
+      path: '/revision/$id'
+      fullPath: '/panel/revision/$id'
+      preLoaderRoute: typeof PanelRevisionIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/salud/': {
+      id: '/panel/salud/'
+      path: '/salud'
+      fullPath: '/panel/salud/'
+      preLoaderRoute: typeof PanelSaludIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/seguridad/': {
+      id: '/panel/seguridad/'
+      path: '/seguridad'
+      fullPath: '/panel/seguridad/'
+      preLoaderRoute: typeof PanelSeguridadIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/seguridad/$id': {
+      id: '/panel/seguridad/$id'
+      path: '/seguridad/$id'
+      fullPath: '/panel/seguridad/$id'
+      preLoaderRoute: typeof PanelSeguridadIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/servicios/': {
+      id: '/panel/servicios/'
+      path: '/servicios'
+      fullPath: '/panel/servicios/'
+      preLoaderRoute: typeof PanelServiciosIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/servicios/$id': {
+      id: '/panel/servicios/$id'
+      path: '/servicios/$id'
+      fullPath: '/panel/servicios/$id'
+      preLoaderRoute: typeof PanelServiciosIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/tramites/': {
+      id: '/panel/tramites/'
+      path: '/tramites'
+      fullPath: '/panel/tramites/'
+      preLoaderRoute: typeof PanelTramitesIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/tramites/$id': {
+      id: '/panel/tramites/$id'
+      path: '/tramites/$id'
+      fullPath: '/panel/tramites/$id'
+      preLoaderRoute: typeof PanelTramitesIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/transito/': {
+      id: '/panel/transito/'
+      path: '/transito'
+      fullPath: '/panel/transito/'
+      preLoaderRoute: typeof PanelTransitoIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/transito/$id': {
+      id: '/panel/transito/$id'
+      path: '/transito/$id'
+      fullPath: '/panel/transito/$id'
+      preLoaderRoute: typeof PanelTransitoIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/turismo/': {
+      id: '/panel/turismo/'
+      path: '/turismo'
+      fullPath: '/panel/turismo/'
+      preLoaderRoute: typeof PanelTurismoIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/turismo/$id': {
+      id: '/panel/turismo/$id'
+      path: '/turismo/$id'
+      fullPath: '/panel/turismo/$id'
+      preLoaderRoute: typeof PanelTurismoIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/comercio/promociones/': {
+      id: '/panel/comercio/promociones/'
+      path: '/comercio/promociones'
+      fullPath: '/panel/comercio/promociones/'
+      preLoaderRoute: typeof PanelComercioPromocionesIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/comercio/promociones/$id': {
+      id: '/panel/comercio/promociones/$id'
+      path: '/comercio/promociones/$id'
+      fullPath: '/panel/comercio/promociones/$id'
+      preLoaderRoute: typeof PanelComercioPromocionesIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/educacion/instituciones/': {
+      id: '/panel/educacion/instituciones/'
+      path: '/educacion/instituciones'
+      fullPath: '/panel/educacion/instituciones/'
+      preLoaderRoute: typeof PanelEducacionInstitucionesIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/educacion/instituciones/$id': {
+      id: '/panel/educacion/instituciones/$id'
+      path: '/educacion/instituciones/$id'
+      fullPath: '/panel/educacion/instituciones/$id'
+      preLoaderRoute: typeof PanelEducacionInstitucionesIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/salud/campanas/': {
+      id: '/panel/salud/campanas/'
+      path: '/salud/campanas'
+      fullPath: '/panel/salud/campanas/'
+      preLoaderRoute: typeof PanelSaludCampanasIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/salud/campanas/$id': {
+      id: '/panel/salud/campanas/$id'
+      path: '/salud/campanas/$id'
+      fullPath: '/panel/salud/campanas/$id'
+      preLoaderRoute: typeof PanelSaludCampanasIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/salud/centros/': {
+      id: '/panel/salud/centros/'
+      path: '/salud/centros'
+      fullPath: '/panel/salud/centros/'
+      preLoaderRoute: typeof PanelSaludCentrosIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/salud/centros/$id': {
+      id: '/panel/salud/centros/$id'
+      path: '/salud/centros/$id'
+      fullPath: '/panel/salud/centros/$id'
+      preLoaderRoute: typeof PanelSaludCentrosIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/tramites/instituciones/': {
+      id: '/panel/tramites/instituciones/'
+      path: '/tramites/instituciones'
+      fullPath: '/panel/tramites/instituciones/'
+      preLoaderRoute: typeof PanelTramitesInstitucionesIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/tramites/instituciones/$id': {
+      id: '/panel/tramites/instituciones/$id'
+      path: '/tramites/instituciones/$id'
+      fullPath: '/panel/tramites/instituciones/$id'
+      preLoaderRoute: typeof PanelTramitesInstitucionesIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/transito/terminales/': {
+      id: '/panel/transito/terminales/'
+      path: '/transito/terminales'
+      fullPath: '/panel/transito/terminales/'
+      preLoaderRoute: typeof PanelTransitoTerminalesIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/transito/terminales/$id': {
+      id: '/panel/transito/terminales/$id'
+      path: '/transito/terminales/$id'
+      fullPath: '/panel/transito/terminales/$id'
+      preLoaderRoute: typeof PanelTransitoTerminalesIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/transito/transporte/': {
+      id: '/panel/transito/transporte/'
+      path: '/transito/transporte'
+      fullPath: '/panel/transito/transporte/'
+      preLoaderRoute: typeof PanelTransitoTransporteIndexRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/panel/transito/transporte/$id': {
+      id: '/panel/transito/transporte/$id'
+      path: '/transito/transporte/$id'
+      fullPath: '/panel/transito/transporte/$id'
+      preLoaderRoute: typeof PanelTransitoTransporteIdRouteImport
+      parentRoute: typeof PanelRoute
+    }
   }
 }
+
+interface PanelRouteChildren {
+  PanelAuditoriaRoute: typeof PanelAuditoriaRoute
+  PanelConfiguracionRoute: typeof PanelConfiguracionRoute
+  PanelFuentesRoute: typeof PanelFuentesRoute
+  PanelMensajesRoute: typeof PanelMensajesRoute
+  PanelPerfilRoute: typeof PanelPerfilRoute
+  PanelUsuariosRoute: typeof PanelUsuariosRoute
+  PanelIndexRoute: typeof PanelIndexRoute
+  PanelAlertasIdRoute: typeof PanelAlertasIdRoute
+  PanelCierresIdRoute: typeof PanelCierresIdRoute
+  PanelComercioIdRoute: typeof PanelComercioIdRoute
+  PanelComunidadIdRoute: typeof PanelComunidadIdRoute
+  PanelCuadrillasIdRoute: typeof PanelCuadrillasIdRoute
+  PanelEducacionIdRoute: typeof PanelEducacionIdRoute
+  PanelElectricidadIdRoute: typeof PanelElectricidadIdRoute
+  PanelEmpleosIdRoute: typeof PanelEmpleosIdRoute
+  PanelEventosIdRoute: typeof PanelEventosIdRoute
+  PanelFuentesCapturaRoute: typeof PanelFuentesCapturaRoute
+  PanelLugaresIdRoute: typeof PanelLugaresIdRoute
+  PanelObrasIdRoute: typeof PanelObrasIdRoute
+  PanelPublicacionesIdRoute: typeof PanelPublicacionesIdRoute
+  PanelReportesIdRoute: typeof PanelReportesIdRoute
+  PanelRevisionIdRoute: typeof PanelRevisionIdRoute
+  PanelSeguridadIdRoute: typeof PanelSeguridadIdRoute
+  PanelServiciosIdRoute: typeof PanelServiciosIdRoute
+  PanelTramitesIdRoute: typeof PanelTramitesIdRoute
+  PanelTransitoIdRoute: typeof PanelTransitoIdRoute
+  PanelTurismoIdRoute: typeof PanelTurismoIdRoute
+  PanelAlertasIndexRoute: typeof PanelAlertasIndexRoute
+  PanelCierresIndexRoute: typeof PanelCierresIndexRoute
+  PanelComercioIndexRoute: typeof PanelComercioIndexRoute
+  PanelComunidadIndexRoute: typeof PanelComunidadIndexRoute
+  PanelCuadrillasIndexRoute: typeof PanelCuadrillasIndexRoute
+  PanelEducacionIndexRoute: typeof PanelEducacionIndexRoute
+  PanelElectricidadIndexRoute: typeof PanelElectricidadIndexRoute
+  PanelEmpleosIndexRoute: typeof PanelEmpleosIndexRoute
+  PanelEventosIndexRoute: typeof PanelEventosIndexRoute
+  PanelLugaresIndexRoute: typeof PanelLugaresIndexRoute
+  PanelObrasIndexRoute: typeof PanelObrasIndexRoute
+  PanelPublicacionesIndexRoute: typeof PanelPublicacionesIndexRoute
+  PanelReportesIndexRoute: typeof PanelReportesIndexRoute
+  PanelRevisionIndexRoute: typeof PanelRevisionIndexRoute
+  PanelSaludIndexRoute: typeof PanelSaludIndexRoute
+  PanelSeguridadIndexRoute: typeof PanelSeguridadIndexRoute
+  PanelServiciosIndexRoute: typeof PanelServiciosIndexRoute
+  PanelTramitesIndexRoute: typeof PanelTramitesIndexRoute
+  PanelTransitoIndexRoute: typeof PanelTransitoIndexRoute
+  PanelTurismoIndexRoute: typeof PanelTurismoIndexRoute
+  PanelComercioPromocionesIdRoute: typeof PanelComercioPromocionesIdRoute
+  PanelEducacionInstitucionesIdRoute: typeof PanelEducacionInstitucionesIdRoute
+  PanelSaludCampanasIdRoute: typeof PanelSaludCampanasIdRoute
+  PanelSaludCentrosIdRoute: typeof PanelSaludCentrosIdRoute
+  PanelTramitesInstitucionesIdRoute: typeof PanelTramitesInstitucionesIdRoute
+  PanelTransitoTerminalesIdRoute: typeof PanelTransitoTerminalesIdRoute
+  PanelTransitoTransporteIdRoute: typeof PanelTransitoTransporteIdRoute
+  PanelComercioPromocionesIndexRoute: typeof PanelComercioPromocionesIndexRoute
+  PanelEducacionInstitucionesIndexRoute: typeof PanelEducacionInstitucionesIndexRoute
+  PanelSaludCampanasIndexRoute: typeof PanelSaludCampanasIndexRoute
+  PanelSaludCentrosIndexRoute: typeof PanelSaludCentrosIndexRoute
+  PanelTramitesInstitucionesIndexRoute: typeof PanelTramitesInstitucionesIndexRoute
+  PanelTransitoTerminalesIndexRoute: typeof PanelTransitoTerminalesIndexRoute
+  PanelTransitoTransporteIndexRoute: typeof PanelTransitoTransporteIndexRoute
+}
+
+const PanelRouteChildren: PanelRouteChildren = {
+  PanelAuditoriaRoute: PanelAuditoriaRoute,
+  PanelConfiguracionRoute: PanelConfiguracionRoute,
+  PanelFuentesRoute: PanelFuentesRoute,
+  PanelMensajesRoute: PanelMensajesRoute,
+  PanelPerfilRoute: PanelPerfilRoute,
+  PanelUsuariosRoute: PanelUsuariosRoute,
+  PanelIndexRoute: PanelIndexRoute,
+  PanelAlertasIdRoute: PanelAlertasIdRoute,
+  PanelCierresIdRoute: PanelCierresIdRoute,
+  PanelComercioIdRoute: PanelComercioIdRoute,
+  PanelComunidadIdRoute: PanelComunidadIdRoute,
+  PanelCuadrillasIdRoute: PanelCuadrillasIdRoute,
+  PanelEducacionIdRoute: PanelEducacionIdRoute,
+  PanelElectricidadIdRoute: PanelElectricidadIdRoute,
+  PanelEmpleosIdRoute: PanelEmpleosIdRoute,
+  PanelEventosIdRoute: PanelEventosIdRoute,
+  PanelFuentesCapturaRoute: PanelFuentesCapturaRoute,
+  PanelLugaresIdRoute: PanelLugaresIdRoute,
+  PanelObrasIdRoute: PanelObrasIdRoute,
+  PanelPublicacionesIdRoute: PanelPublicacionesIdRoute,
+  PanelReportesIdRoute: PanelReportesIdRoute,
+  PanelRevisionIdRoute: PanelRevisionIdRoute,
+  PanelSeguridadIdRoute: PanelSeguridadIdRoute,
+  PanelServiciosIdRoute: PanelServiciosIdRoute,
+  PanelTramitesIdRoute: PanelTramitesIdRoute,
+  PanelTransitoIdRoute: PanelTransitoIdRoute,
+  PanelTurismoIdRoute: PanelTurismoIdRoute,
+  PanelAlertasIndexRoute: PanelAlertasIndexRoute,
+  PanelCierresIndexRoute: PanelCierresIndexRoute,
+  PanelComercioIndexRoute: PanelComercioIndexRoute,
+  PanelComunidadIndexRoute: PanelComunidadIndexRoute,
+  PanelCuadrillasIndexRoute: PanelCuadrillasIndexRoute,
+  PanelEducacionIndexRoute: PanelEducacionIndexRoute,
+  PanelElectricidadIndexRoute: PanelElectricidadIndexRoute,
+  PanelEmpleosIndexRoute: PanelEmpleosIndexRoute,
+  PanelEventosIndexRoute: PanelEventosIndexRoute,
+  PanelLugaresIndexRoute: PanelLugaresIndexRoute,
+  PanelObrasIndexRoute: PanelObrasIndexRoute,
+  PanelPublicacionesIndexRoute: PanelPublicacionesIndexRoute,
+  PanelReportesIndexRoute: PanelReportesIndexRoute,
+  PanelRevisionIndexRoute: PanelRevisionIndexRoute,
+  PanelSaludIndexRoute: PanelSaludIndexRoute,
+  PanelSeguridadIndexRoute: PanelSeguridadIndexRoute,
+  PanelServiciosIndexRoute: PanelServiciosIndexRoute,
+  PanelTramitesIndexRoute: PanelTramitesIndexRoute,
+  PanelTransitoIndexRoute: PanelTransitoIndexRoute,
+  PanelTurismoIndexRoute: PanelTurismoIndexRoute,
+  PanelComercioPromocionesIdRoute: PanelComercioPromocionesIdRoute,
+  PanelEducacionInstitucionesIdRoute: PanelEducacionInstitucionesIdRoute,
+  PanelSaludCampanasIdRoute: PanelSaludCampanasIdRoute,
+  PanelSaludCentrosIdRoute: PanelSaludCentrosIdRoute,
+  PanelTramitesInstitucionesIdRoute: PanelTramitesInstitucionesIdRoute,
+  PanelTransitoTerminalesIdRoute: PanelTransitoTerminalesIdRoute,
+  PanelTransitoTransporteIdRoute: PanelTransitoTransporteIdRoute,
+  PanelComercioPromocionesIndexRoute: PanelComercioPromocionesIndexRoute,
+  PanelEducacionInstitucionesIndexRoute: PanelEducacionInstitucionesIndexRoute,
+  PanelSaludCampanasIndexRoute: PanelSaludCampanasIndexRoute,
+  PanelSaludCentrosIndexRoute: PanelSaludCentrosIndexRoute,
+  PanelTramitesInstitucionesIndexRoute: PanelTramitesInstitucionesIndexRoute,
+  PanelTransitoTerminalesIndexRoute: PanelTransitoTerminalesIndexRoute,
+  PanelTransitoTransporteIndexRoute: PanelTransitoTransporteIndexRoute,
+}
+
+const PanelRouteWithChildren = PanelRoute._addFileChildren(PanelRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AgendaRoute: AgendaRoute,
   BuscarRoute: BuscarRoute,
+  ContactoRoute: ContactoRoute,
   ExplorarRoute: ExplorarRoute,
   MapaRoute: MapaRoute,
+  PanelRoute: PanelRouteWithChildren,
   PrivacidadRoute: PrivacidadRoute,
   ReportarRoute: ReportarRoute,
+  RutaNegritosRoute: RutaNegritosRoute,
+  SeguimientoRoute: SeguimientoRoute,
+  ServiciosRoute: ServiciosRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  AgendaRegistrarRoute: AgendaRegistrarRoute,
   CategoriaSlugRoute: CategoriaSlugRoute,
+  CierreIdRoute: CierreIdRoute,
+  ComercioRegistrarRoute: ComercioRegistrarRoute,
+  ComunidadSlugRoute: ComunidadSlugRoute,
+  CulturaSlugRoute: CulturaSlugRoute,
+  EmpleoSlugRoute: EmpleoSlugRoute,
+  EventoSlugRoute: EventoSlugRoute,
+  LugarSlugRoute: LugarSlugRoute,
+  PanelAccesoRoute: PanelAccesoRoute,
   PublicacionPostIdRoute: PublicacionPostIdRoute,
+  ServicioSlugRoute: ServicioSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
